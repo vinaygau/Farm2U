@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Farm2U Marketplace — Browse fresh vegetables, fruits, grains, and dairy directly from verified local farmers. Filter by distance, organic, price and more.">
+  <title>Farm2U Marketplace | Fresh Farm Produce Near You</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/marketplace.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body class="marketplace-page">
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <div class="logo-text">Farm2U</div>
+        <div class="logo-tagline">Marketplace</div>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:var(--space-3);">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Home</a>
+      <a href="farmer-dashboard.html" class="btn btn-outline btn-sm">Farmer Portal</a>
+      <a href="b2b-portal.html" class="btn btn-ghost btn-sm">B2B</a>
+      <div class="btn btn-primary btn-sm" style="position:relative;" id="cartNavBtn">
+        🛒 Cart
+        <span id="cartNavCount" style="position:absolute;top:-6px;right:-6px;background:var(--orange-500);color:white;font-size:0.65rem;font-weight:700;padding:2px 5px;border-radius:50%;min-width:18px;text-align:center;">3</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MARKET HERO / SEARCH
+════════════════════════════════════════════ -->
+<div class="market-hero">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-eyebrow" style="margin:0 auto var(--space-3);width:fit-content;">🌾 Fresh · Local · Direct</div>
+    <h1 class="market-hero-title">Discover Fresh Produce <span style="background:var(--grad-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Near You</span></h1>
+    <p class="market-hero-sub">Browse 850+ products from 12,500+ verified local farmers</p>
+
+    <!-- Big Search -->
+    <div class="market-search-box">
+      <div class="market-search-inner">
+        <span class="market-search-icon">🔍</span>
+        <input type="text" class="market-search-input" id="marketSearch" placeholder="Search for tomatoes, milk, rice..." autocomplete="off">
+        <div class="market-search-divider"></div>
+        <button class="market-location-btn">
+          📍 Pune, MH
+        </button>
+        <button class="market-search-btn" onclick="performSearch()">Search</button>
+      </div>
+    </div>
+
+    <div class="market-quick-filters">
+      <div class="quick-filter-chip active" onclick="setQuickFilter(this,'all')">🌾 All</div>
+      <div class="quick-filter-chip" onclick="setQuickFilter(this,'organic')">🌿 Organic Only</div>
+      <div class="quick-filter-chip" onclick="setQuickFilter(this,'nearby')">📍 Within 10km</div>
+      <div class="quick-filter-chip" onclick="setQuickFilter(this,'fast')">⚡ Same-Day Delivery</div>
+      <div class="quick-filter-chip" onclick="setQuickFilter(this,'top')">⭐ Top Rated</div>
+      <div class="quick-filter-chip" onclick="setQuickFilter(this,'sale')">🔥 On Sale</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MARKETPLACE BODY
+════════════════════════════════════════════ -->
+<div class="market-body">
+
+  <!-- ── Filter Sidebar ─────────────────────────── -->
+  <aside class="filter-sidebar">
+    <div class="filter-section">
+      <div class="filter-section-title">Category</div>
+      <div class="filter-option checked" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🥦 Vegetables</span>
+        <span class="filter-option-count">284</span>
+      </div>
+      <div class="filter-option checked" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🍎 Fruits</span>
+        <span class="filter-option-count">198</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🌾 Grains & Rice</span>
+        <span class="filter-option-count">142</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🥛 Dairy Products</span>
+        <span class="filter-option-count">86</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🌶️ Spices & Herbs</span>
+        <span class="filter-option-count">64</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🍯 Honey & More</span>
+        <span class="filter-option-count">38</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:var(--space-4) 0;"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Price Range</div>
+      <div class="price-range-display">
+        <span>₹10</span>
+        <span id="priceRangeVal">₹500</span>
+      </div>
+      <input type="range" class="price-range-slider" id="priceRange" min="10" max="1000" value="500" oninput="document.getElementById('priceRangeVal').textContent='₹'+this.value">
+    </div>
+
+    <div class="divider" style="margin:var(--space-4) 0;"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Distance</div>
+      <div class="distance-pills">
+        <div class="distance-pill active" onclick="setDistancePill(this)">5 km</div>
+        <div class="distance-pill" onclick="setDistancePill(this)">10 km</div>
+        <div class="distance-pill" onclick="setDistancePill(this)">25 km</div>
+        <div class="distance-pill" onclick="setDistancePill(this)">50 km</div>
+        <div class="distance-pill" onclick="setDistancePill(this)">Any</div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:var(--space-4) 0;"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Special</div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">🌿 Organic Certified</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">⭐ Top Rated (4.5+)</span>
+      </div>
+      <div class="filter-option checked" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">✅ Verified Farmers</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">⚡ Same-Day Delivery</span>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:var(--space-4) 0;"></div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">Rating</div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">★★★★★ 5 stars</span>
+      </div>
+      <div class="filter-option checked" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">★★★★☆ 4+ stars</span>
+      </div>
+      <div class="filter-option" onclick="toggleFilter(this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-label">★★★☆☆ 3+ stars</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;margin-top:var(--space-4);" onclick="applyFilters()">Apply Filters</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:var(--space-2);font-size:0.82rem;" onclick="clearFilters()">Clear All</button>
+  </aside>
+
+  <!-- ── Products Area ──────────────────────────── -->
+  <div class="products-area">
+    <div class="products-area-header">
+      <div class="products-count">Showing <span id="productCountDisplay">482</span> products</div>
+      <div class="products-sort">
+        <span class="sort-label">Sort by:</span>
+        <select class="sort-select" id="sortSelect" onchange="sortProducts()">
+          <option value="recommended">Recommended</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="distance">Nearest First</option>
+          <option value="fresh">Freshest</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')">⊞</button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')">≡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Tabs -->
+    <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-5);overflow-x:auto;" class="no-scrollbar">
+      <button class="category-tab active" onclick="switchTab(this,'products')">🌾 Products</button>
+      <button class="category-tab" onclick="switchTab(this,'farmers')">🧑‍🌾 Farmers</button>
+      <button class="category-tab" onclick="switchTab(this,'subscriptions')">🔁 Subscriptions</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productsView">
+      <div class="product-showcase-grid" id="marketProductGrid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- Farmers Grid (hidden by default) -->
+    <div id="farmersView" style="display:none;">
+      <div class="grid grid-auto-sm" style="gap:var(--space-5);" id="farmersGrid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- Subscriptions (hidden by default) -->
+    <div id="subscriptionsView" style="display:none;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-5);" id="subscriptionsGrid">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Cart Sidebar ───────────────────────────── -->
+  <aside class="cart-sidebar">
+    <div class="cart-header">
+      <div class="cart-title">🛒 Your Cart <span class="cart-count-badge" id="cartCount">3</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="clearCart()">Clear</button>
+    </div>
+
+    <div class="cart-items" id="cartItemsList">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="cart-footer">
+      <!-- Delivery type toggle -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);padding:var(--space-3);background:rgba(26,77,46,0.15);border-radius:var(--radius-md);border:1px solid var(--border-green);">
+        <div style="font-size:0.82rem;font-weight:600;">🔁 Subscribe & Save 8%</div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="subscribeToggle" onchange="toggleSubscription()">
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery</span>
+        <span style="color:var(--green-400);">FREE</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Platform Fee</span>
+        <span id="cartFee">₹0</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <span class="cart-total-amt" id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:var(--space-4);" onclick="checkout()">
+        Proceed to Checkout →
+      </button>
+      <button class="btn btn-ghost" style="width:100%;margin-top:var(--space-2);font-size:0.8rem;">Schedule Delivery</button>
+    </div>
+  </aside>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/marketplace.js"></script>
+</body>
+</html>

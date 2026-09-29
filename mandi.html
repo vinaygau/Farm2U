@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Farm Fresh Mandi Index — Live transparent wholesale vegetable prices across 8 Indian cities. Updated every 5 seconds.">
+  <title>Farm Fresh Mandi Index | Live Wholesale Prices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #f5f5f5; color: #1a1a1a; line-height: 1.5; overflow-x: hidden; }
+
+    :root {
+      --red: #e8303a;
+      --red-dark: #c72530;
+      --green-dark: #0d2e14;
+      --green-mid: #164a1f;
+      --green-card: #1a5225;
+      --green-accent: #22c55e;
+      --white: #ffffff;
+      --gray-50: #f7f7f7;
+      --gray-100: #f0f0f0;
+      --gray-200: #e5e5e5;
+      --gray-400: #9ca3af;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ── NAVBAR ─────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      height: 64px; display: flex; align-items: center;
+      padding: 0 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1280px; width: 100%; margin: 0 auto;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; margin-right: 16px; flex-shrink: 0; }
+    .nav-logo-icon {
+      width: 36px; height: 36px; background: var(--red);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 18px;
+    }
+    .nav-logo-text { font-size: 1rem; font-weight: 700; color: var(--gray-800); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex: 1; }
+    .nav-link {
+      font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
+      padding: 8px 16px; border-radius: var(--radius-full);
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: var(--red); background: rgba(232,48,58,0.06); }
+    .nav-link.active { color: var(--red); font-weight: 700; background: rgba(232,48,58,0.06); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .nav-icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--gray-200); background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; cursor: pointer; transition: all 0.2s;
+      position: relative;
+    }
+    .nav-icon-btn:hover { background: var(--gray-100); }
+    .notif-badge {
+      position: absolute; top: -4px; right: -4px;
+      width: 18px; height: 18px; background: #f59e0b;
+      color: white; font-size: 0.62rem; font-weight: 700;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; border: 2px solid white;
+    }
+    .cart-badge {
+      position: absolute; top: -4px; right: -4px;
+      width: 18px; height: 18px; background: var(--red);
+      color: white; font-size: 0.62rem; font-weight: 700;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; border: 2px solid white;
+    }
+    .btn-signin {
+      background: var(--red); color: var(--white);
+      font-size: 0.88rem; font-weight: 600;
+      padding: 9px 22px; border-radius: var(--radius-full);
+      cursor: pointer; transition: all 0.2s; border: none;
+    }
+    .btn-signin:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* ── HERO ───────────────────────────────────── */
+    .mandi-hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #0a2010 100%);
+      padding: 48px 24px 56px;
+      position: relative; overflow: hidden;
+    }
+    .mandi-hero::before {
+      content: ''; position: absolute;
+      top: -80px; right: -60px;
+      width: 350px; height: 350px;
+      background: rgba(34,197,94,0.06); border-radius: 50%;
+    }
+    .mandi-hero::after {
+      content: ''; position: absolute;
+      bottom: -100px; left: 20%;
+      width: 450px; height: 450px;
+      background: rgba(34,197,94,0.04); border-radius: 50%;
+    }
+    .mandi-hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--green-accent);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .live-dot {
+      width: 9px; height: 9px;
+      background: var(--green-accent); border-radius: 50%;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .mandi-title {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.1; margin-bottom: 14px;
+    }
+    .mandi-subtitle {
+      font-size: 1rem; color: rgba(255,255,255,0.7);
+      max-width: 560px; line-height: 1.6; margin-bottom: 40px;
+    }
+
+    /* Stats Cards */
+    .hero-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 20px 28px;
+      backdrop-filter: blur(8px);
+      min-width: 200px;
+      flex: 1;
+    }
+    .stat-label-hero {
+      font-size: 0.7rem; font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .stat-value-hero {
+      font-size: 2rem; font-weight: 900; color: var(--white);
+      display: flex; align-items: baseline; gap: 10px;
+    }
+    .stat-delta {
+      font-size: 0.82rem; font-weight: 600;
+      color: #f87171; /* red for negative */
+    }
+    .stat-delta.positive { color: var(--green-accent); }
+    .stat-delta-label {
+      font-size: 0.78rem; font-weight: 400;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── CITY + SEARCH ROW ─────────────────────── */
+    .filter-row {
+      background: var(--white);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 64px; z-index: 900;
+    }
+    .filter-row-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .city-chip {
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--gray-200);
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer; transition: all 0.2s;
+      background: var(--white); white-space: nowrap;
+    }
+    .city-chip:hover { border-color: var(--red); color: var(--red); }
+    .city-chip.active { background: var(--red); border-color: var(--red); color: white; }
+
+    .search-veg {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--gray-50);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-full);
+      padding: 9px 16px;
+      min-width: 220px;
+      transition: border-color 0.2s;
+    }
+    .search-veg:focus-within { border-color: var(--red); }
+    .search-veg input {
+      border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: 0.88rem;
+      color: var(--gray-800); width: 100%;
+    }
+    .search-veg input::placeholder { color: var(--gray-400); }
+
+    /* ── PRICE TABLE ───────────────────────────── */
+    .table-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 28px 24px;
+    }
+    .table-header-row {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .table-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-800); }
+    .table-subtitle { font-size: 0.82rem; color: var(--gray-400); margin-top: 2px; }
+    .last-updated {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: var(--gray-400);
+    }
+    .last-updated-dot { width: 7px; height: 7px; background: var(--green-accent); border-radius: 50%; animation: pulse-dot 1.5s ease-in-out infinite; }
+
+    .price-table {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .table-head {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr 1.2fr 1.6fr 1.2fr;
+      padding: 14px 24px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .th {
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--gray-400); text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .th:not(:first-child) { text-align: center; }
+    .th:last-child { text-align: right; }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr 1.2fr 1.6fr 1.2fr;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--gray-100);
+      align-items: center;
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background: var(--gray-50); }
+    .table-row.flash-up { animation: flashUp 0.6s ease; }
+    .table-row.flash-down { animation: flashDown 0.6s ease; }
+    @keyframes flashUp {
+      0% { background: rgba(34,197,94,0.15); }
+      100% { background: transparent; }
+    }
+    @keyframes flashDown {
+      0% { background: rgba(232,48,58,0.12); }
+      100% { background: transparent; }
+    }
+
+    .veg-cell { display: flex; align-items: center; gap: 14px; }
+    .veg-emoji { font-size: 1.8rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--gray-50); border-radius: 50%; flex-shrink: 0; }
+    .veg-name { font-size: 0.97rem; font-weight: 700; color: var(--gray-800); }
+    .veg-unit { font-size: 0.75rem; color: var(--gray-400); }
+
+    .price-cell { text-align: center; }
+    .price-val { font-size: 1.05rem; font-weight: 700; color: var(--gray-800); }
+    .price-unit { font-size: 0.78rem; color: var(--gray-400); font-weight: 400; }
+
+    .change-cell { display: flex; justify-content: center; }
+    .change-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: var(--radius-full);
+      font-size: 0.82rem; font-weight: 700;
+    }
+    .change-badge.negative { background: rgba(239,68,68,0.1); color: #dc2626; }
+    .change-badge.positive { background: rgba(34,197,94,0.1); color: #16a34a; }
+    .change-badge.neutral { background: var(--gray-100); color: var(--gray-600); }
+
+    .trend-cell { display: flex; justify-content: center; align-items: center; }
+    .sparkline { width: 90px; height: 36px; }
+
+    .action-cell { display: flex; justify-content: flex-end; }
+    .btn-bulk {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--red); color: white;
+      font-size: 0.82rem; font-weight: 700;
+      padding: 9px 18px; border-radius: var(--radius-full);
+      border: none; cursor: pointer;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-bulk:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,48,58,0.3); }
+
+    /* ── SORT CONTROLS ─────────────────────────── */
+    .sort-controls {
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-btn {
+      padding: 7px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--gray-600); cursor: pointer;
+      transition: all 0.2s; background: white;
+    }
+    .sort-btn:hover, .sort-btn.active { border-color: var(--red); color: var(--red); background: rgba(232,48,58,0.05); }
+
+    /* ── SUMMARY CARDS ─────────────────────────── */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px; margin-bottom: 28px;
+    }
+    .summary-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px; border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-card-label { font-size: 0.75rem; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .summary-card-value { font-size: 1.5rem; font-weight: 800; color: var(--gray-800); margin-bottom: 4px; }
+    .summary-card-sub { font-size: 0.78rem; color: var(--gray-400); }
+
+    /* ── BULK QUOTE MODAL ──────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000; display: flex;
+      align-items: center; justify-content: center;
+      padding: 16px;
+      opacity: 0; visibility: hidden;
+      transition: all 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: white; border-radius: var(--radius-lg);
+      padding: 32px; width: 100%; max-width: 480px;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95); transition: transform 0.25s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .modal-title { font-size: 1.2rem; font-weight: 800; color: var(--gray-800); }
+    .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; color: var(--gray-600); background: white; }
+    .modal-veg-info { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--gray-50); border-radius: var(--radius-md); margin-bottom: 20px; }
+    .modal-veg-emoji { font-size: 2rem; }
+    .modal-veg-name { font-size: 1rem; font-weight: 700; color: var(--gray-800); }
+    .modal-veg-price { font-size: 0.85rem; color: var(--gray-400); }
+    .form-group { margin-bottom: 16px; }
+    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; display: block; }
+    .form-input, .form-select {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.9rem;
+      color: var(--gray-800); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--red); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-submit {
+      width: 100%; background: var(--red); color: white;
+      font-size: 0.95rem; font-weight: 700;
+      padding: 14px; border-radius: var(--radius-full);
+      border: none; cursor: pointer; transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--red-dark); }
+    .price-estimate { background: rgba(232,48,58,0.06); border: 1px solid rgba(232,48,58,0.2); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px; text-align: center; }
+    .price-estimate-label { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 4px; }
+    .price-estimate-value { font-size: 1.4rem; font-weight: 800; color: var(--red); }
+
+    /* ── TOAST ──────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a1a1a; color: white;
+      padding: 12px 24px; border-radius: var(--radius-full);
+      font-size: 0.88rem; font-weight: 500;
+      z-index: 3000; transition: transform 0.35s;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 900px) {
+      .summary-cards { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { gap: 12px; }
+      .hero-stat-card { min-width: 140px; padding: 16px 18px; }
+      .stat-value-hero { font-size: 1.5rem; }
+      .table-head, .table-row { grid-template-columns: 2fr 1.2fr 1fr 0 1fr; }
+      .trend-cell { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .mandi-hero { padding: 32px 16px 40px; }
+      .summary-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .table-head, .table-row { grid-template-columns: 2fr 1.2fr 1fr 1fr; }
+      .trend-cell { display: none; }
+      .filter-row-inner { gap: 8px; }
+      .search-veg { min-width: 160px; margin-left: 0; }
+      .city-chip { padding: 7px 14px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌿</div>
+      <div class="nav-logo-text">Farm Fresh Direct</div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Shop</a>
+      <a href="mandi.html" class="nav-link active">Mandi</a>
+      <a href="b2b-portal.html" class="nav-link">Business</a>
+      <a href="farmer-dashboard.html" class="nav-link">For Farmers</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Cart">
+        🛒 <span class="cart-badge">5</span>
+      </button>
+      <button class="nav-icon-btn" aria-label="Notifications">
+        🔔 <span class="notif-badge">3</span>
+      </button>
+      <button class="nav-icon-btn" aria-label="Profile">👤</button>
+      <button class="nav-icon-btn" aria-label="Settings">⚙️</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="mandi-hero">
+  <div class="mandi-hero-inner">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      Live · Updated every 5s
+    </div>
+    <h1 class="mandi-title">Farm Fresh Mandi Index</h1>
+    <p class="mandi-subtitle">
+      Transparent daily wholesale prices for 16+ vegetables across 8 Indian cities. Powered by verified farmers on Farm Fresh Direct.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat-card">
+        <div class="stat-label-hero">Today's Index</div>
+        <div class="stat-value-hero">
+          <span id="heroIndex">-0.9%</span>
+          <span class="stat-delta" id="heroDelta">▼ -0.9%</span>
+        </div>
+        <div class="stat-delta-label">avg vs 30-day</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label-hero">Cities Tracked</div>
+        <div class="stat-value-hero">8</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label-hero">Vegetables</div>
+        <div class="stat-value-hero">16+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CITY FILTER + SEARCH
+══════════════════════════════════════ -->
+<div class="filter-row">
+  <div class="filter-row-inner">
+    <div class="city-chip active" onclick="selectCity('Mumbai', this)" id="chip-Mumbai">Mumbai</div>
+    <div class="city-chip" onclick="selectCity('Delhi', this)" id="chip-Delhi">Delhi</div>
+    <div class="city-chip" onclick="selectCity('Bengaluru', this)" id="chip-Bengaluru">Bengaluru</div>
+    <div class="city-chip" onclick="selectCity('Pune', this)" id="chip-Pune">Pune</div>
+    <div class="city-chip" onclick="selectCity('Hyderabad', this)" id="chip-Hyderabad">Hyderabad</div>
+    <div class="city-chip" onclick="selectCity('Chennai', this)" id="chip-Chennai">Chennai</div>
+    <div class="city-chip" onclick="selectCity('Kolkata', this)" id="chip-Kolkata">Kolkata</div>
+    <div class="city-chip" onclick="selectCity('Ahmedabad', this)" id="chip-Ahmedabad">Ahmedabad</div>
+    <div class="search-veg">
+      <span style="font-size:0.95rem;color:#9ca3af;">🔍</span>
+      <input type="text" id="vegSearch" placeholder="Search vegetable..." oninput="filterVegetables()" aria-label="Search vegetable">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TABLE SECTION
+══════════════════════════════════════ -->
+<div class="table-section">
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="summary-card-label">Biggest Drop</div>
+      <div class="summary-card-value" id="biggestDrop">Tomato</div>
+      <div class="summary-card-sub" id="biggestDropVal" style="color:#dc2626;font-weight:600;">▼ -12%</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-label">Biggest Rise</div>
+      <div class="summary-card-value" id="biggestRise">Capsicum</div>
+      <div class="summary-card-sub" id="biggestRiseVal" style="color:#16a34a;font-weight:600;">▲ +8%</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-label">Avg. Price Change</div>
+      <div class="summary-card-value" id="avgChange">-2.1%</div>
+      <div class="summary-card-sub">across all vegetables</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-label">Stable Prices</div>
+      <div class="summary-card-value" id="stableCount">5</div>
+      <div class="summary-card-sub">within ±2% range</div>
+    </div>
+  </div>
+
+  <!-- Table Header Row -->
+  <div class="table-header-row">
+    <div>
+      <div class="table-title" id="tableTitle">Mumbai Wholesale Prices</div>
+      <div class="table-subtitle">Live mandi prices — tap any row for full chart</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="last-updated">
+        <span class="last-updated-dot"></span>
+        Last updated: <span id="lastUpdated">just now</span>
+      </div>
+      <div class="sort-controls">
+        <button class="sort-btn active" onclick="sortTable('name', this)">A–Z</button>
+        <button class="sort-btn" onclick="sortTable('price', this)">Price ↓</button>
+        <button class="sort-btn" onclick="sortTable('change', this)">Change</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price Table -->
+  <div class="price-table">
+    <div class="table-head">
+      <div class="th">Vegetable</div>
+      <div class="th">Wholesale Price</div>
+      <div class="th">Change</div>
+      <div class="th">Trend</div>
+      <div class="th">Action</div>
+    </div>
+    <div id="priceTableBody">
+      <!-- Rows injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BULK QUOTE MODAL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🛒 Request Bulk Quote</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-veg-info">
+      <span class="modal-veg-emoji" id="modalEmoji">🍅</span>
+      <div>
+        <div class="modal-veg-name" id="modalVegName">Tomato</div>
+        <div class="modal-veg-price">Current wholesale: <strong id="modalPrice">₹25/kg</strong></div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="qtyInput">Quantity (kg)</label>
+        <input class="form-input" type="number" id="qtyInput" min="50" placeholder="Min. 50 kg" oninput="calcEstimate()">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="deliveryCity">Delivery City</label>
+        <select class="form-select" id="deliveryCity">
+          <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+          <option>Pune</option><option>Hyderabad</option><option>Chennai</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="buyerName">Your Name</label>
+        <input class="form-input" type="text" id="buyerName" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="buyerPhone">Phone</label>
+        <input class="form-input" type="tel" id="buyerPhone" placeholder="+91 XXXXX XXXXX">
+      </div>
+    </div>
+    <div class="price-estimate">
+      <div class="price-estimate-label">Estimated Total (at current mandi rate)</div>
+      <div class="price-estimate-value" id="estimateVal">Enter quantity above</div>
+    </div>
+    <button class="btn-submit" onclick="submitQuote()">📨 Send Bulk Quote Request</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TOAST
+══════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ── MANDI DATA ──────────────────────────────────────────
+const basePrices = {
+  Mumbai:    { Tomato:25, Onion:29, Potato:21, Capsicum:65, Carrot:40, Spinach:18, Cabbage:22, Cauliflower:30, Brinjal:28, Cucumber:24, BitterGourd:55, Ladyfinger:38, Peas:80, Garlic:120, Ginger:95, GreenChilli:42 },
+  Delhi:     { Tomato:22, Onion:26, Potato:19, Capsicum:60, Carrot:35, Spinach:15, Cabbage:18, Cauliflower:28, Brinjal:24, Cucumber:20, BitterGourd:48, Ladyfinger:34, Peas:72, Garlic:110, Ginger:88, GreenChilli:38 },
+  Bengaluru: { Tomato:28, Onion:32, Potato:24, Capsicum:70, Carrot:45, Spinach:22, Cabbage:25, Cauliflower:34, Brinjal:32, Cucumber:28, BitterGourd:60, Ladyfinger:42, Peas:88, Garlic:130, Ginger:105, GreenChilli:48 },
+  Pune:      { Tomato:26, Onion:30, Potato:22, Capsicum:68, Carrot:42, Spinach:20, Cabbage:23, Cauliflower:32, Brinjal:30, Cucumber:26, BitterGourd:58, Ladyfinger:40, Peas:85, Garlic:125, Ginger:100, GreenChilli:45 },
+  Hyderabad: { Tomato:24, Onion:28, Potato:20, Capsicum:62, Carrot:38, Spinach:17, Cabbage:20, Cauliflower:29, Brinjal:26, Cucumber:22, BitterGourd:52, Ladyfinger:36, Peas:76, Garlic:115, Ginger:92, GreenChilli:40 },
+  Chennai:   { Tomato:27, Onion:31, Potato:23, Capsicum:66, Carrot:44, Spinach:21, Cabbage:24, Cauliflower:33, Brinjal:31, Cucumber:27, BitterGourd:56, Ladyfinger:41, Peas:84, Garlic:128, Ginger:102, GreenChilli:46 },
+  Kolkata:   { Tomato:23, Onion:27, Potato:18, Capsicum:58, Carrot:36, Spinach:16, Cabbage:19, Cauliflower:27, Brinjal:23, Cucumber:21, BitterGourd:50, Ladyfinger:35, Peas:70, Garlic:108, Ginger:86, GreenChilli:37 },
+  Ahmedabad: { Tomato:24, Onion:28, Potato:20, Capsicum:63, Carrot:39, Spinach:18, Cabbage:21, Cauliflower:30, Brinjal:27, Cucumber:23, BitterGourd:53, Ladyfinger:37, Peas:78, Garlic:118, Ginger:94, GreenChilli:41 },
+};
+
+const vegMeta = {
+  Tomato: { emoji:'🍅', unit:'kg' },
+  Onion: { emoji:'🧅', unit:'kg' },
+  Potato: { emoji:'🥔', unit:'kg' },
+  Capsicum: { emoji:'🫑', unit:'kg' },
+  Carrot: { emoji:'🥕', unit:'kg' },
+  Spinach: { emoji:'🥬', unit:'kg' },
+  Cabbage: { emoji:'🥦', unit:'kg' },
+  Cauliflower: { emoji:'🥦', unit:'kg' },
+  Brinjal: { emoji:'🍆', unit:'kg' },
+  Cucumber: { emoji:'🥒', unit:'kg' },
+  BitterGourd: { emoji:'🫛', unit:'kg' },
+  Ladyfinger: { emoji:'🫘', unit:'kg' },
+  Peas: { emoji:'🟢', unit:'kg' },
+  Garlic: { emoji:'🧄', unit:'kg' },
+  Ginger: { emoji:'🫚', unit:'kg' },
+  GreenChilli: { emoji:'🌶️', unit:'kg' },
+};
+
+const displayNames = {
+  Tomato:'Tomato', Onion:'Onion', Potato:'Potato', Capsicum:'Capsicum',
+  Carrot:'Carrot', Spinach:'Spinach', Cabbage:'Cabbage', Cauliflower:'Cauliflower',
+  Brinjal:'Brinjal', Cucumber:'Cucumber', BitterGourd:'Bitter Gourd',
+  Ladyfinger:'Lady Finger', Peas:'Green Peas', Garlic:'Garlic',
+  Ginger:'Ginger', GreenChilli:'Green Chilli'
+};
+
+// Live prices (start with base + random initial variance)
+let livePrices = {};
+let priceHistory = {};
+let currentCity = 'Mumbai';
+let sortMode = 'name';
+
+function initPrices() {
+  Object.keys(basePrices).forEach(city => {
+    livePrices[city] = {};
+    priceHistory[city] = {};
+    Object.keys(basePrices[city]).forEach(veg => {
+      const base = basePrices[city][veg];
+      livePrices[city][veg] = base + (Math.random() - 0.5) * base * 0.1;
+      priceHistory[city][veg] = Array.from({length: 12}, (_, i) =>
+        base * (0.9 + Math.random() * 0.25)
+      );
+    });
+  });
+}
+
+function getChange(city, veg) {
+  const current = livePrices[city][veg];
+  const hist = priceHistory[city][veg];
+  const avg30 = hist.reduce((a,b)=>a+b,0) / hist.length;
+  return ((current - avg30) / avg30) * 100;
+}
+
+// ── SPARKLINE DRAWING ───────────────────────────────────
+function drawSparkline(svgEl, data, change) {
+  const w = 90, h = 36;
+  const min = Math.min(...data), max = Math.max(...data);
+  const range = max - min || 1;
+  const pts = data.map((v, i) => {
+    const x = (i / (data.length - 1)) * w;
+    const y = h - ((v - min) / range) * (h - 8) - 4;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const color = change < -2 ? '#dc2626' : change > 2 ? '#16a34a' : '#9ca3af';
+  svgEl.innerHTML = `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+// ── RENDER TABLE ────────────────────────────────────────
+function renderTable() {
+  const tbody = document.getElementById('priceTableBody');
+  const search = document.getElementById('vegSearch').value.toLowerCase();
+  let vegs = Object.keys(basePrices[currentCity]);
+
+  // Filter
+  if (search) vegs = vegs.filter(v => displayNames[v].toLowerCase().includes(search));
+
+  // Sort
+  if (sortMode === 'price') vegs.sort((a,b) => livePrices[currentCity][b] - livePrices[currentCity][a]);
+  else if (sortMode === 'change') vegs.sort((a,b) => getChange(currentCity,a) - getChange(currentCity,b));
+  else vegs.sort((a,b) => displayNames[a].localeCompare(displayNames[b]));
+
+  tbody.innerHTML = vegs.map(veg => {
+    const price = livePrices[currentCity][veg];
+    const change = getChange(currentCity, veg);
+    const meta = vegMeta[veg];
+    const changeStr = (change >= 0 ? '+' : '') + change.toFixed(1) + '%';
+    const badgeClass = change < -2 ? 'negative' : change > 2 ? 'positive' : 'neutral';
+    const icon = change < -2 ? '▼' : change > 2 ? '▲' : '—';
+    return `
+      <div class="table-row" id="row-${veg}" onclick="openModal('${veg}')">
+        <div class="veg-cell">
+          <div class="veg-emoji">${meta.emoji}</div>
+          <div>
+            <div class="veg-name">${displayNames[veg]}</div>
+            <div class="veg-unit">per ${meta.unit}</div>
+          </div>
+        </div>
+        <div class="price-cell">
+          <div class="price-val">₹${price.toFixed(0)}</div>
+          <div class="price-unit">/ ${meta.unit}</div>
+        </div>
+        <div class="change-cell">
+          <span class="change-badge ${badgeClass}">${icon} ${changeStr}</span>
+        </div>
+        <div class="trend-cell">
+          <svg class="sparkline" id="spark-${veg}" viewBox="0 0 90 36" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="action-cell">
+          <button class="btn-bulk" onclick="event.stopPropagation(); openModal('${veg}')">🔥 Bulk quote</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Draw sparklines
+  vegs.forEach(veg => {
+    const svg = document.getElementById('spark-' + veg);
+    if (svg) drawSparkline(svg, priceHistory[currentCity][veg], getChange(currentCity, veg));
+  });
+
+  document.getElementById('tableTitle').textContent = `${currentCity} Wholesale Prices`;
+  updateSummaryCards(vegs);
+}
+
+// ── LIVE UPDATES ────────────────────────────────────────
+function tickPrices() {
+  Object.keys(basePrices).forEach(city => {
+    Object.keys(basePrices[city]).forEach(veg => {
+      const base = basePrices[city][veg];
+      const prev = livePrices[city][veg];
+      // Random walk ±1.5%
+      const delta = (Math.random() - 0.5) * base * 0.03;
+      livePrices[city][veg] = Math.max(base * 0.6, Math.min(base * 1.4, prev + delta));
+      // Add to history (keep last 12 points)
+      priceHistory[city][veg].push(livePrices[city][veg]);
+      if (priceHistory[city][veg].length > 12) priceHistory[city][veg].shift();
+
+      // Flash animation for current city
+      if (city === currentCity) {
+        const row = document.getElementById('row-' + veg);
+        if (row && Math.abs(delta) > base * 0.01) {
+          row.classList.remove('flash-up', 'flash-down');
+          void row.offsetWidth; // trigger reflow
+          row.classList.add(delta > 0 ? 'flash-up' : 'flash-down');
+        }
+      }
+    });
+  });
+  renderTable();
+  document.getElementById('lastUpdated').textContent = 'just now';
+}
+
+// ── UPDATE SUMMARY CARDS ────────────────────────────────
+function updateSummaryCards(vegs) {
+  let minChange = Infinity, maxChange = -Infinity;
+  let minVeg = '', maxVeg = '';
+  let stableCount = 0;
+  let totalChange = 0;
+  vegs.forEach(veg => {
+    const ch = getChange(currentCity, veg);
+    totalChange += ch;
+    if (ch < minChange) { minChange = ch; minVeg = veg; }
+    if (ch > maxChange) { maxChange = ch; maxVeg = veg; }
+    if (Math.abs(ch) <= 2) stableCount++;
+  });
+  document.getElementById('biggestDrop').textContent = displayNames[minVeg] || '—';
+  document.getElementById('biggestDropVal').textContent = `▼ ${minChange.toFixed(1)}%`;
+  document.getElementById('biggestRise').textContent = displayNames[maxVeg] || '—';
+  document.getElementById('biggestRiseVal').textContent = `▲ +${maxChange.toFixed(1)}%`;
+  const avg = totalChange / vegs.length;
+  document.getElementById('avgChange').textContent = (avg >= 0 ? '+' : '') + avg.toFixed(1) + '%';
+  document.getElementById('stableCount').textContent = stableCount;
+
+  // Hero index
+  document.getElementById('heroIndex').textContent = (avg >= 0 ? '+' : '') + avg.toFixed(1) + '%';
+  const deltaEl = document.getElementById('heroDelta');
+  deltaEl.textContent = (avg >= 0 ? '▲ +' : '▼ ') + avg.toFixed(1) + '%';
+  deltaEl.className = 'stat-delta ' + (avg >= 0 ? 'positive' : '');
+}
+
+// ── CITY SELECTION ──────────────────────────────────────
+function selectCity(city, el) {
+  currentCity = city;
+  document.querySelectorAll('.city-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderTable();
+}
+
+// ── SORT ────────────────────────────────────────────────
+function sortTable(mode, btn) {
+  sortMode = mode;
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+// ── FILTER ──────────────────────────────────────────────
+function filterVegetables() { renderTable(); }
+
+// ── MODAL ────────────────────────────────────────────────
+let modalVeg = null;
+function openModal(veg) {
+  modalVeg = veg;
+  const meta = vegMeta[veg];
+  const price = livePrices[currentCity][veg];
+  document.getElementById('modalEmoji').textContent = meta.emoji;
+  document.getElementById('modalVegName').textContent = displayNames[veg];
+  document.getElementById('modalPrice').textContent = `₹${price.toFixed(0)}/${meta.unit}`;
+  document.getElementById('qtyInput').value = '';
+  document.getElementById('estimateVal').textContent = 'Enter quantity above';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOnBg(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+
+function calcEstimate() {
+  if (!modalVeg) return;
+  const qty = parseFloat(document.getElementById('qtyInput').value);
+  const price = livePrices[currentCity][modalVeg];
+  if (qty >= 50) {
+    const discount = qty >= 500 ? 0.12 : qty >= 200 ? 0.08 : qty >= 100 ? 0.05 : 0;
+    const total = qty * price * (1 - discount);
+    const discStr = discount ? ` (${(discount*100).toFixed(0)}% bulk discount)` : '';
+    document.getElementById('estimateVal').textContent = `₹${total.toFixed(0)}${discStr}`;
+  } else {
+    document.getElementById('estimateVal').textContent = 'Minimum 50 kg for bulk pricing';
+  }
+}
+
+function submitQuote() {
+  const name = document.getElementById('buyerName').value;
+  const phone = document.getElementById('buyerPhone').value;
+  const qty = document.getElementById('qtyInput').value;
+  if (!name || !phone || !qty) { showToast('Please fill all fields ⚠️'); return; }
+  closeModal();
+  showToast(`✅ Quote request sent for ${qty}kg of ${displayNames[modalVeg]}! We'll call you soon.`);
+}
+
+// ── TOAST ────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── INIT ─────────────────────────────────────────────────
+initPrices();
+renderTable();
+setInterval(tickPrices, 5000);
+
+// Update last-updated counter
+let secondsSince = 0;
+setInterval(() => {
+  secondsSince++;
+  if (secondsSince < 60) {
+    document.getElementById('lastUpdated').textContent = `${secondsSince}s ago`;
+  }
+}, 1000);
+setInterval(() => { secondsSince = 0; }, 5000);
+</script>
+</body>
+</html>

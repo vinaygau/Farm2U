@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Farm Fresh Direct — Order fresh vegetables, fruits, dairy and pantry staples directly from local farms near you. Delivered in minutes.">
+  <title>Farm Fresh Direct | Fresh from the Farm, Delivered in Minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <style>
+    /* ── Reset & Base ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f7f7;
+      color: #1a1a1a;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ── CSS Variables ──────────────────────────────── */
+    :root {
+      --red: #e8303a;
+      --red-dark: #c72530;
+      --red-light: #ff5a63;
+      --red-hero-start: #e8303a;
+      --red-hero-end: #c0253e;
+      --white: #ffffff;
+      --gray-50: #f7f7f7;
+      --gray-100: #f0f0f0;
+      --gray-200: #e5e5e5;
+      --gray-400: #999;
+      --gray-600: #555;
+      --gray-800: #222;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ── NAVBAR ─────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-right: 16px;
+    }
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--red);
+      background: rgba(232,48,58,0.06);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .nav-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .nav-icon-btn:hover { background: var(--gray-100); border-color: var(--gray-400); }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+    .btn-signin {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 22px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      white-space: nowrap;
+    }
+    .btn-signin:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,48,58,0.35); }
+    .nav-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-200);
+      background: white;
+      font-size: 1.2rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ── HERO ───────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--red-hero-start) 0%, var(--red-hero-end) 60%, #a01e30 100%);
+      padding: 60px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -120px; left: 30%;
+      width: 500px; height: 500px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      max-width: 520px;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+    /* Dual Search Bar */
+    .search-bar {
+      background: var(--white);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      max-width: 780px;
+      height: 56px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    }
+    .search-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 20px;
+      border-right: 1px solid var(--gray-200);
+      min-width: 180px;
+      flex-shrink: 0;
+    }
+    .search-location-icon { font-size: 1rem; color: var(--red); }
+    .search-location input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--gray-800);
+      font-weight: 500;
+      width: 100%;
+      background: transparent;
+    }
+    .search-product {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .search-product-icon { font-size: 1rem; color: var(--gray-400); }
+    .search-product input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--gray-800);
+      width: 100%;
+      background: transparent;
+    }
+    .search-product input::placeholder { color: var(--gray-400); }
+    .btn-search {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0 28px;
+      height: 100%;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      border-radius: 0 var(--radius-full) var(--radius-full) 0;
+      transition: background 0.2s;
+      margin-right: 0;
+    }
+    .btn-search:hover { background: var(--red-dark); }
+
+    /* ── CATEGORIES ─────────────────────────────────── */
+    .categories-section {
+      background: var(--white);
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .categories-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .categories-inner::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 20px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      min-width: 80px;
+    }
+    .cat-pill:hover {
+      border-color: var(--red);
+      box-shadow: 0 2px 10px rgba(232,48,58,0.12);
+      transform: translateY(-2px);
+    }
+    .cat-pill.active {
+      border-color: var(--red);
+      background: rgba(232,48,58,0.06);
+    }
+    .cat-pill-icon { font-size: 1.6rem; }
+    .cat-pill-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      white-space: nowrap;
+    }
+    .cat-pill.active .cat-pill-label { color: var(--red); }
+
+    /* ── SECTION WRAPPER ────────────────────────────── */
+    .section {
+      padding: 40px 24px;
+    }
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .section-eyebrow::before { content: '🔥'; }
+    .section-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--gray-800);
+      margin-bottom: 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .view-all-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+    .view-all-link:hover { gap: 8px; }
+
+    /* ── FARM CARDS ─────────────────────────────────── */
+    .farms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .farm-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s;
+      cursor: pointer;
+      border: 1px solid var(--gray-100);
+    }
+    .farm-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .farm-card-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .farm-card-image img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .farm-card:hover .farm-card-image img { transform: scale(1.05); }
+    .fresh-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+    .wishlist-btn:hover { background: white; transform: scale(1.1); }
+    .farm-card-body {
+      padding: 16px;
+    }
+    .farm-card-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .farm-card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 4px;
+    }
+    .farm-card-farmer {
+      font-size: 0.82rem;
+      color: var(--gray-400);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .farm-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .farm-card-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gray-800);
+    }
+    .farm-card-price span {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--gray-400);
+    }
+    .farm-card-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+    .btn-add-cart {
+      background: var(--red);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-add-cart:hover { background: var(--red-dark); transform: scale(1.04); }
+
+    /* ── FEATURES STRIP ─────────────────────────────── */
+    .features-strip {
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 28px 24px;
+    }
+    .features-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      border-right: 1px solid var(--gray-200);
+    }
+    .feature-item:last-child { border-right: none; }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(232,48,58,0.08);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 2px;
+    }
+    .feature-desc { font-size: 0.78rem; color: var(--gray-400); }
+
+    /* ── PRODUCT GRID ───────────────────────────────── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--gray-100);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .product-card-img {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+    .product-card-img img { height: 100%; width: 100%; object-fit: cover; transition: transform 0.3s; }
+    .product-card:hover .product-card-img img { transform: scale(1.06); }
+    .organic-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: #22c55e;
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .product-card-body { padding: 12px; }
+    .product-card-name { font-size: 0.9rem; font-weight: 700; color: var(--gray-800); margin-bottom: 2px; }
+    .product-card-farm { font-size: 0.76rem; color: var(--gray-400); margin-bottom: 10px; }
+    .product-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price { font-size: 1rem; font-weight: 800; color: var(--gray-800); }
+    .product-price small { font-size: 0.72rem; font-weight: 400; color: var(--gray-400); }
+    .btn-plus {
+      width: 30px; height: 30px;
+      background: var(--red);
+      color: white;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      flex-shrink: 0;
+    }
+    .btn-plus:hover { background: var(--red-dark); transform: scale(1.1); }
+
+    /* ── HOW IT WORKS ───────────────────────────────── */
+    .how-it-works {
+      background: linear-gradient(135deg, #fff5f5, #fff);
+      padding: 56px 24px;
+    }
+    .how-inner { max-width: 1280px; margin: 0 auto; }
+    .how-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--gray-800);
+      margin-bottom: 8px;
+    }
+    .how-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--gray-400);
+      margin-bottom: 40px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .step-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-100);
+      position: relative;
+    }
+    .step-number {
+      width: 48px; height: 48px;
+      background: var(--red);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .step-title { font-size: 1rem; font-weight: 700; color: var(--gray-800); margin-bottom: 8px; }
+    .step-desc { font-size: 0.85rem; color: var(--gray-400); line-height: 1.6; }
+
+    /* ── FARMERS CTA ────────────────────────────────── */
+    .farmer-cta {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      padding: 64px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .farmer-cta::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .farmer-cta-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+    .farmer-cta h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .farmer-cta p { font-size: 1rem; color: rgba(255,255,255,0.82); margin-bottom: 32px; line-height: 1.6; }
+    .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: white;
+      color: var(--red);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .btn-outline-white {
+      background: transparent;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: var(--radius-full);
+      border: 2px solid rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ── STATS STRIP ────────────────────────────────── */
+    .stats-strip {
+      background: var(--white);
+      padding: 36px 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .stats-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--gray-400); font-weight: 500; }
+
+    /* ── TESTIMONIALS ───────────────────────────────── */
+    .testimonials {
+      padding: 56px 24px;
+      background: var(--gray-50);
+    }
+    .testimonials-inner { max-width: 1280px; margin: 0 auto; }
+    .testimonials-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--gray-800);
+      margin-bottom: 36px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--gray-100);
+      box-shadow: var(--shadow-sm);
+    }
+    .testimonial-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; }
+    .testimonial-text { font-size: 0.9rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.9rem; font-weight: 700; color: var(--gray-800); }
+    .author-loc { font-size: 0.75rem; color: var(--gray-400); }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 24px;
+    }
+    .footer-brand-name { font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .social-btn:hover { background: var(--red); }
+    .footer-col-title { font-size: 0.88rem; font-weight: 700; color: white; margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-link { font-size: 0.83rem; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .footer-link:hover { color: white; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ── CART DRAWER ────────────────────────────────── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: 380px;
+      height: 100vh;
+      background: white;
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-drawer-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-800); }
+    .cart-close-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--gray-600);
+      background: white;
+    }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--gray-100); }
+    .cart-item-img { width: 60px; height: 60px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-800); margin-bottom: 2px; }
+    .cart-item-farm { font-size: 0.75rem; color: var(--gray-400); margin-bottom: 8px; }
+    .cart-item-controls { display: flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gray-200); background: white; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .qty-btn:hover { border-color: var(--red); color: var(--red); }
+    .qty-num { font-size: 0.88rem; font-weight: 700; min-width: 20px; text-align: center; }
+    .cart-item-price { font-size: 0.9rem; font-weight: 700; color: var(--gray-800); white-space: nowrap; }
+    .cart-footer { padding: 16px 20px; border-top: 1px solid var(--gray-200); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 14px; }
+    .cart-total-label { font-size: 1rem; font-weight: 600; color: var(--gray-800); }
+    .cart-total-amount { font-size: 1.2rem; font-weight: 800; color: var(--red); }
+    .btn-checkout {
+      width: 100%;
+      background: var(--red);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-checkout:hover { background: var(--red-dark); }
+
+    /* ── TOAST ──────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a1a1a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 3000;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── MOBILE RESPONSIVE ──────────────────────────── */
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: flex; }
+      .hero { padding: 40px 16px 56px; }
+      .search-bar { flex-direction: column; height: auto; border-radius: var(--radius-lg); padding: 12px; gap: 8px; }
+      .search-location, .search-product { border-right: none; border-bottom: 1px solid var(--gray-200); padding: 10px 12px; }
+      .search-product { border-bottom: none; }
+      .btn-search { border-radius: var(--radius-lg); padding: 12px; width: 100%; height: 44px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-item { border-right: none; border-bottom: 1px solid var(--gray-200); }
+      .feature-item:last-child { border-bottom: none; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .cart-drawer { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🌿</div>
+      <div class="nav-logo-text">Farm Fresh Direct</div>
+    </a>
+
+    <div class="nav-links">
+      <a href="marketplace.html" class="nav-link active">Shop</a>
+      <a href="#mandi" class="nav-link">Mandi</a>
+      <a href="b2b-portal.html" class="nav-link">Business</a>
+      <a href="farmer-dashboard.html" class="nav-link">For Farmers</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="openCart()" aria-label="Cart" id="cartBtn">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="toggleTheme()" aria-label="Theme" id="themeBtn">⚙️</button>
+      <button class="btn-signin" onclick="window.location.href='auth.html'">Sign in</button>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">Fresh from the farm,<br>delivered in minutes.</h1>
+    <p class="hero-subtitle">Order produce, dairy, and pantry staples from local growers near you.</p>
+
+    <div class="search-bar">
+      <div class="search-location">
+        <span class="search-location-icon">📍</span>
+        <input type="text" id="locationInput" value="Bengaluru, KA" placeholder="Your location" aria-label="Location">
+      </div>
+      <div class="search-product">
+        <span class="search-product-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search for tomatoes, eggs, honey..." aria-label="Search products" onkeydown="if(event.key==='Enter') performSearch()">
+      </div>
+      <button class="btn-search" onclick="performSearch()">Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CATEGORIES
+══════════════════════════════════════ -->
+<div class="categories-section">
+  <div class="categories-inner" id="categoryRow">
+    <div class="cat-pill active" onclick="filterCategory('all', this)">
+      <span class="cat-pill-icon">🗂️</span>
+      <span class="cat-pill-label">All</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('vegetables', this)">
+      <span class="cat-pill-icon">🥦</span>
+      <span class="cat-pill-label">Vegetables</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('fruits', this)">
+      <span class="cat-pill-icon">🍓</span>
+      <span class="cat-pill-label">Fruits</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('dairy', this)">
+      <span class="cat-pill-icon">🥛</span>
+      <span class="cat-pill-label">Dairy</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('pantry', this)">
+      <span class="cat-pill-icon">🧺</span>
+      <span class="cat-pill-label">Pantry</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('bakery', this)">
+      <span class="cat-pill-icon">🍞</span>
+      <span class="cat-pill-label">Bakery</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('grains', this)">
+      <span class="cat-pill-icon">🌾</span>
+      <span class="cat-pill-label">Grains</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('herbs', this)">
+      <span class="cat-pill-icon">🌿</span>
+      <span class="cat-pill-label">Herbs</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('spices', this)">
+      <span class="cat-pill-icon">🫚</span>
+      <span class="cat-pill-label">Spices</span>
+    </div>
+    <div class="cat-pill" onclick="filterCategory('organic', this)">
+      <span class="cat-pill-icon">✅</span>
+      <span class="cat-pill-label">Organic</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FEATURES STRIP
+══════════════════════════════════════ -->
+<div class="features-strip">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <div>
+        <div class="feature-title">Free Delivery</div>
+        <div class="feature-desc">On orders over ₹499</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <div>
+        <div class="feature-title">100% Fresh</div>
+        <div class="feature-desc">Harvested today, at your door</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔒</div>
+      <div>
+        <div class="feature-title">Secure Payments</div>
+        <div class="feature-desc">UPI, Cards & COD accepted</div>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🤝</div>
+      <div>
+        <div class="feature-title">Direct from Farmers</div>
+        <div class="feature-desc">No middlemen, better prices</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TRENDING / FARM CARDS
+══════════════════════════════════════ -->
+<section class="section" style="background:#fff;" id="trending">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">TRENDING NEAR YOU</div>
+        <h2 class="section-title" style="margin-bottom:0;" id="farmCount">9 farms delivering today</h2>
+      </div>
+      <a href="marketplace.html" class="view-all-link">View all →</a>
+    </div>
+
+    <div class="farms-grid" id="farmsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     POPULAR PRODUCTS
+══════════════════════════════════════ -->
+<section class="section" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow" style="color:#e8303a;">FRESH PICKS</div>
+        <h2 class="section-title" style="margin-bottom:0;">Popular right now</h2>
+      </div>
+      <a href="marketplace.html" class="view-all-link">See all →</a>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════ -->
+<div class="how-it-works" id="how-it-works">
+  <div class="how-inner">
+    <h2 class="how-title">How Farm Fresh Direct Works</h2>
+    <p class="how-subtitle">From your local farm to your kitchen in 4 simple steps</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">📍</div>
+        <div class="step-number">1</div>
+        <div class="step-title">Set Your Location</div>
+        <div class="step-desc">Enter your delivery address to discover verified farms within your area.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🛒</div>
+        <div class="step-number">2</div>
+        <div class="step-title">Browse & Add to Cart</div>
+        <div class="step-desc">Shop by category, filter by organic or price, and add items from multiple farms.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">💳</div>
+        <div class="step-number">3</div>
+        <div class="step-title">Pay Securely</div>
+        <div class="step-desc">Checkout with UPI, card, wallet, or cash on delivery — all fully encrypted.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🚀</div>
+        <div class="step-number">4</div>
+        <div class="step-title">Get it Delivered</div>
+        <div class="step-desc">Track your order in real time. Fresh produce at your door, guaranteed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-number" data-target="12500">0</div>
+      <div class="stat-label">Verified Farmers</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="850">0</div>
+      <div class="stat-label">Products Available</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="95">0</div>
+      <div class="stat-label">% On-Time Delivery</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="4">0</div>
+      <div class="stat-label">Cities Covered</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<div class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <h2 class="testimonials-title">What Our Customers Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The vegetables are so fresh! I got spinach that was literally harvested that morning. Tastes completely different from supermarket produce."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PR</div>
+          <div>
+            <div class="author-name">Priya Reddy</div>
+            <div class="author-loc">📍 Bengaluru</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a restaurant owner, I save nearly 30% compared to the wholesale market AND get fresher produce. The subscription model is fantastic."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Arjun Kulkarni</div>
+            <div class="author-loc">📍 Pune</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">"Being able to contact the farmer directly and know exactly where my food comes from gives me such peace of mind. Love this platform!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SM</div>
+          <div>
+            <div class="author-name">Sunita Menon</div>
+            <div class="author-loc">📍 Mumbai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FARMER CTA
+══════════════════════════════════════ -->
+<div class="farmer-cta" id="about">
+  <div class="farmer-cta-inner">
+    <h2>Are you a farmer? Start selling today.</h2>
+    <p>Join 12,500+ verified farmers already earning 40% more by selling directly to customers. Free registration, simple dashboard, no middlemen.</p>
+    <div class="cta-buttons">
+      <button class="btn-white" onclick="window.location.href='farmer-dashboard.html'">🌾 Join as Farmer</button>
+      <button class="btn-outline-white" onclick="window.location.href='b2b-portal.html'">🏢 Business Portal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">🌿 Farm Fresh Direct</div>
+        <p class="footer-desc">Connecting local farmers directly with customers. Fresher produce, better prices, zero middlemen.</p>
+        <div class="social-links">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">🐦</div>
+          <div class="social-btn">▶️</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="marketplace.html" class="footer-link">Shop Now</a>
+          <a href="farmer-dashboard.html" class="footer-link">Farmer Portal</a>
+          <a href="b2b-portal.html" class="footer-link">B2B / Business</a>
+          <a href="#how-it-works" class="footer-link">How It Works</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Categories</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Vegetables</a>
+          <a href="#" class="footer-link">Fruits</a>
+          <a href="#" class="footer-link">Dairy</a>
+          <a href="#" class="footer-link">Organic Products</a>
+          <a href="#" class="footer-link">Grains & Spices</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Help Center</a>
+          <a href="#" class="footer-link">Track Order</a>
+          <a href="#" class="footer-link">Returns Policy</a>
+          <a href="#" class="footer-link">Contact Us</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Farm Fresh Direct. All rights reserved.</span>
+      <span>Made with ❤️ for India's farmers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     CART DRAWER
+══════════════════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <span class="cart-drawer-title">🛒 Your Cart (<span id="cartCount">0</span> items)</span>
+    <button class="cart-close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <p style="text-align:center;color:#999;padding:40px 0;font-size:0.9rem;">Your cart is empty.<br>Add some fresh produce! 🌿</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="showToast('Redirecting to checkout...','✅')">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TOAST
+══════════════════════════════════════ -->
+<div class="toast" id="toast">✅ Added to cart</div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ── FARM & PRODUCT DATA ─────────────────────────────────
+const farms = [
+  { id:1, name:"Fresh Red Onions", category:"Vegetables", farmer:"Raju Kumar", location:"Nashik, MH", price:45, unit:"kg", rating:4.8, reviews:234, img:"images/onions.jpg", badge:"FRESH TODAY", organic:false },
+  { id:2, name:"Farm Brown Eggs", category:"Dairy", farmer:"Savita Devi", location:"Pune, MH", price:89, unit:"dozen", rating:4.9, reviews:512, img:"images/eggs.jpg", badge:"FRESH TODAY", organic:true },
+  { id:3, name:"Premium Strawberries", category:"Fruits", farmer:"Vinod Patil", location:"Mahabaleshwar, MH", price:120, unit:"250g", rating:4.7, reviews:189, img:"images/strawberries.jpg", badge:"FRESH TODAY", organic:true },
+  { id:4, name:"Sun-Ripened Tomatoes", category:"Vegetables", farmer:"Geetha Nair", location:"Hosur, TN", price:38, unit:"kg", rating:4.6, reviews:321, img:"images/tomatoes.jpg", badge:"FRESH TODAY", organic:false },
+  { id:5, name:"Farm Fresh Milk", category:"Dairy", farmer:"Suresh Yadav", location:"Anand, GJ", price:65, unit:"litre", rating:4.9, reviews:876, img:"images/milk.jpg", badge:"FRESH TODAY", organic:true },
+  { id:6, name:"Alphonso Mangoes", category:"Fruits", farmer:"Dinesh Kulkarni", location:"Ratnagiri, MH", price:350, unit:"kg", rating:4.8, reviews:654, img:"images/mangoes.jpg", badge:"FRESH TODAY", organic:false },
+];
+
+const products = [
+  { id:101, name:"Organic Spinach", category:"Vegetables", farm:"Green Valley Farm", price:35, unit:"bunch", img:"images/onions.jpg", organic:true },
+  { id:102, name:"Desi Eggs (12 pcs)", category:"Dairy", farm:"Happy Hens Farm", price:89, unit:"pack", img:"images/eggs.jpg", organic:false },
+  { id:103, name:"Fresh Strawberries", category:"Fruits", farm:"Berry Bliss Farm", price:110, unit:"250g", img:"images/strawberries.jpg", organic:true },
+  { id:104, name:"Cherry Tomatoes", category:"Vegetables", farm:"Sunrise Agro", price:58, unit:"500g", img:"images/tomatoes.jpg", organic:false },
+  { id:105, name:"A2 Cow Milk", category:"Dairy", farm:"Gir Gaushala", price:80, unit:"litre", img:"images/milk.jpg", organic:true },
+  { id:106, name:"Hapus Mangoes", category:"Fruits", farm:"Konkan Orchards", price:320, unit:"kg", img:"images/mangoes.jpg", organic:false },
+  { id:107, name:"Red Onions", category:"Vegetables", farm:"Nashik Farms", price:42, unit:"kg", img:"images/onions.jpg", organic:false },
+  { id:108, name:"Free Range Eggs", category:"Dairy", farm:"Nature's Nest", price:95, unit:"dozen", img:"images/eggs.jpg", organic:true },
+];
+
+// ── CART STATE ──────────────────────────────────────────
+let cart = JSON.parse(localStorage.getItem('f2u_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('f2u_cart', JSON.stringify(cart));
+  updateCartUI();
+}
+
+function addToCart(id, name, price, unit, img, farm) {
+  const existing = cart.find(i => i.id === id);
+  if (existing) { existing.qty += 1; }
+  else { cart.push({ id, name, price, unit, img, farm: farm || 'Local Farm', qty: 1 }); }
+  saveCart();
+  showToast(`${name} added to cart`, '✅');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  renderCartItems();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else { saveCart(); renderCartItems(); }
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+  document.getElementById('cartCount').textContent = total;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cartItemsList');
+  const footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    list.innerHTML = `<p style="text-align:center;color:#999;padding:40px 0;font-size:0.9rem;">Your cart is empty.<br>Add some fresh produce! 🌿</p>`;
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-farm">${item.farm}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, +1)">+</button>
+        </div>
+      </div>
+      <div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toFixed(0)}</div>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = `₹${total.toFixed(0)}`;
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── RENDER FARM CARDS ───────────────────────────────────
+function renderFarms(data) {
+  const grid = document.getElementById('farmsGrid');
+  grid.innerHTML = data.map(f => `
+    <div class="farm-card" onclick="void(0)">
+      <div class="farm-card-image">
+        <img src="${f.img}" alt="${f.name}" loading="lazy">
+        <div class="fresh-badge">${f.badge}</div>
+        <div class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this)">🤍</div>
+      </div>
+      <div class="farm-card-body">
+        <div class="farm-card-category">${f.category}${f.organic ? ' · 🌿 Organic' : ''}</div>
+        <div class="farm-card-name">${f.name}</div>
+        <div class="farm-card-farmer">🧑‍🌾 ${f.farmer} &nbsp;·&nbsp; 📍 ${f.location}</div>
+        <div class="farm-card-footer">
+          <div>
+            <div class="farm-card-price">₹${f.price} <span>/ ${f.unit}</span></div>
+            <div class="farm-card-rating">⭐ ${f.rating} (${f.reviews})</div>
+          </div>
+          <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart(${f.id},'${f.name}',${f.price},'${f.unit}','${f.img}','${f.farmer}')">Add +</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER PRODUCT CARDS ────────────────────────────────
+function renderProducts(data) {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = data.map(p => `
+    <div class="product-card">
+      <div class="product-card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.organic ? '<span class="organic-tag">Organic</span>' : ''}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-name">${p.name}</div>
+        <div class="product-card-farm">🌾 ${p.farm}</div>
+        <div class="product-card-footer">
+          <div class="product-price">₹${p.price} <small>/ ${p.unit}</small></div>
+          <button class="btn-plus" onclick="addToCart(${p.id},'${p.name}',${p.price},'${p.unit}','${p.img}','${p.farm}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── CATEGORY FILTER ─────────────────────────────────────
+let activeCategory = 'all';
+function filterCategory(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = cat === 'all' ? farms : farms.filter(f => f.category.toLowerCase() === cat || (cat === 'organic' && f.organic));
+  renderFarms(filtered);
+  document.getElementById('farmCount').textContent = `${filtered.length} farm${filtered.length !== 1 ? 's' : ''} delivering today`;
+}
+
+// ── SEARCH ──────────────────────────────────────────────
+function performSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) { renderFarms(farms); return; }
+  const filtered = farms.filter(f => f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q));
+  renderFarms(filtered);
+  document.getElementById('farmCount').textContent = `${filtered.length} result${filtered.length !== 1 ? 's' : ''} for "${q}"`;
+  document.getElementById('trending').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── WISHLIST TOGGLE ─────────────────────────────────────
+function toggleWish(btn) {
+  const liked = btn.textContent === '❤️';
+  btn.textContent = liked ? '🤍' : '❤️';
+  showToast(liked ? 'Removed from wishlist' : 'Added to wishlist', liked ? '💔' : '❤️');
+}
+
+// ── TOAST ────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, icon = '✅') {
+  const t = document.getElementById('toast');
+  t.innerHTML = `${icon} ${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── STATS COUNTER ANIMATION ─────────────────────────────
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    const suffix = el.parentElement.querySelector('.stat-label')?.textContent.includes('%') ? '%' : '+';
+    const formatNum = n => target >= 1000 ? (n/1000).toFixed(1) + 'K' : n;
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = formatNum(Math.floor(current)) + (current >= target ? suffix : '');
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  });
+}
+
+// ── INTERSECTION OBSERVER FOR STATS ─────────────────────
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObserver.disconnect(); } });
+}, { threshold: 0.4 });
+document.querySelectorAll('.stats-strip').forEach(el => statsObserver.observe(el));
+
+// ── NAVBAR SCROLL SHADOW ────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.10)' : '';
+});
+
+// ── INIT ─────────────────────────────────────────────────
+renderFarms(farms);
+renderProducts(products);
+updateCartUI();
+</script>
+</body>
+</html>
