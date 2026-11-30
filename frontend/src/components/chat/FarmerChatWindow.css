@@ -1,0 +1,153 @@
+.farmer-chat-container {
+  position: fixed;
+  bottom: 28px;
+  right: 100px;
+  width: 380px;
+  height: 600px;
+  max-height: calc(100vh - 80px);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2400;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.farmer-chat-header {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: white;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.farmer-chat-avatar-header {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255,255,255,0.2);
+}
+
+.farmer-chat-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.farmer-chat-sub {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.farmer-chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fth-msg-row.customer {
+  justify-content: flex-end;
+}
+
+.fth-msg-row.farmer {
+  justify-content: flex-start;
+}
+
+.fth-chat-bubble.customer {
+  background: #16a34a;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.fth-chat-bubble.farmer {
+  background: white;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.chat-msg-time {
+  font-size: 9px;
+  opacity: 0.75;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.chat-msg-attachment {
+  margin-top: 6px;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.chat-emoji-row {
+  display: flex;
+  gap: 6px;
+  padding: 6px 16px;
+  border-top: 1px solid #f1f5f9;
+  background: white;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.emoji-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: transform 0.1s;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.2);
+}
+
+.farmer-chat-file-preview {
+  padding: 8px 16px;
+  background: white;
+  border-top: 1px solid #f1f5f9;
+}
+
+.preview-pill {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.preview-pill img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.remove-preview {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .farmer-chat-container {
+    width: calc(100% - 32px);
+    right: 16px;
+    left: 16px;
+    bottom: 80px;
+    height: 480px;
+  }
+}

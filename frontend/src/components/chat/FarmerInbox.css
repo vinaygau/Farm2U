@@ -1,0 +1,337 @@
+.farmer-inbox-root {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 580px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Sidebar threads list */
+.farmer-inbox-sidebar {
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.inbox-header-title {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 18px;
+  margin: 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: white;
+  color: #1e293b;
+}
+
+.inbox-threads-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-threads {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 40px;
+}
+
+.inbox-thread-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inbox-thread-card:hover {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+}
+
+.inbox-thread-card.active {
+  background: #eafaf1;
+  border-color: #86efac;
+}
+
+.thread-customer-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.thread-badge {
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+
+.thread-last-msg {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread-time {
+  font-size: 10px;
+  color: #94a3b8;
+  align-self: flex-end;
+}
+
+/* Chatpane layout */
+.farmer-inbox-chatpane {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  position: relative;
+}
+
+.chatpane-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 13px;
+  gap: 12px;
+}
+
+.chatpane-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  flex-shrink: 0;
+}
+
+.chatpane-status {
+  font-size: 11px;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.chatpane-messages {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inbox-msg-row {
+  display: flex;
+  width: 100%;
+}
+
+.inbox-msg-row.customer {
+  justify-content: flex-start;
+}
+
+.inbox-msg-row.farmer {
+  justify-content: flex-end;
+}
+
+.inbox-chat-bubble {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.inbox-chat-bubble.customer {
+  background: white;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.inbox-chat-bubble.farmer {
+  background: #16a34a;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.inbox-msg-time {
+  font-size: 9px;
+  opacity: 0.75;
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.chatpane-input-area {
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  background: white;
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.chatpane-input {
+  flex: 1;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.chatpane-input:focus {
+  border-color: #16a34a;
+  background: white;
+}
+
+.chatpane-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #16a34a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.chatpane-send-btn:hover {
+  transform: scale(1.05);
+}
+
+.chatpane-send-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Customer Details Panel */
+.farmer-inbox-custprofile {
+  width: 250px;
+  background: #f8fafc;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.custprofile-header {
+  padding: 24px 16px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  background: white;
+}
+
+.custprofile-avatar {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.custprofile-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 4px 0;
+}
+
+.custprofile-badge {
+  font-size: 10px;
+  background: #fef3c7;
+  color: #d97706;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.custprofile-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.custprofile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.custprofile-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.custprofile-val {
+  font-size: 12px;
+  color: #334155;
+  word-break: break-all;
+}
+
+.custprofile-metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.metric-box {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.metric-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.metric-lbl {
+  font-size: 9px;
+  color: #64748b;
+}
+
+.custprofile-preferences {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #475569;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 8px;
+  border-radius: 8px;
+}
+
