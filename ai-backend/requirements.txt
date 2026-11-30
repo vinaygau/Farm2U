@@ -4,5 +4,6 @@ pydantic
 supabase
 httpx
 python-dotenv
+python-multipart
 faster-whisper
 pyttsx3
