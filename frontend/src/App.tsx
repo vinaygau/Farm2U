@@ -17,7 +17,7 @@ import CustomerProfileModal from './components/chat/CustomerProfileModal';
 import RecipeModal from './components/chat/RecipeModal';
 import SubscriptionBoxModal from './components/chat/SubscriptionBoxModal';
 import { ZomatoOrderTrackingModal } from './components/ZomatoOrderTrackingModal';
-import { supabase, syncGetProducts, syncPublishProduct } from './supabaseClient';
+import { supabase, syncGetAuthUser, syncGetProducts, syncPublishProduct, syncSignOut } from './supabaseClient';
 
 // ── TYPES & INTERFACES ──────────────────────────────────
 interface FarmProductDetails {
@@ -100,12 +100,12 @@ interface MandiHistory {
 
 // ── STATIC DATA ─────────────────────────────────────────
 const initialFarms: Farm[] = [
-  { id: 1, name: "Fresh Red Onions", category: "Vegetables", farmer: "Demo Grower", location: "Local area", price: 45, unit: "kg", rating: 4.8, reviews: 234, img: "./images/onions.jpg", badge: "FRESH TODAY", organic: false },
-  { id: 2, name: "Farm Brown Eggs", category: "Dairy", farmer: "Demo Grower", location: "Local area", price: 89, unit: "dozen", rating: 4.9, reviews: 512, img: "./images/eggs.jpg", badge: "FRESH TODAY", organic: true },
-  { id: 3, name: "Premium Strawberries", category: "Fruits", farmer: "Demo Grower", location: "Local area", price: 120, unit: "250g", rating: 4.7, reviews: 189, img: "./images/strawberries.jpg", badge: "FRESH TODAY", organic: true },
-  { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", farmer: "Demo Grower", location: "Local area", price: 38, unit: "kg", rating: 4.6, reviews: 321, img: "./images/tomatoes.jpg", badge: "FRESH TODAY", organic: false },
-  { id: 5, name: "Farm Fresh Milk", category: "Dairy", farmer: "Demo Grower", location: "Local area", price: 65, unit: "litre", rating: 4.9, reviews: 876, img: "./images/milk.jpg", badge: "FRESH TODAY", organic: true },
-  { id: 6, name: "Alphonso Mangoes", category: "Fruits", farmer: "Demo Grower", location: "Local area", price: 350, unit: "kg", rating: 4.8, reviews: 654, img: "./images/mangoes.jpg", badge: "FRESH TODAY", organic: false },
+  { id: 1, name: "Fresh Red Onions", category: "Vegetables", farmer: "Raju Kumar", location: "Nashik, MH", price: 45, unit: "kg", rating: 4.8, reviews: 234, img: "./images/onions.jpg", badge: "FRESH TODAY", organic: false },
+  { id: 2, name: "Farm Brown Eggs", category: "Dairy", farmer: "Savita Devi", location: "Pune, MH", price: 89, unit: "dozen", rating: 4.9, reviews: 512, img: "./images/eggs.jpg", badge: "FRESH TODAY", organic: true },
+  { id: 3, name: "Premium Strawberries", category: "Fruits", farmer: "Vinod Patil", location: "Mahabaleshwar, MH", price: 120, unit: "250g", rating: 4.7, reviews: 189, img: "./images/strawberries.jpg", badge: "FRESH TODAY", organic: true },
+  { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", farmer: "Geetha Nair", location: "Hosur, TN", price: 38, unit: "kg", rating: 4.6, reviews: 321, img: "./images/tomatoes.jpg", badge: "FRESH TODAY", organic: false },
+  { id: 5, name: "Farm Fresh Milk", category: "Dairy", farmer: "Suresh Yadav", location: "Anand, GJ", price: 65, unit: "litre", rating: 4.9, reviews: 876, img: "./images/milk.jpg", badge: "FRESH TODAY", organic: true },
+  { id: 6, name: "Alphonso Mangoes", category: "Fruits", farmer: "Dinesh Kulkarni", location: "Ratnagiri, MH", price: 350, unit: "kg", rating: 4.8, reviews: 654, img: "./images/mangoes.jpg", badge: "FRESH TODAY", organic: false },
 ];
 
 const initialProducts: Product[] = [
@@ -115,7 +115,7 @@ const initialProducts: Product[] = [
   { id: 104, name: "Cherry Tomatoes", category: "Vegetables", farm: "Sunrise Agro", price: 58, unit: "500g", img: "./images/tomatoes.jpg", organic: false },
   { id: 105, name: "A2 Cow Milk", category: "Dairy", farm: "Gir Gaushala", price: 80, unit: "litre", img: "./images/milk.jpg", organic: true },
   { id: 106, name: "Hapus Mangoes", category: "Fruits", farm: "Konkan Orchards", price: 320, unit: "kg", img: "./images/mangoes.jpg", organic: false },
-  { id: 107, name: "Red Onions", category: "Vegetables", farm: "Local area Farms", price: 42, unit: "kg", img: "./images/onions.jpg", organic: false },
+  { id: 107, name: "Red Onions", category: "Vegetables", farm: "Nashik Farms", price: 42, unit: "kg", img: "./images/onions.jpg", organic: false },
   { id: 108, name: "Free Range Eggs", category: "Dairy", farm: "Nature's Nest", price: 95, unit: "dozen", img: "./images/eggs.jpg", organic: true },
 ];
 
@@ -152,20 +152,20 @@ const vegMeta: { [key: string]: { emoji: string; unit: string; name: string; img
 const farmDetailsList: FarmDetails[] = [
   {
     id: 1,
-    name: "Local Produce Farm",
-    farmer: "Demo Grower",
-    location: "Local area",
+    name: "Raju's Red Earth Farm",
+    farmer: "Raju Kumar",
+    location: "Nashik, MH",
     distance: "12 km",
     rating: 4.8,
     reviews: 234,
     farmingType: 'Natural',
     deliveryStatus: 'Free Delivery',
-    coverImg: "./images/onions.jpg",
+    coverImg: "./images/raju_farm.jpg",
     logo: "FARM",
-    story: "Demo's family has been cultivating red onions in the black cotton soil of Local area for three generations. By shifting to water-efficient drip irrigation and biological pest control, they deliver firm, rich onions while caring for the local watershed.",
+    story: "Raju's family has been cultivating red onions in the black cotton soil of Nashik for three generations. By shifting to water-efficient drip irrigation and biological pest control, they deliver firm, rich onions while caring for the local watershed.",
     practices: ["Drip Irrigation", "Zero Chemical Pesticides", "Soil Health Monitoring"],
     certifications: ["FSSAI Certified", "Residue-Free"],
-    phone: "",
+    phone: "+91 98234 56789",
     products: [
       { id: 1, name: "Fresh Red Onions", category: "Vegetables", price: 45, unit: "kg", img: "./images/onions.jpg", organic: false },
       { id: 104, name: "Cherry Tomatoes", category: "Vegetables", price: 58, unit: "500g", img: "./images/tomatoes.jpg", organic: false }
@@ -173,20 +173,20 @@ const farmDetailsList: FarmDetails[] = [
   },
   {
     id: 2,
-    name: "Poultry Farm",
-    farmer: "Demo Grower",
-    location: "Local area",
+    name: "Savita's Happy Hens Farm",
+    farmer: "Savita Devi",
+    location: "Pune, MH",
     distance: "8 km",
     rating: 4.9,
     reviews: 512,
     farmingType: 'Organic',
     deliveryStatus: 'Next Morning',
-    coverImg: "./images/eggs.jpg",
+    coverImg: "./images/savita_farm.jpg",
     logo: "POULTRY",
-    story: "Starting with just 20 free-range chickens, Demo has built a cooperative network supporting dozens of local women. Her pasture-raised hens feed on organic grain and wild greens, producing high-protein brown eggs with thick golden yolks.",
+    story: "Starting with just 20 free-range chickens, Savita has built a cooperative network supporting dozens of local women. Her pasture-raised hens feed on organic grain and wild greens, producing high-protein brown eggs with thick golden yolks.",
     practices: ["Pasture-Raised", "Antibiotic-Free", "Natural Feeds Only"],
     certifications: ["Organic India Certified", "FSSAI Certified"],
-    phone: "",
+    phone: "+91 97123 45678",
     products: [
       { id: 2, name: "Farm Brown Eggs", category: "Dairy", price: 89, unit: "dozen", img: "./images/eggs.jpg", organic: true },
       { id: 108, name: "Free Range Eggs", category: "Dairy", price: 95, unit: "dozen", img: "./images/eggs.jpg", organic: true }
@@ -194,20 +194,20 @@ const farmDetailsList: FarmDetails[] = [
   },
   {
     id: 3,
-    name: "Orchard Farm",
-    farmer: "Demo Grower",
-    location: "Local area",
+    name: "Patil Hill Orchards",
+    farmer: "Vinod Patil",
+    location: "Mahabaleshwar, MH",
     distance: "45 km",
     rating: 4.7,
     reviews: 189,
     farmingType: 'Organic',
     deliveryStatus: 'Delivers in 2 days',
-    coverImg: "./images/strawberries.jpg",
+    coverImg: "./images/patil_farm.jpg",
     logo: "ORCHARD",
-    story: "Tucked away in the foggy mountains of Local area, Demo's orchards produce sweet, bright red strawberries. They prioritize manual weeding, organic compost, and natural spring irrigation.",
+    story: "Tucked away in the foggy mountains of Mahabaleshwar, Vinod's orchards produce sweet, bright red strawberries. They prioritize manual weeding, organic compost, and natural spring irrigation.",
     practices: ["Spring Water Irrigation", "Manual Weeding", "Natural Compost"],
     certifications: ["APEDA Certified", "GlobalGAP Certified"],
-    phone: "",
+    phone: "+91 94567 12345",
     products: [
       { id: 3, name: "Premium Strawberries", category: "Fruits", price: 120, unit: "250g", img: "./images/strawberries.jpg", organic: true },
       { id: 103, name: "Fresh Strawberries", category: "Fruits", price: 110, unit: "250g", img: "./images/strawberries.jpg", organic: true }
@@ -215,40 +215,40 @@ const farmDetailsList: FarmDetails[] = [
   },
   {
     id: 4,
-    name: "Sunshine Farm",
-    farmer: "Demo Grower",
-    location: "Local area",
+    name: "Geetha's Sunshine Farms",
+    farmer: "Geetha Nair",
+    location: "Hosur, TN",
     distance: "30 km",
     rating: 4.6,
     reviews: 321,
     farmingType: 'Natural',
     deliveryStatus: 'Ships in 1 day',
-    coverImg: "./images/tomatoes.jpg",
+    coverImg: "./images/nilgiri_farm.jpg",
     logo: "FARMS",
-    story: "Demo Grower operates a warm-climate farm in Local area, utilizing cow-dung compost and zero synthetic inputs to grow firm, rich tomatoes.",
+    story: "Geetha Nair operates a warm-climate farm in Hosur, utilizing cow-dung compost and zero synthetic inputs to grow firm, rich tomatoes.",
     practices: ["Zero synthetic inputs", "Cow-dung composting", "Integrated Pest Management"],
     certifications: ["Natural Farming Certified", "State Best Farmer Award 2024"],
-    phone: "",
+    phone: "+91 89234 56780",
     products: [
       { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", price: 38, unit: "kg", img: "./images/tomatoes.jpg", organic: false }
     ]
   },
   {
     id: 5,
-    name: "Dairy Farm",
-    farmer: "Demo Grower",
-    location: "Local area",
+    name: "Yadav Gir Gaushala",
+    farmer: "Suresh Yadav",
+    location: "Anand, GJ",
     distance: "28 km",
     rating: 4.9,
     reviews: 876,
     farmingType: 'Natural',
     deliveryStatus: 'Free Delivery',
-    coverImg: "./images/milk.jpg",
+    coverImg: "./images/yadav_farm.jpg",
     logo: "DAIRY",
-    story: "Demo operates a gaushala dedicated to native Gir cows. Raised on open pastures without any artificial hormones, the cows produce high-quality A2 milk which is bottled and shipped within hours of milking.",
+    story: "Suresh operates a gaushala dedicated to native Gir cows. Raised on open pastures without any artificial hormones, the cows produce high-quality A2 milk which is bottled and shipped within hours of milking.",
     practices: ["Free-grazing native cows", "No growth hormones", "Traceable milk processing"],
     certifications: ["A2 Milk Certified", "FSSAI Certified"],
-    phone: "",
+    phone: "+91 96789 01234",
     products: [
       { id: 5, name: "Farm Fresh Milk", category: "Dairy", price: 65, unit: "litre", img: "./images/milk.jpg", organic: true },
       { id: 105, name: "A2 Cow Milk", category: "Dairy", price: 80, unit: "litre", img: "./images/milk.jpg", organic: true }
@@ -256,9 +256,9 @@ const farmDetailsList: FarmDetails[] = [
   },
   {
     id: 6,
-    name: "Mango Orchard",
-    farmer: "Demo Grower",
-    location: "Local area",
+    name: "Kulkarni Orchards, Devgad",
+    farmer: "Dinesh Kulkarni",
+    location: "Ratnagiri, MH",
     distance: "180 km",
     rating: 4.8,
     reviews: 654,
@@ -266,10 +266,10 @@ const farmDetailsList: FarmDetails[] = [
     deliveryStatus: 'Delivers in 3 days',
     coverImg: "./images/mangoes.jpg",
     logo: "MANGO",
-    story: "Demo is a third-generation Alphonso mango grower in Local area. His 50-year-old trees yield sweet, premium Hapus wrapped in paper.",
+    story: "Dinesh is a third-generation Alphonso mango grower in Ratnagiri. His 50-year-old trees yield sweet, premium Hapus wrapped in paper.",
     practices: ["50+ year old trees", "Zero chemical ripening", "Hand-graded fruits"],
     certifications: ["GI Tag Certified - Alphonso", "APEDA Export Certified"],
-    phone: "",
+    phone: "+91 99876 54321",
     products: [
       { id: 6, name: "Alphonso Mangoes", category: "Fruits", price: 350, unit: "kg", img: "./images/mangoes.jpg", organic: false }
     ]
@@ -285,8 +285,8 @@ const recipesList = [
     img: './images/tomatoes.jpg',
     desc: 'Rich, creamy curry made with fresh country tomatoes and organic cottage cheese paneer.',
     ingredients: [
-      { id: 104, name: 'Cherry Tomatoes', price: 58, unit: '500g', farm: 'Demo Grower' },
-      { id: 105, name: 'A2 Cow Milk', price: 80, unit: 'litre', farm: 'Demo Grower' },
+      { id: 104, name: 'Cherry Tomatoes', price: 58, unit: '500g', farm: 'Raju Kumar' },
+      { id: 105, name: 'A2 Cow Milk', price: 80, unit: 'litre', farm: 'Suresh Yadav' },
     ]
   },
   {
@@ -297,8 +297,8 @@ const recipesList = [
     img: './images/strawberries.jpg',
     desc: 'A delicious bowl of vine-ripened organic strawberries and natural cow milk.',
     ingredients: [
-      { id: 3, name: 'Premium Strawberries', price: 120, unit: '250g', farm: 'Demo Grower' },
-      { id: 5, name: 'Farm Fresh Milk', price: 65, unit: 'litre', farm: 'Demo Grower' },
+      { id: 3, name: 'Premium Strawberries', price: 120, unit: '250g', farm: 'Vinod Patil' },
+      { id: 5, name: 'Farm Fresh Milk', price: 65, unit: 'litre', farm: 'Suresh Yadav' },
     ]
   }
 ];
@@ -310,7 +310,7 @@ const farmBoxesList = [
     freq: 'Every Sunday',
     price: 399,
     img: './images/onions.jpg',
-    desc: 'Assorted seasonal vegetables: Onions, Tomatoes, Potatoes, Spinach, and Herbs direct from nearby Demo Grower.',
+    desc: 'Assorted seasonal vegetables: Onions, Tomatoes, Potatoes, Spinach, and Herbs direct from nearby Raju Kumar.',
     items: 'Onions (2kg), Tomatoes (1kg), Potatoes (2kg), Leafy Greens (2 bunches)'
   },
   {
@@ -342,9 +342,9 @@ export default function App() {
   const [detailedFarmsList] = useState<FarmDetails[]>(farmDetailsList);
 
   const [farmerCrops, setFarmerCrops] = useState<any[]>([
-    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: 'Demo Grower', location: 'Local area', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: './images/onions.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: 'Demo Grower', location: 'Local area', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: './images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: 'Demo Grower', location: 'Local area', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: './images/strawberries.jpg', badge: 'POPULAR', organic: true },
+    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: './images/onions.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: './images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: './images/strawberries.jpg', badge: 'POPULAR', organic: true },
   ]);
 
   const [farmerInventory, setFarmerInventory] = useState<any[]>([
@@ -353,9 +353,17 @@ export default function App() {
     { id: 5, name: 'Premium Strawberries', stock: 85, minLimit: 15, harvestDate: '2026-07-15', expiryDate: '2026-07-22', freshness: '95%', capacity: 65 },
   ]);
 
-  const [farmerOrders, setFarmerOrders] = useState<any[]>([]);
+  const [farmerOrders, setFarmerOrders] = useState<any[]>([
+    { id: 'F2U-9402', customer: 'Priya Reddy', items: 'Fresh Red Onions (5 kg)', total: 225, date: 'Today, 10:15 AM', status: 'New', shippingPartner: 'Delhivery' },
+    { id: 'F2U-9381', customer: 'Arjun Kulkarni', items: 'Cherry Tomatoes (2 kg), Onions (10 kg)', total: 566, date: 'Yesterday', status: 'Accepted', shippingPartner: 'Shadowfax' },
+    { id: 'F2U-9204', customer: 'Sunita Menon', items: 'Premium Strawberries (2 units)', total: 240, date: '14 Jul 2026', status: 'Delivered', shippingPartner: 'Delhivery' },
+  ]);
 
-  const [activeOrders, setActiveOrders] = useState<any[]>([]);
+  const [activeOrders, setActiveOrders] = useState([
+    { id: "1001", items: "Fresh Red Onions x2kg", status: "Shipped", location: "5 km away (Near Hebbal Flyover)", eta: "15 minutes", amount: 90 },
+    { id: "1002", items: "Premium Strawberries x1 pack, Farm Fresh Milk x2 litres", status: "Processing at Patil Hill Orchards", location: "Harvesting crop", eta: "Tomorrow morning", amount: 250 },
+    { id: "1003", items: "Farm Brown Eggs x1 dozen", status: "Delivered", location: "Delivered at doorstep", eta: "Delivered today at 11:30 AM", amount: 89 }
+  ]);
 
   const aiCallbacks = {
     trackOrder: (orderId: string) => {
@@ -396,7 +404,7 @@ export default function App() {
     getMandiPrices: (city: string, vegetable?: string) => {
       const cityData = mandiPrices[city];
       if (!cityData) {
-        return `We currently do not track mandi indices in ${city}. Available cities: Local area, Local area, Local area, Delhi, Hyderabad, Chennai, Ahmedabad, Kolkata.`;
+        return `We currently do not track mandi indices in ${city}. Available cities: Bengaluru, Mumbai, Pune, Delhi, Hyderabad, Chennai, Ahmedabad, Kolkata.`;
       }
       if (vegetable) {
         const rate = cityData[vegetable];
@@ -428,16 +436,10 @@ export default function App() {
     }
   };
   
-  const [user, setUser] = useState<{ name: string; email: string; role?: 'customer' | 'farmer' } | null>(() => {
-    try {
-      const saved = localStorage.getItem('f2u_user');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [user, setUser] = useState<{ name: string; email: string; role?: 'customer' | 'farmer' } | null>(null);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
-  const [onboardingMode, setOnboardingMode] = useState<'welcome' | 'signin' | 'signup' | 'reset'>('welcome');
+  const [onboardingMode, setOnboardingMode] = useState<'welcome' | 'signin' | 'signup' | 'forgot' | 'reset'>('welcome');
+  const [authModalError, setAuthModalError] = useState('');
 
   const handleFarmerPortalClick = () => {
     if (!user) {
@@ -455,7 +457,7 @@ export default function App() {
   };
 
   const handleUpdateUserRole = (newRole: 'customer' | 'farmer') => {
-    const updatedUser = { ...(user || { name: 'Farmer User', email: 'demo@example.invalid' }), role: newRole };
+    const updatedUser = { ...(user || { name: 'Farmer User', email: 'farmer@farm2u.com' }), role: newRole };
     setUser(updatedUser);
     localStorage.setItem('f2u_user', JSON.stringify(updatedUser));
     if (newRole === 'farmer') {
@@ -483,7 +485,7 @@ export default function App() {
     paymentMethod: string;
     date: string;
   } | null>(null);
-  const [checkoutAddress, setCheckoutAddress] = useState('Your delivery area');
+  const [checkoutAddress, setCheckoutAddress] = useState('402, Green Park Residency, Indiranagar, Bengaluru');
   const [checkoutType, setCheckoutType] = useState<'Home' | 'Work' | 'Other'>('Home');
   const [checkoutSlot, setCheckoutSlot] = useState('⚡ Instant Express (15-25 Mins)');
   const [checkoutPayment, setCheckoutPayment] = useState('Cash / Pay on Delivery');
@@ -552,13 +554,13 @@ export default function App() {
   // ── SHOP STATES ────────────────────────────────────────
   const [shopCategory, setShopCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [location, setLocation] = useState('Local area, KA');
+  const [location, setLocation] = useState('Bengaluru, KA');
 
   // Stats Counters
   const [stats, setStats] = useState({ farmers: 0, products: 0, ontime: 0, cities: 0 });
 
   // ── MANDI STATES ───────────────────────────────────────
-  const [mandiCity, setMandiCity] = useState('Local area');
+  const [mandiCity, setMandiCity] = useState('Mumbai');
   const [mandiSearch, setMandiSearch] = useState('');
   const [mandiSort, setMandiSort] = useState<'name' | 'price' | 'change'>('name');
   const [mandiPrices, setMandiPrices] = useState<MandiPrices>(() => {
@@ -591,7 +593,7 @@ export default function App() {
   const [quoteQty, setQuoteQty] = useState('');
   const [quoteBuyerName, setQuoteBuyerName] = useState('');
   const [quoteBuyerPhone, setQuoteBuyerPhone] = useState('');
-  const [quoteDeliveryCity, setQuoteDeliveryCity] = useState('Local area');
+  const [quoteDeliveryCity, setQuoteDeliveryCity] = useState('Mumbai');
 
   // ── EFFECTS ────────────────────────────────────────────
   // Persist Cart
@@ -638,69 +640,53 @@ export default function App() {
     loadProducts();
 
     const supabaseClient = supabase;
-    if (!supabaseClient) return;
+    if (!supabaseClient) {
+      localStorage.removeItem('f2u_user');
+      return;
+    }
 
-    supabaseClient.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        supabaseClient
-          .from('profiles')
-          .select('*')
-          .eq('id', session.user.id)
-          .single()
-          .then(({ data: profile, error: pError }) => {
-            let uName = session.user.email?.split('@')[0] || 'Google User';
-            uName = uName.charAt(0).toUpperCase() + uName.slice(1);
-            let uRole: 'customer' | 'farmer' = 'customer';
-
-            if (!pError && profile) {
-              uName = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || uName;
-              uRole = (profile.role === 'restaurant' ? 'customer' : profile.role) as any || 'customer';
-            }
-
-            const u = {
-              name: uName,
-              email: session.user.email || '',
-              role: uRole
-            };
-            setUser(u);
-            localStorage.setItem('f2u_user', JSON.stringify(u));
-          });
-      }
-    });
-
+    let active = true;
+    let profileRequest = 0;
     const { data: { subscription } } = supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (!session?.user) {
+        setUser(null);
+        localStorage.removeItem('f2u_user');
+        return;
+      }
+
       if (event === 'PASSWORD_RECOVERY') {
         setOnboardingMode('reset');
+        setAuthModalError('');
         setIsOnboardingOpen(true);
+        window.history.replaceState({}, document.title, window.location.pathname);
       }
-      if (session?.user) {
-        supabaseClient
-          .from('profiles')
-          .select('*')
-          .eq('id', session.user.id)
-          .single()
-          .then(({ data: profile, error: pError }) => {
-            let uName = session.user.email?.split('@')[0] || 'Google User';
-            uName = uName.charAt(0).toUpperCase() + uName.slice(1);
-            let uRole: 'customer' | 'farmer' = 'customer';
 
-            if (!pError && profile) {
-              uName = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || uName;
-              uRole = (profile.role === 'restaurant' ? 'customer' : profile.role) as any || 'customer';
-            }
-
-            const u = {
-              name: uName,
-              email: session.user.email || '',
-              role: uRole
-            };
-            setUser(u);
-            localStorage.setItem('f2u_user', JSON.stringify(u));
-          });
-      }
+      const request = ++profileRequest;
+      queueMicrotask(() => {
+        void syncGetAuthUser(session.user).then(authUser => {
+          if (!active || request !== profileRequest) return;
+          const loggedInUser = {
+            name: authUser.name,
+            email: authUser.email,
+            role: authUser.role === 'farmer' ? 'farmer' as const : 'customer' as const
+          };
+          setUser(loggedInUser);
+          localStorage.setItem('f2u_user', JSON.stringify(loggedInUser));
+        });
+      });
     });
 
+    const callbackUrl = new URL(window.location.href);
+    const oauthError = callbackUrl.searchParams.get('error_description') || callbackUrl.searchParams.get('error');
+    if (oauthError) {
+      setOnboardingMode('signin');
+      setAuthModalError(oauthError.replace(/\+/g, ' '));
+      setIsOnboardingOpen(true);
+      window.history.replaceState({}, document.title, callbackUrl.pathname);
+    }
+
     return () => {
+      active = false;
       subscription.unsubscribe();
     };
   }, []);
@@ -972,7 +958,7 @@ export default function App() {
                           {user.name}
                         </div>
                         <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {user.email || 'demo@example.invalid'}
+                          {user.email || 'user@farm2u.com'}
                         </div>
                         <span style={{ display: 'inline-block', marginTop: 6, fontSize: 9, fontWeight: 900, background: user.role === 'farmer' ? '#FFF1F2' : '#DCFCE7', color: user.role === 'farmer' ? '#DC2626' : '#166534', padding: '2px 8px', borderRadius: 99, textTransform: 'uppercase' }}>
                           {user.role === 'farmer' ? '🌾 Verified Farmer' : '🛒 Farm Customer'}
@@ -1015,6 +1001,7 @@ export default function App() {
                       <button
                         onClick={() => {
                           setIsProfileMenuOpen(false);
+                          void syncSignOut();
                           localStorage.removeItem('f2u_user');
                           setUser(null);
                           showToast('Logged out successfully');
@@ -1059,6 +1046,7 @@ export default function App() {
           user={user}
           onRequireAuth={() => { setOnboardingMode('signup'); setIsOnboardingOpen(true); }}
           onLogout={() => {
+            void syncSignOut();
             localStorage.removeItem('f2u_user');
             setUser(null);
             showToast('🚪 Logged out successfully');
@@ -1070,7 +1058,7 @@ export default function App() {
               id: newCrop.id || Date.now(),
               name: newCrop.name,
               farmer: newCrop.farmer || user?.name || 'Green Valley Farm',
-              location: newCrop.location || 'Local area, KA',
+              location: newCrop.location || 'Bengaluru, KA',
               price: newCrop.price,
               unit: newCrop.unit,
               rating: 5.0,
@@ -1499,7 +1487,7 @@ export default function App() {
                             name: p.name,
                             category: p.category,
                             farmer: "Farmer from " + p.farm,
-                            location: "Local area",
+                            location: "Nashik, MH",
                             price: p.price,
                             unit: p.unit,
                             rating: 4.7,
@@ -1597,8 +1585,8 @@ export default function App() {
                   <div className="testimonial-author">
                     <div className="author-avatar">PR</div>
                     <div>
-                      <div className="author-name">Demo Customer</div>
-                      <div className="author-loc">Local area</div>
+                      <div className="author-name">Priya Reddy</div>
+                      <div className="author-loc">Bengaluru</div>
                     </div>
                   </div>
                 </div>
@@ -1608,8 +1596,8 @@ export default function App() {
                   <div className="testimonial-author">
                     <div className="author-avatar">AK</div>
                     <div>
-                      <div className="author-name">Demo Customer</div>
-                      <div className="author-loc">Local area</div>
+                      <div className="author-name">Arjun Kulkarni</div>
+                      <div className="author-loc">Pune</div>
                     </div>
                   </div>
                 </div>
@@ -1619,8 +1607,8 @@ export default function App() {
                   <div className="testimonial-author">
                     <div className="author-avatar">SM</div>
                     <div>
-                      <div className="author-name">Demo Customer</div>
-                      <div className="author-loc">Local area</div>
+                      <div className="author-name">Sunita Menon</div>
+                      <div className="author-loc">Mumbai</div>
                     </div>
                   </div>
                 </div>
@@ -1897,7 +1885,7 @@ export default function App() {
                       name: item.name,
                       category: 'Vegetables',
                       farmer: 'Farmer from ' + item.farm,
-                      location: 'Local area',
+                      location: 'Nashik, MH',
                       price: item.price,
                       unit: item.unit,
                       rating: 4.8,
@@ -1916,7 +1904,7 @@ export default function App() {
                         name: item.name,
                         category: 'Vegetables',
                         farmer: 'Farmer from ' + item.farm,
-                        location: 'Local area',
+                        location: 'Nashik, MH',
                         price: item.price,
                         unit: item.unit,
                         rating: 4.8,
@@ -2169,6 +2157,7 @@ export default function App() {
         {isOnboardingOpen && (
           <OnboardingModal
             initialMode={onboardingMode}
+            initialError={authModalError}
             onClose={() => setIsOnboardingOpen(false)}
             onSuccess={(loggedUser) => {
               localStorage.setItem('f2u_user', JSON.stringify(loggedUser));
@@ -2438,3 +2427,4 @@ export default function App() {
     </div>
   );
 }
+
