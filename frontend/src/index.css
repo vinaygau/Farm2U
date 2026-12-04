@@ -1295,3 +1295,49 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
   .nav-logo-text { font-size: 0.68rem; }
   .nav-link { padding-inline: 9px; font-size: 0.68rem; }
 }
+
+/* Authentication modal: keep the full form reachable above mobile browser chrome and AI controls. */
+.auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow-y: auto;
+  background: rgba(3, 27, 15, 0.7);
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+.auth-modal {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  width: min(100%, 480px);
+  max-width: 100%;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(3, 27, 15, 0.4);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.auth-modal > div:not(.welcome-grid) { min-width: 0; box-sizing: border-box; }
+.auth-modal-welcome { width: min(100%, 840px); }
+.auth-backdrop button, .auth-backdrop input { max-width: 100%; }
+@media (max-width: 767px) {
+  .auth-backdrop { align-items: flex-start; }
+  .auth-modal { margin: auto 0; border-radius: 20px; }
+  .auth-modal > div:not(.welcome-grid) { padding: 24px !important; }
+  .auth-modal .social-btn { padding: 0 8px; }
+}
+@media (max-width: 359px) {
+  .auth-backdrop { padding-left: 8px; padding-right: 8px; }
+  .auth-modal { border-radius: 16px; }
+  .auth-modal > div:not(.welcome-grid) { padding: 20px !important; }
+}
+
+
