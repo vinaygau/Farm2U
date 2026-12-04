@@ -1280,3 +1280,18 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
   .nav-icon-btn { width: 28px; height: 28px; flex-basis: 28px; }
   .nav-actions .btn-signin { min-height: 28px; padding: 4px 5px !important; font-size: 0.62rem !important; }
 }
+
+/* Keep primary navigation reachable on phones in a compact second row. */
+@media (max-width: 640px) {
+  .navbar { height: auto; min-height: 88px; padding: 4px 8px; }
+  .nav-inner { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand actions" "links links"; gap: 2px 4px; }
+  .nav-logo { grid-area: brand; flex: 0 1 auto; gap: 4px; }
+  .nav-logo-text { flex: 0 0 auto; white-space: nowrap; }
+  .nav-links { display: flex; grid-area: links; width: 100%; justify-content: center; gap: 8px; }
+  .nav-link { padding: 5px 12px; font-size: 0.72rem; line-height: 1.2; }
+  .nav-actions { grid-area: actions; margin-left: auto; gap: 3px; }
+}
+@media (max-width: 360px) {
+  .nav-logo-text { font-size: 0.68rem; }
+  .nav-link { padding-inline: 9px; font-size: 0.68rem; }
+}
