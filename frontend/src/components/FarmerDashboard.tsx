@@ -1308,11 +1308,6 @@ export default function FarmerDashboard({
     if (user.role === 'farmer') {
       setHasFarmerProfile(true);
       const nameMap: Record<string, string> = {
-        "Demo Grower": "Demo Red Earth Farm",
-        "Demo Grower": "Demo Happy Hens Farm",
-        "Demo Grower": "Orchard Farm",
-        "Demo Grower": "Demo Sunshine Farms",
-        "Demo Grower": "Dairy Farm",
         "Demo Grower": "Mango Orchard"
       };
       const foundFarmName = nameMap[user.name];
