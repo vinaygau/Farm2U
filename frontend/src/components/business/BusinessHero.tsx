@@ -24,9 +24,9 @@ interface Quote {
 }
 
 const VEGETABLES = ['Tomato','Onion','Potato','Capsicum','Carrot','Spinach','Cabbage','Cauliflower','Brinjal','Cucumber','Peas','Garlic','Ginger','Green Chilli','Bottle Gourd','Lady Finger','Beetroot','Sweet Corn'];
-const CITIES = ['Mumbai','Delhi','Bengaluru','Pune','Hyderabad','Chennai','Kolkata','Ahmedabad','Jaipur','Surat'];
-const FARMERS = ['Ramesh Yadav (Green Valley Farms)','Suresh Patel (Sunrise Organic)','Mohan Singh (Hillside Growers)','Lakshmi Devi (Pure Earth Farms)'];
-const SALES_PHONE = '+1 (555) 173-0883';
+const CITIES = ['Local area','Delhi','Local area','Local area','Hyderabad','Chennai','Kolkata','Ahmedabad','Jaipur','Surat'];
+const FARMERS = ['Ramesh Demo (Green Valley Farms)','Demo Patel (Sunrise Organic)','Mohan Singh (Hillside Growers)','Lakshmi Devi (Pure Earth Farms)'];
+const SALES_PHONE = '';
 const genId = () => Math.random().toString(36).slice(2,9);
 
 // ── Styles ────────────────────────────────────────────
@@ -127,7 +127,7 @@ export default function BusinessHero() {
                           <p style={{ fontSize:12, color:'#6B7280', margin:'0 0 3px', fontWeight:600 }}>Direct Sales Line</p>
                           <p style={{ fontSize:20, fontWeight:900, color:'#09915F', margin:0 }}>{SALES_PHONE}</p>
                         </div>
-                        <a href="tel:+15551730883" style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, background:'#09915F', color:'#fff', borderRadius:12, padding:'12px 0', fontWeight:700, fontSize:15, textDecoration:'none' }}>
+                        <a href="tel:" style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, background:'#09915F', color:'#fff', borderRadius:12, padding:'12px 0', fontWeight:700, fontSize:15, textDecoration:'none' }}>
                           <Phone style={{width:17,height:17}} /> Dial Now
                         </a>
                         <p style={{ fontSize:11, color:'#9CA3AF', textAlign:'center', margin:'10px 0 0' }}>Mon–Sat · 8 AM – 8 PM IST</p>
@@ -294,7 +294,7 @@ export default function BusinessHero() {
                     Your bid for <strong>{items.length} item{items.length>1?'s':''}</strong> worth <strong>₹{total.toLocaleString()}</strong> is now live.
                     Check the <strong>Farmer Dashboard</strong> below to see responses in real-time.
                   </p>
-                  <a href="tel:+15551730883" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#09915F', color:'#fff', padding:'12px 28px', borderRadius:999, fontWeight:700, fontSize:15, textDecoration:'none', marginBottom:12 }}>
+                  <a href="tel:" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#09915F', color:'#fff', padding:'12px 28px', borderRadius:999, fontWeight:700, fontSize:15, textDecoration:'none', marginBottom:12 }}>
                     <Phone style={{width:16,height:16}}/> {SALES_PHONE}
                   </a>
                   <br/>
@@ -323,11 +323,11 @@ export default function BusinessHero() {
                     {step===1 && (
                       <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
                         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-                          <div><label style={lbl}>Your Name *</label><input style={inp} placeholder="Rajesh Kumar" value={buyer.name} onChange={e=>setBuyer({...buyer,name:e.target.value})} /></div>
+                          <div><label style={lbl}>Your Name *</label><input style={inp} placeholder="Rajesh Demo" value={buyer.name} onChange={e=>setBuyer({...buyer,name:e.target.value})} /></div>
                           <div><label style={lbl}>Business Name *</label><input style={inp} placeholder="Hotel Grand" value={buyer.business} onChange={e=>setBuyer({...buyer,business:e.target.value})} /></div>
                         </div>
                         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-                          <div><label style={lbl}>Phone *</label><input style={inp} placeholder="+91 98765 43210" value={buyer.phone} onChange={e=>setBuyer({...buyer,phone:e.target.value})} /></div>
+                          <div><label style={lbl}>Phone *</label><input style={inp} placeholder="" value={buyer.phone} onChange={e=>setBuyer({...buyer,phone:e.target.value})} /></div>
                           <div>
                             <label style={lbl}>Delivery City *</label>
                             <select style={inp} value={buyer.city} onChange={e=>setBuyer({...buyer,city:e.target.value})}>
@@ -336,7 +336,7 @@ export default function BusinessHero() {
                             </select>
                           </div>
                         </div>
-                        <a href="tel:+15551730883" style={{ display:'flex', alignItems:'center', gap:12, background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:12, padding:'13px 16px', textDecoration:'none' }}>
+                        <a href="tel:" style={{ display:'flex', alignItems:'center', gap:12, background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:12, padding:'13px 16px', textDecoration:'none' }}>
                           <div style={{ width:38, height:38, background:'#09915F', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                             <Phone style={{width:17,height:17,color:'#fff'}}/>
                           </div>
