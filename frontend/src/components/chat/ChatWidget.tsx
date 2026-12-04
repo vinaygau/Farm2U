@@ -337,10 +337,10 @@ export default function ChatWidget({
 
   const startListening = async () => {
     destroyVoiceSession('idle');
-    const hasMic = await requestMicHardware();
-    if (!hasMic || !mediaStreamRef.current) return;
-
     isVoiceActiveRef.current = true;
+
+    // Native browser recognition owns the microphone on Android. Opening a
+    // getUserMedia stream first can lock the device and prevent recognition.
     if (recognitionRef.current) {
       try {
         recognitionRef.current.lang = selectedLang;
@@ -352,6 +352,9 @@ export default function ChatWidget({
       }
       return;
     }
+
+    const hasMic = await requestMicHardware();
+    if (!hasMic || !mediaStreamRef.current) return;
 
     if (!AI_API_BASE) {
       destroyVoiceSession('idle');
@@ -487,7 +490,7 @@ export default function ChatWidget({
 
     try {
       const updatedHistory = await sendChatMessage(
-        [...messages, userMsgObj],
+        messages,
         textToSend,
         callbacks,
         activeFile,
