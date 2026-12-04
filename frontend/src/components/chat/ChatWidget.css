@@ -955,3 +955,30 @@
     right: 16px;
   }
 }
+
+ 
+/* Keep the paired assistant controls and open chat panels within mobile safe areas. */
+@media (max-width: 520px) {
+  .fth-chat-container {
+    width: min(430px, calc(100vw - 24px));
+    height: min(690px, calc(100dvh - 132px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    max-height: calc(100dvh - 120px - env(safe-area-inset-top));
+    border-radius: 20px;
+  }
+  .fth-chat-container.text-container-mode,
+  .fth-chat-container.voice-container-mode {
+    left: 12px;
+    right: 12px;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .fth-chat-fab {
+    width: 52px;
+    height: 52px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .fth-chat-fab.left-fab { left: 12px; }
+  .fth-chat-fab.right-voice-fab { right: 12px; }
+}
+@media (max-width: 360px) {
+  .fth-chat-fab { width: 48px; height: 48px; }
+}
