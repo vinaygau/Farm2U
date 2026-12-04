@@ -60,6 +60,23 @@ Run from frontend/:
 
 The frontend accepts VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. The backend accepts the variables listed above. See REQUIREMENTS.md for scope, environment needs, and current implementation boundaries.
 
+## Deploy the frontend to Vercel
+
+The repository is a monorepo. Deploy the React/Vite storefront as the Vercel project:
+
+1. Import `vinaygau/Farm2U` into Vercel.
+2. Set **Root Directory** to `frontend` and the framework preset to **Vite**.
+3. Keep the build settings in [frontend/vercel.json](frontend/vercel.json): install with `npm ci`, build with `npm run build`, and publish `dist`.
+4. Use Node.js 22.12 or newer. The frontend package declares this minimum for Vite 8.
+5. Add the environment variables in Vercel Project Settings before deploying:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY` (use only the public anon/publishable key; keep Row Level Security enabled)
+   - `VITE_AI_API_URL` (optional; the public HTTPS URL of a separately hosted Farm2U API)
+
+Vercel serves the frontend. The optional FastAPI service in `ai-backend/` uses Ollama and is not part of this static Vite deployment. To enable chat and voice for site visitors, host that API separately, set `VITE_AI_API_URL` to its public HTTPS URL, and allow the Vercel site origin in the API's `FRONTEND_ORIGINS`. The frontend's localhost API default is for local development only.
+
+Use [frontend/.env.example](frontend/.env.example) as the variable-name reference. Never put Supabase service-role keys or other server secrets in `VITE_*` variables.
+
 ## Notes
 
 - Orders, checkout, and portions of the marketplace are currently UI/prototype flows; verify persistence and payment integrations before production use.

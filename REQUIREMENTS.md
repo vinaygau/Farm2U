@@ -92,3 +92,11 @@ The React frontend is the active Farm2U application. Some data and interactions 
 - The app can be configured for Supabase without committing credentials.
 - The optional AI service can be installed from its requirements file and started independently.
 - README setup instructions and this requirements document describe the same active architecture.
+
+## 9. Vercel deployment
+
+- Deploy the React/Vite frontend with the Vercel project Root Directory set to `frontend`.
+- Vercel uses `frontend/vercel.json`: `npm ci`, `npm run build`, and `dist` as the output directory.
+- The Vite 8 build requires Node.js 20.19+ or 22.12+; the package requires Node.js 22.12 or newer.
+- Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and (when enabling hosted chat/voice) `VITE_AI_API_URL` in the Vercel project.
+- The FastAPI/Ollama assistant is a separate service. It needs a reachable Ollama endpoint and CORS configuration for the deployed frontend; a Vercel static deployment does not provide the local Ollama service.
