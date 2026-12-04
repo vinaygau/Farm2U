@@ -44,7 +44,7 @@ export default function TargetAudience({ onSelectCategory }: Props) {
         </div>
 
         {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: 16, maxWidth: 960, margin: '0 auto 36px' }}>
+        <div className="business-audience-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 120px), 1fr))', gap: 16, maxWidth: 960, margin: '0 auto 36px' }}>
           {audiences.map((item, i) => (
             <motion.div
               key={i}
@@ -73,7 +73,7 @@ export default function TargetAudience({ onSelectCategory }: Props) {
 
         {/* Primary CTA Button directly inside "Built for every kitchen that buys big" section */}
         <div style={{ textAlign: 'center' }}>
-          <button
+          <button className="business-audience-cta"
             onClick={() => onSelectCategory?.('Restaurants')}
             style={{
               background: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
@@ -101,3 +101,4 @@ export default function TargetAudience({ onSelectCategory }: Props) {
     </section>
   );
 }
+

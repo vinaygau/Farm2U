@@ -1341,3 +1341,98 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
 }
 
 
+
+
+
+
+/* Mandi layout */
+@media (max-width: 767px) {
+  .mandi-hero { padding: 36px 16px 40px; }
+  .mandi-title { font-size: clamp(1.8rem, 8.5vw, 2.5rem); overflow-wrap: anywhere; }
+  .mandi-subtitle { margin-bottom: 24px; font-size: 0.95rem; }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hero-stat-card { min-width: 0; padding: 15px; }
+  .hero-stat-card:first-child { grid-column: 1 / -1; }
+  .stat-value-hero { min-width: 0; font-size: clamp(1.45rem, 7vw, 1.9rem); gap: 7px; flex-wrap: wrap; }
+  .stat-delta { font-size: 0.72rem; }
+
+  .filter-row { position: static; padding: 14px 16px; }
+  .filter-row-inner { gap: 8px; }
+  .city-chip { flex: 0 1 auto; min-height: 38px; padding: 8px 11px; font-size: 0.78rem; white-space: normal; line-height: 1.15; }
+  .search-veg { flex: 1 0 100%; width: 100%; min-width: 0; margin: 2px 0 0; box-sizing: border-box; }
+  .search-veg input { min-width: 0; }
+
+  .table-section { padding: 20px 16px 32px; min-width: 0; }
+  .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+  .summary-card { min-width: 0; padding: 13px 12px; }
+  .summary-card-label { font-size: 0.65rem; line-height: 1.35; }
+  .summary-card-value { font-size: clamp(1rem, 5vw, 1.3rem); overflow-wrap: anywhere; }
+  .summary-card-sub { font-size: 0.72rem; line-height: 1.35; }
+
+  .table-header-row { align-items: stretch; flex-direction: column; gap: 12px; }
+  .table-header-row > div:last-child { display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 10px !important; }
+  .table-title { font-size: 1.2rem; }
+  .last-updated { white-space: normal; }
+  .sort-controls { width: 100%; }
+  .sort-btn { flex: 1 1 auto; padding: 8px 10px; }
+
+  .price-table { overflow: visible; border: 0; background: transparent; box-shadow: none; }
+  .table-head { display: none; }
+  .table-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "vegetable vegetable" "price change" "trend action";
+    gap: 12px 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+  .veg-cell { grid-area: vegetable; min-width: 0; gap: 10px; }
+  .veg-emoji { flex: 0 0 40px; width: 40px; height: 40px; font-size: 1.4rem; }
+  .veg-cell > div:last-child { min-width: 0; }
+  .veg-name { overflow-wrap: anywhere; font-size: 0.95rem; }
+  .price-cell { grid-area: price; min-width: 0; text-align: left; }
+  .price-cell::before, .change-cell::before { display: block; margin-bottom: 4px; color: var(--gray-400); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; }
+  .price-cell::before { content: 'WHOLESALE PRICE'; }
+  .price-val { font-size: 1rem; }
+  .change-cell { grid-area: change; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+  .change-cell::before { content: 'PRICE CHANGE'; }
+  .change-badge { max-width: 100%; padding: 5px 8px; font-size: 0.75rem; white-space: nowrap; }
+  .trend-cell { grid-area: trend; display: flex; justify-content: flex-start; min-width: 0; }
+  .sparkline { width: 76px; max-width: 100%; }
+  .action-cell { grid-area: action; min-width: 0; justify-content: flex-end; align-items: center; }
+  .btn-bulk { max-width: 100%; padding: 8px 11px; font-size: 0.75rem; white-space: nowrap; }
+
+  footer { box-sizing: border-box; width: 100%; padding: 36px 16px calc(92px + env(safe-area-inset-bottom)); }
+  .footer-inner, .footer-top, .footer-top > div { min-width: 0; max-width: 100%; }
+  .footer-top { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+
+  .business-portal { width: 100%; min-width: 0; }
+  .business-hero-inner { width: 100%; min-width: 0; box-sizing: border-box; padding: 48px 16px 40px !important; }
+  .bhg, .bhg > * { min-width: 0; }
+  .business-hero-title { font-size: clamp(2rem, 9vw, 2.6rem) !important; overflow-wrap: anywhere; }
+  .business-hero-copy { max-width: 100% !important; }
+  .business-hero-actions { gap: 10px !important; margin-bottom: 32px !important; }
+  .business-hero-actions > button, .business-hero-actions > div > button { max-width: 100%; padding-left: 20px !important; padding-right: 20px !important; }
+  .business-hero-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .business-hero-stats > div { min-width: 0; padding-left: 8px !important; overflow-wrap: anywhere; }
+  .business-hero-stats > div > div:first-child { font-size: clamp(1.05rem, 5vw, 1.35rem) !important; }
+  .business-live-quote-wrap { min-width: 0; }
+  .business-live-quote-wrap > div { min-width: 0; }
+  .business-audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .business-audience-grid > * { min-width: 0; padding: 18px 8px !important; }
+  .business-audience-cta { width: 100%; justify-content: center; padding: 14px 16px !important; line-height: 1.35; white-space: normal; }
+  .business-advantage-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
+  .business-advantage-grid > * { min-width: 0; padding: 24px !important; }
+  .business-footer { padding: 44px 16px calc(92px + env(safe-area-inset-bottom)) !important; box-sizing: border-box; }
+  .business-footer > div { width: 100%; box-sizing: border-box; padding-inline: 0 !important; }
+  .business-footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; margin-bottom: 36px !important; }
+  .business-footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+  .fth-chat-fab { width: 40px !important; height: 40px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+  .fth-chat-fab svg { width: 21px !important; height: 21px !important; }
+}
+
+@media (max-width: 360px) { .nav-inner { width:auto; max-width:100%; gap:3px; } .nav-logo-icon { width:24px; height:24px; flex-basis:24px; } .nav-logo-text { font-size:.62rem; } .nav-icon-btn { width:24px; height:24px; flex-basis:24px; } .nav-actions .btn-signin { min-height:26px; padding:3px 4px !important; font-size:.58rem !important; } }

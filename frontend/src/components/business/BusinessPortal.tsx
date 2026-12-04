@@ -15,7 +15,8 @@ export default function BusinessPortal({ onTabChange }: BusinessPortalProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
-      style={{ backgroundColor: '#fff', minHeight: '100vh', overflowX: 'hidden' }}
+      className="business-portal"
+      style={{ backgroundColor: '#fff', minHeight: '100vh' }}
     >
       {/* Sticky Navbar — Business only, no Shop/Mandi */}
       <BusinessNavbar onTabChange={onTabChange} />
@@ -43,3 +44,4 @@ export default function BusinessPortal({ onTabChange }: BusinessPortalProps) {
     </motion.div>
   );
 }
+

@@ -12,11 +12,11 @@ const footerLinks = {
 
 export default function BusinessFooter({ onTabChange }: BusinessFooterProps) {
   return (
-    <footer style={{ backgroundColor: '#041F12', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: 72, paddingBottom: 40 }}>
+    <footer className="business-footer" style={{ backgroundColor: '#041F12', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: 72, paddingBottom: 40 }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
 
         {/* Top Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 48, marginBottom: 64 }}>
+        <div className="business-footer-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: 48, marginBottom: 64 }}>
           {/* Brand */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
@@ -74,3 +74,4 @@ export default function BusinessFooter({ onTabChange }: BusinessFooterProps) {
     </footer>
   );
 }
+
