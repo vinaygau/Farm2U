@@ -24,9 +24,9 @@ interface Quote {
 }
 
 const VEGETABLES = ['Tomato','Onion','Potato','Capsicum','Carrot','Spinach','Cabbage','Cauliflower','Brinjal','Cucumber','Peas','Garlic','Ginger','Green Chilli','Bottle Gourd','Lady Finger','Beetroot','Sweet Corn'];
-const CITIES = ['Local area','Delhi','Local area','Local area','Hyderabad','Chennai','Kolkata','Ahmedabad','Jaipur','Surat'];
-const FARMERS = ['Ramesh Demo (Green Valley Farms)','Demo Patel (Sunrise Organic)','Mohan Singh (Hillside Growers)','Lakshmi Devi (Pure Earth Farms)'];
-const SALES_PHONE = '';
+const CITIES = ['Mumbai','Delhi','Bengaluru','Pune','Hyderabad','Chennai','Kolkata','Ahmedabad','Jaipur','Surat'];
+const FARMERS = ['Ramesh Yadav (Green Valley Farms)','Suresh Patel (Sunrise Organic)','Mohan Singh (Hillside Growers)','Lakshmi Devi (Pure Earth Farms)'];
+const SALES_PHONE = '+1 (555) 173-0883';
 const genId = () => Math.random().toString(36).slice(2,9);
 
 // ── Styles ────────────────────────────────────────────
@@ -77,11 +77,11 @@ export default function BusinessHero() {
   return (
     <>
       {/* ── HERO SECTION ──────────────────────────────── */}
-      <section style={{ backgroundColor:'#041F12', position:'relative', overflow:'hidden' }}>
+      <section className="business-hero" style={{ backgroundColor:'#041F12', position:'relative', overflow:'hidden' }}>
         <div style={{ position:'absolute', inset:0, pointerEvents:'none', backgroundImage:'linear-gradient(rgba(34,197,94,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,0.05) 1px,transparent 1px)', backgroundSize:'48px 48px' }} />
         <style>{`.bhg{display:grid;grid-template-columns:1fr;gap:40px}@media(min-width:1024px){.bhg{grid-template-columns:1fr 420px;gap:60px;align-items:center}}`}</style>
 
-        <div style={{ maxWidth:1280, margin:'0 auto', padding:'72px 24px 64px', position:'relative', zIndex:10 }}>
+        <div className="business-hero-inner" style={{ maxWidth:1280, margin:'0 auto', padding:'72px 24px 64px', position:'relative', zIndex:10 }}>
           <div className="bhg">
             {/* LEFT */}
             <div>
@@ -94,19 +94,19 @@ export default function BusinessHero() {
                 <span style={{ color:'#86EFAC', fontSize:12, fontWeight:700, textTransform:'uppercase', letterSpacing:'0.06em' }}>Live · 2,400+ farmers online now</span>
               </motion.div>
 
-              <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.1}}
+              <motion.h1 className="business-hero-title" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.1}}
                 style={{ fontSize:'clamp(2.6rem,5vw,4.2rem)', fontWeight:800, color:'#fff', lineHeight:1.06, letterSpacing:'-0.02em', marginBottom:24 }}>
                 Wholesale<br/>vegetables,<br/>
                 <span style={{ backgroundImage:'linear-gradient(90deg,#FF8C00,#FF6B35,#FF2D55)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>straight from the farm.</span>
               </motion.h1>
 
-              <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.2}}
+              <motion.p className="business-hero-copy" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.2}}
                 style={{ color:'#94A89E', fontSize:16, lineHeight:1.7, maxWidth:480, marginBottom:36 }}>
                 The B2B procurement platform for hotels, restaurants, caterers and cloud kitchens. Live bids in 60 minutes. Cold-chain delivery next morning.
               </motion.p>
 
               {/* BUTTONS */}
-              <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.3}} style={{ display:'flex', flexWrap:'wrap', gap:12, marginBottom:48 }}>
+              <motion.div className="business-hero-actions" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:0.3}} style={{ display:'flex', flexWrap:'wrap', gap:12, marginBottom:48 }}>
                 <motion.button whileHover={{scale:1.04}} whileTap={{scale:0.97}} onClick={() => { resetModal(); setShowModal(true); }}
                   style={{ background:'#fff', color:'#111', height:50, padding:'0 28px', borderRadius:999, fontWeight:700, fontSize:15, border:'none', cursor:'pointer', display:'flex', alignItems:'center', gap:8, boxShadow:'0 4px 16px rgba(0,0,0,0.2)' }}>
                   Request Bulk Quote <ArrowRight style={{width:16,height:16}} />
@@ -127,7 +127,7 @@ export default function BusinessHero() {
                           <p style={{ fontSize:12, color:'#6B7280', margin:'0 0 3px', fontWeight:600 }}>Direct Sales Line</p>
                           <p style={{ fontSize:20, fontWeight:900, color:'#09915F', margin:0 }}>{SALES_PHONE}</p>
                         </div>
-                        <a href="tel:" style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, background:'#09915F', color:'#fff', borderRadius:12, padding:'12px 0', fontWeight:700, fontSize:15, textDecoration:'none' }}>
+                        <a href="tel:+15551730883" style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:8, background:'#09915F', color:'#fff', borderRadius:12, padding:'12px 0', fontWeight:700, fontSize:15, textDecoration:'none' }}>
                           <Phone style={{width:17,height:17}} /> Dial Now
                         </a>
                         <p style={{ fontSize:11, color:'#9CA3AF', textAlign:'center', margin:'10px 0 0' }}>Mon–Sat · 8 AM – 8 PM IST</p>
@@ -138,7 +138,7 @@ export default function BusinessHero() {
               </motion.div>
 
               {/* STATS */}
-              <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.4}}
+              <motion.div className="business-hero-stats" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.4}}
                 style={{ display:'flex', borderTop:'1px solid rgba(255,255,255,0.08)', paddingTop:28 }}>
                 {[['2,400+','Verified farmers'],['₹12 Cr+','Traded monthly'],['32%','Avg. cost saving']].map(([v,l],i) => (
                   <div key={i} style={{ flex:1, borderLeft:i>0?'1px solid rgba(255,255,255,0.08)':'none', paddingLeft:i>0?28:0 }}>
@@ -150,7 +150,7 @@ export default function BusinessHero() {
             </div>
 
             {/* RIGHT — LiveQuote */}
-            <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'center' }}>
+            <div className="business-live-quote-wrap" style={{ display:'flex', alignItems:'flex-start', justifyContent:'center' }}>
               <div style={{ width:'100%', maxWidth:400 }}><LiveQuote /></div>
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function BusinessHero() {
                     Your bid for <strong>{items.length} item{items.length>1?'s':''}</strong> worth <strong>₹{total.toLocaleString()}</strong> is now live.
                     Check the <strong>Farmer Dashboard</strong> below to see responses in real-time.
                   </p>
-                  <a href="tel:" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#09915F', color:'#fff', padding:'12px 28px', borderRadius:999, fontWeight:700, fontSize:15, textDecoration:'none', marginBottom:12 }}>
+                  <a href="tel:+15551730883" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#09915F', color:'#fff', padding:'12px 28px', borderRadius:999, fontWeight:700, fontSize:15, textDecoration:'none', marginBottom:12 }}>
                     <Phone style={{width:16,height:16}}/> {SALES_PHONE}
                   </a>
                   <br/>
@@ -323,11 +323,11 @@ export default function BusinessHero() {
                     {step===1 && (
                       <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
                         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-                          <div><label style={lbl}>Your Name *</label><input style={inp} placeholder="Rajesh Demo" value={buyer.name} onChange={e=>setBuyer({...buyer,name:e.target.value})} /></div>
+                          <div><label style={lbl}>Your Name *</label><input style={inp} placeholder="Rajesh Kumar" value={buyer.name} onChange={e=>setBuyer({...buyer,name:e.target.value})} /></div>
                           <div><label style={lbl}>Business Name *</label><input style={inp} placeholder="Hotel Grand" value={buyer.business} onChange={e=>setBuyer({...buyer,business:e.target.value})} /></div>
                         </div>
                         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-                          <div><label style={lbl}>Phone *</label><input style={inp} placeholder="" value={buyer.phone} onChange={e=>setBuyer({...buyer,phone:e.target.value})} /></div>
+                          <div><label style={lbl}>Phone *</label><input style={inp} placeholder="+91 98765 43210" value={buyer.phone} onChange={e=>setBuyer({...buyer,phone:e.target.value})} /></div>
                           <div>
                             <label style={lbl}>Delivery City *</label>
                             <select style={inp} value={buyer.city} onChange={e=>setBuyer({...buyer,city:e.target.value})}>
@@ -336,7 +336,7 @@ export default function BusinessHero() {
                             </select>
                           </div>
                         </div>
-                        <a href="tel:" style={{ display:'flex', alignItems:'center', gap:12, background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:12, padding:'13px 16px', textDecoration:'none' }}>
+                        <a href="tel:+15551730883" style={{ display:'flex', alignItems:'center', gap:12, background:'#F0FDF4', border:'1.5px solid #BBF7D0', borderRadius:12, padding:'13px 16px', textDecoration:'none' }}>
                           <div style={{ width:38, height:38, background:'#09915F', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                             <Phone style={{width:17,height:17,color:'#fff'}}/>
                           </div>
@@ -438,3 +438,4 @@ export default function BusinessHero() {
     </>
   );
 }
+
