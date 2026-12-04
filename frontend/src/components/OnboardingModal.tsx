@@ -103,14 +103,21 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
       if (dontShowAgain) localStorage.setItem('f2u_hide_onboarding', 'true');
       onClose();
     } else {
-      setError(res.error || 'Authentication failed. Check your email and password, and confirm your email address.');
+      const loginError = (res.error || '').toLowerCase();
+      if (loginError.includes('invalid login credentials')) {
+        setError('Email or password is incorrect. Use “Forgot password?” to reset it, or create an account and confirm your email first.');
+      } else if (loginError.includes('email not confirmed')) {
+        setError('Please confirm your email first. Reopen the confirmation email or create the account again to resend it.');
+      } else {
+        setError(res.error || 'Authentication failed. Check your email and password, and confirm your email address.');
+      }
     }
   };
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     const email = formData.emailOrPhone.trim().toLowerCase();
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!email.includes('@') || email.startsWith('@') || !email.split('@')[1]?.includes('.')) {
       setError('Enter the email address for your account.');
       return;
     }
