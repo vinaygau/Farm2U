@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { lazy, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Leaf, ShoppingBag, ShoppingCart, Settings, MapPin, Search, 
@@ -6,19 +6,21 @@ import {
   Sprout, CreditCard, Rocket, Star, Building2, Trash2, 
   Carrot, Apple, Milk, Layers
 } from 'lucide-react';
-import BusinessContent from './components/business/BusinessContent';
-import VegetableProfile from './components/VegetableProfile';
-import OnboardingModal from './components/OnboardingModal';
-import FarmProfile from './components/FarmProfile';
-import FarmerDashboard from './components/FarmerDashboard';
-import MandiDashboard, { type MandiRecord } from './components/MandiDashboard';
+import type { MandiRecord } from './components/MandiDashboard';
 import ChatWidget from './components/chat/ChatWidget';
-import FarmerChatWindow from './components/chat/FarmerChatWindow';
-import CustomerProfileModal from './components/chat/CustomerProfileModal';
-import RecipeModal from './components/chat/RecipeModal';
-import SubscriptionBoxModal from './components/chat/SubscriptionBoxModal';
-import { ZomatoOrderTrackingModal } from './components/ZomatoOrderTrackingModal';
 import { supabase, syncGetAuthUser, syncGetProducts, syncPublishProduct, syncSignOut } from './supabaseClient';
+
+const BusinessContent = lazy(() => import('./components/business/BusinessContent'));
+const VegetableProfile = lazy(() => import('./components/VegetableProfile'));
+const OnboardingModal = lazy(() => import('./components/OnboardingModal'));
+const FarmProfile = lazy(() => import('./components/FarmProfile'));
+const FarmerDashboard = lazy(() => import('./components/FarmerDashboard'));
+const MandiDashboard = lazy(() => import('./components/MandiDashboard'));
+const FarmerChatWindow = lazy(() => import('./components/chat/FarmerChatWindow'));
+const CustomerProfileModal = lazy(() => import('./components/chat/CustomerProfileModal'));
+const RecipeModal = lazy(() => import('./components/chat/RecipeModal'));
+const SubscriptionBoxModal = lazy(() => import('./components/chat/SubscriptionBoxModal'));
+const ZomatoOrderTrackingModal = lazy(() => import('./components/ZomatoOrderTrackingModal').then(module => ({ default: module.ZomatoOrderTrackingModal })));
 
 // ── TYPES & INTERFACES ──────────────────────────────────
 interface FarmProductDetails {
@@ -1051,6 +1053,8 @@ export default function App() {
                       <img
                         src={farm.coverImg}
                         alt={farm.name}
+                        loading="lazy"
+                        decoding="async"
                         style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)' }}
                       />
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)' }} />
@@ -1195,7 +1199,7 @@ export default function App() {
                     <div key={farm.id} className="premium-farm-card" onClick={() => setSelectedProduct(farm)}>
                       {/* Image cover section */}
                       <div style={{ height: 125, position: 'relative', overflow: 'hidden', background: '#031B0F' }}>
-                        <img src={farm.img} alt={farm.name} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.4s' }} />
+                        <img src={farm.img} alt={farm.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.4s' }} />
                         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)' }} />
                         
                         {/* Fresh Badge */}
@@ -1279,7 +1283,7 @@ export default function App() {
                       return (
                         <div key={recipe.id} style={{ background: '#fff', borderRadius: 20, border: '1px solid #ECECEC', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}>
                           <div style={{ height: 160, position: 'relative', overflow: 'hidden' }}>
-                            <img src={recipe.img} alt={recipe.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            <img src={recipe.img} alt={recipe.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             <span style={{ position: 'absolute', top: 12, left: 12, background: 'var(--primary)', color: '#fff', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 999 }}>
                               {recipe.time} · {recipe.difficulty}
                             </span>
@@ -1323,7 +1327,7 @@ export default function App() {
                     {farmBoxesList.map(box => (
                       <div key={box.id} style={{ background: '#fff', borderRadius: 20, border: '1px solid #ECECEC', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}>
                         <div style={{ height: 160, position: 'relative', overflow: 'hidden' }}>
-                          <img src={box.img} alt={box.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={box.img} alt={box.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                           <span style={{ position: 'absolute', top: 12, left: 12, background: '#D97706', color: '#fff', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 999 }}>
                             {box.freq}
                           </span>
@@ -1379,7 +1383,7 @@ export default function App() {
                           setSelectedProduct(dummyFarm);
                         }}>
                           <div className="product-card-img">
-                            <img src={p.img} alt={p.name} />
+                            <img src={p.img} alt={p.name} loading="lazy" decoding="async" />
                             {p.organic && <span className="organic-tag">Organic</span>}
                           </div>
                           <div className="product-card-body">
@@ -2140,4 +2144,3 @@ export default function App() {
     </div>
   );
 }
-

@@ -1,0 +1,470 @@
+/* Shared Android-first layout refinements. Keep these after index.css so they
+   consistently override the older desktop-first rules and inline grid sizes. */
+html,
+body,
+#root,
+.app-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(22, 163, 74, 0.65);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 132px; }
+
+  .app-container,
+  .app-container main,
+  .app-container section,
+  .app-container article,
+  .app-container header,
+  .app-container footer,
+  .app-container [class*="grid"],
+  .app-container [class*="flex"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .app-container section,
+  .app-container article {
+    overflow-wrap: anywhere;
+  }
+
+  /* The header uses three short rows on phones so the full brand, all three
+     navigation destinations, basket, settings and both auth actions remain
+     visible even at 320px. */
+  .navbar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px 6px;
+    z-index: 1000;
+  }
+
+  .nav-inner {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas: "brand brand brand brand cart settings" "links links links links links links" "login login login login login login";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    width: 100%;
+  }
+
+  .nav-logo {
+    grid-area: brand;
+    gap: 7px;
+    margin: 0;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .nav-logo-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  .nav-logo-text {
+    min-width: 0;
+    white-space: nowrap;
+    font-size: clamp(0.78rem, 3.6vw, 0.96rem);
+    letter-spacing: -0.035em;
+    overflow: visible;
+  }
+
+  .nav-links {
+    grid-area: links;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .nav-link {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    display: contents;
+  }
+
+  .nav-actions > .nav-icon-btn:nth-child(1) { grid-area: cart; }
+  .nav-actions > .nav-icon-btn:nth-child(2) { grid-area: settings; }
+  .nav-actions > div { grid-area: login; justify-self: end; }
+
+  .nav-icon-btn {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .nav-actions > div[style*="display: flex"] {
+    display: flex !important;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .nav-actions .btn-signin {
+    min-width: 82px;
+    min-height: 44px;
+    padding: 8px 12px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .hero {
+    padding: clamp(32px, 8vw, 48px) 16px 40px;
+  }
+
+  .hero-title,
+  .mandi-title,
+  .section-title,
+  .table-title {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .hero-title { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+  .hero-subtitle { max-width: 40rem; }
+
+  .section,
+  .categories-section,
+  .how-it-works,
+  .stats-strip,
+  .testimonials {
+    padding-inline: 16px;
+  }
+
+  .section-inner,
+  .categories-inner,
+  .how-inner,
+  .testimonials-inner,
+  .footer-inner {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .categories-inner {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .categories-inner::-webkit-scrollbar { display: none; }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .product-card { min-width: 0; }
+  .product-card-img { aspect-ratio: 1 / 1; height: auto; }
+  .product-card-body { padding: 10px; }
+  .product-card-name { line-height: 1.3; overflow-wrap: anywhere; }
+  .product-card-farm { overflow-wrap: anywhere; }
+  .product-card-footer { gap: 8px; }
+  .product-price { min-width: 0; font-size: clamp(0.82rem, 3.8vw, 1rem); }
+  .btn-plus { width: 44px; height: 44px; flex: 0 0 44px; }
+  .farm-card { min-width: 0; }
+  .farm-card-image { aspect-ratio: 16 / 10; }
+
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .form-input,
+  .form-select,
+  .auth-input,
+  .fth-chat-textarea,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .form-input,
+  .form-select,
+  .auth-input { min-height: 48px; }
+
+  .farmer-dashboard-root button,
+  .business-portal button { min-height: 44px; }
+
+  .app-container [style*="position: fixed"][style*="inset: 0"] {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-container [style*="position: fixed"][style*="inset: 0"] > div:not(aside) {
+    box-sizing: border-box;
+    width: min(100%, 560px) !important;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .btn-search,
+  .btn-submit,
+  .btn-checkout,
+  .btn-bulk,
+  .social-btn { min-height: 44px; }
+
+  .modal-overlay {
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: clamp(18px, 5vw, 28px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-header { gap: 12px; }
+  .modal-title { min-width: 0; font-size: 1.05rem; }
+  .modal-close,
+  .cart-close-btn { width: 44px; height: 44px; flex: 0 0 44px; }
+
+  .cart-drawer {
+    width: min(100%, 440px);
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .cart-drawer-header { padding: 14px 16px; gap: 10px; }
+  .cart-items { padding: 12px 16px; }
+  .cart-item { gap: 10px; }
+  .cart-item-info { min-width: 0; }
+  .qty-btn { width: 40px; height: 40px; }
+  .cart-footer { padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); }
+
+  .footer-top { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
+  footer { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+
+  .fth-chat-fab {
+    width: 48px !important;
+    height: 48px !important;
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+    z-index: 2600;
+  }
+
+  .fth-chat-fab.left-fab { left: 12px; }
+  .fth-chat-fab.right-voice-fab { right: 12px; }
+
+  .fth-chat-container {
+    inset-inline: 12px !important;
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: 560px;
+    height: min(680px, calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important;
+    max-height: calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    border-radius: 20px;
+  }
+
+  .chatgpt-orb-container { transform: scale(0.8); }
+  .chatgpt-controls-bar { gap: 10px; }
+  .chatgpt-ctrl-btn { min-width: 48px; min-height: 48px; }
+  .fth-chat-header-btn,
+  .input-tool-btn,
+  .fth-chat-send-btn { min-width: 44px; min-height: 44px; }
+
+  .mandi-content,
+  .mandi-table-wrap,
+  .business-portal,
+  .business-live-quote-wrap { min-width: 0; max-width: 100%; }
+
+  .business-nav-inner {
+    height: auto !important;
+    min-height: 64px;
+    padding: 8px 12px !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .business-nav-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 7px !important;
+  }
+
+  .business-nav-brand > div:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px;
+  }
+
+  .business-nav-brand > span {
+    min-width: 0;
+    font-size: clamp(0.8rem, 3.7vw, 0.96rem) !important;
+    white-space: nowrap;
+    letter-spacing: -0.035em;
+  }
+
+  .business-nav-actions {
+    flex: 0 0 auto;
+    gap: 8px !important;
+  }
+
+  .business-nav-cart,
+  .business-nav-settings,
+  .business-nav-menu {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .business-nav-menu { border-radius: 999px; }
+
+  .farmer-dashboard-root > header,
+  .farmer-dashboard-root > div > header {
+    min-height: 64px;
+    height: auto !important;
+    padding: 8px 12px !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .farmer-dashboard-root > div > header > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .farmer-dashboard-root > div > header > div:last-child {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    min-width: 0;
+  }
+
+  .farmer-dashboard-root > div > header > div:last-child > button:first-child {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .farmer-dashboard-root [style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    min-width: 0;
+  }
+
+  .farmer-dashboard-root main {
+    min-width: 0;
+    padding: 16px !important;
+  }
+
+  .farmer-dashboard-root aside[style*="position: fixed"] {
+    top: 116px !important;
+    max-height: calc(100dvh - 116px);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .farmer-dashboard-root > div > button[style*="position: fixed"] {
+    width: 48px !important;
+    height: 48px !important;
+    right: 12px !important;
+    bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: calc(100vw - 24px);
+    transform: translateY(100px);
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .toast.show { transform: translateY(0); }
+}
+
+@media (max-width: 359px) {
+  .navbar { padding-inline: 8px; }
+  .nav-logo { gap: 5px; }
+  .nav-logo-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  .nav-logo-text { font-size: 0.76rem; letter-spacing: -0.045em; }
+  .nav-inner { column-gap: 2px; }
+  .nav-icon-btn { width: 42px; height: 42px; flex-basis: 42px; }
+  .nav-actions .btn-signin { min-width: 76px; padding-inline: 9px !important; }
+  .products-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .farmer-dashboard-root [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .product-card { display: grid; grid-template-columns: minmax(88px, 0.8fr) minmax(0, 1.2fr); }
+  .product-card-img { height: 100%; min-height: 132px; aspect-ratio: auto; }
+  .product-card-body { display: flex; flex-direction: column; justify-content: center; }
+  .product-card-footer { margin-top: auto; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .section-inner,
+  .footer-inner,
+  .mandi-content { max-width: calc(100% - 40px); }
+  .business-audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .product-card:hover,
+  .farm-card:hover,
+  .btn-plus:hover,
+  .btn-signin:hover,
+  .fth-chat-fab:hover { transform: none; }
+}

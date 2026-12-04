@@ -1415,7 +1415,7 @@ export default function FarmerDashboard({
 
   return (
     <DashCtx.Provider value={ctx}>
-      <div style={{ background: '#F8FAFC', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <div className="farmer-dashboard-root" style={{ background: '#F8FAFC', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
         
         {/* ── TOP NAVIGATION HEADER ── */}
         <header style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: '12px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 100, boxShadow: '0 1px 3px rgba(0,0,0,0.03)', height: 72, boxSizing: 'border-box' }}>
@@ -1757,4 +1757,3 @@ export default function FarmerDashboard({
     </DashCtx.Provider>
   );
 }
-

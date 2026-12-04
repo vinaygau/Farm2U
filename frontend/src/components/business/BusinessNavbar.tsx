@@ -11,15 +11,15 @@ export default function BusinessNavbar({ onTabChange }: BusinessNavbarProps) {
   return (
     <nav 
       style={{ backgroundColor: '#E8EDE9' }}
-      className="w-full sticky top-0 z-50"
+      className="business-nav w-full sticky top-0 z-50"
     >
       <div 
         style={{ maxWidth: 1280 }}
-        className="mx-auto px-6 h-16 flex items-center justify-between"
+        className="business-nav-inner mx-auto px-6 h-16 flex items-center justify-between"
       >
         {/* Logo */}
         <div 
-          className="flex items-center gap-3 cursor-pointer" 
+          className="business-nav-brand flex items-center gap-3 cursor-pointer" 
           onClick={() => onTabChange('shop')}
         >
           <div 
@@ -41,8 +41,8 @@ export default function BusinessNavbar({ onTabChange }: BusinessNavbarProps) {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-5">
-          <div className="relative cursor-pointer">
+        <div className="business-nav-actions flex items-center gap-5">
+          <div className="business-nav-cart relative cursor-pointer" aria-label="Shopping basket">
             <ShoppingCart style={{ width: 20, height: 20, color: '#555' }} />
             <span 
               style={{ backgroundColor: '#FF3B30', width: 16, height: 16, fontSize: 10, top: -6, right: -6 }}
@@ -51,15 +51,15 @@ export default function BusinessNavbar({ onTabChange }: BusinessNavbarProps) {
               3
             </span>
           </div>
-          <Settings style={{ width: 20, height: 20, color: '#555' }} className="hidden sm:block cursor-pointer" />
+          <Settings style={{ width: 20, height: 20, color: '#555' }} className="business-nav-settings cursor-pointer" />
           <button 
             style={{ backgroundColor: '#FF3B30', fontSize: 14, fontWeight: 700 }}
-            className="hidden md:block text-white px-5 py-2 rounded-full"
+            className="business-nav-signin hidden md:block text-white px-5 py-2 rounded-full"
           >
             Sign in
           </button>
           {/* Mobile hamburger */}
-          <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
+          <button aria-label={mobileOpen ? 'Close menu' : 'Open menu'} className="business-nav-menu md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X style={{ width: 24, height: 24, color: '#333' }} /> : <Menu style={{ width: 24, height: 24, color: '#333' }} />}
           </button>
         </div>
