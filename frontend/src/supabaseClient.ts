@@ -20,6 +20,7 @@ if (!supabase) {
 
 export interface SupabaseAuthResult {
   success: boolean;
+  needsEmailConfirmation?: boolean;
   user?: {
     name: string;
     email: string;
@@ -88,6 +89,7 @@ export async function syncSignUp(email: string, password: string, fullName: stri
       email,
       password,
       options: {
+        emailRedirectTo: `${window.location.origin}/`,
         data: {
           first_name: firstName,
           last_name: lastName,
@@ -96,6 +98,10 @@ export async function syncSignUp(email: string, password: string, fullName: stri
       }
     });
     if (authError) throw authError;
+
+    if (authData?.user && !authData.session) {
+      return { success: true, needsEmailConfirmation: true };
+    }
 
     if (authData?.user) {
       return {
@@ -112,6 +118,16 @@ export async function syncSignUp(email: string, password: string, fullName: stri
     return { success: false, error: e.message || 'Registration failed' };
   }
   return { success: false, error: 'Unknown registration state' };
+}
+
+export async function resendSignupConfirmation(email: string): Promise<{ success: boolean; error?: string }> {
+  if (!supabase) return { success: false, error: 'Authentication is not configured on this deployment.' };
+  const { error } = await supabase.auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: `${window.location.origin}/` }
+  });
+  return error ? { success: false, error: error.message } : { success: true };
 }
 
 export interface ProductSync {
@@ -145,7 +161,7 @@ export async function syncGetProducts(fallbackList: ProductSync[]): Promise<Prod
         name: p.name,
         category: p.category,
         farmer: p.farmers?.farm_name || 'Grower Partner',
-        location: p.farmers?.farm_location || 'Local area, KA',
+        location: p.farmers?.farm_location || 'Bengaluru, KA',
         price: Number(p.price),
         unit: p.unit_type,
         rating: Number(p.rating || 5.0),
@@ -219,11 +235,11 @@ export async function syncGetEnterpriseProfiles(fallbackStore: Record<string, B2
           businessName: r.business_name,
           category: cat,
           contactPerson: r.contact_person || 'Owner',
-          phone: '',
-          email: userData.user.email || 'demo@example.invalid',
-          address: r.business_location || 'Local area, KA',
+          phone: '9876543210',
+          email: userData.user.email || 'partner@farm2u.com',
+          address: r.business_location || 'Bengaluru, KA',
           gstNumber: r.tax_id || '29AAAAA0000A1Z5',
-          deliveryLocation: r.business_location || 'Local area, KA',
+          deliveryLocation: r.business_location || 'Bengaluru, KA',
           preferredTime: '06:00 AM - 09:00 AM',
           monthlyBudget: '₹50,000 - ₹1,00,000',
           paymentTerms: 'Weekly Settlement (Net 7)',
