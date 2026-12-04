@@ -120,10 +120,10 @@ const initialProducts: Product[] = [
 ];
 
 const baseMandiPrices: MandiPrices = {
-  Local area:    { Tomato:25, Onion:29, Potato:21, Capsicum:65, Carrot:40, Spinach:18, Cabbage:22, Cauliflower:30, Brinjal:28, Cucumber:24, BitterGourd:55, Ladyfinger:38, Peas:80, Garlic:120, Ginger:95, GreenChilli:42 },
+  Mumbai:    { Tomato:25, Onion:29, Potato:21, Capsicum:65, Carrot:40, Spinach:18, Cabbage:22, Cauliflower:30, Brinjal:28, Cucumber:24, BitterGourd:55, Ladyfinger:38, Peas:80, Garlic:120, Ginger:95, GreenChilli:42 },
   Delhi:     { Tomato:22, Onion:26, Potato:19, Capsicum:60, Carrot:35, Spinach:15, Cabbage:18, Cauliflower:28, Brinjal:24, Cucumber:20, BitterGourd:48, Ladyfinger:34, Peas:72, Garlic:110, Ginger:88, GreenChilli:38 },
-  Local area: { Tomato:28, Onion:32, Potato:24, Capsicum:70, Carrot:45, Spinach:22, Cabbage:25, Cauliflower:34, Brinjal:32, Cucumber:28, BitterGourd:60, Ladyfinger:42, Peas:88, Garlic:130, Ginger:105, GreenChilli:48 },
-  Local area:      { Tomato:26, Onion:30, Potato:22, Capsicum:68, Carrot:42, Spinach:20, Cabbage:23, Cauliflower:32, Brinjal:30, Cucumber:26, BitterGourd:58, Ladyfinger:40, Peas:85, Garlic:125, Ginger:100, GreenChilli:45 },
+  Bengaluru: { Tomato:28, Onion:32, Potato:24, Capsicum:70, Carrot:45, Spinach:22, Cabbage:25, Cauliflower:34, Brinjal:32, Cucumber:28, BitterGourd:60, Ladyfinger:42, Peas:88, Garlic:130, Ginger:105, GreenChilli:48 },
+  Pune:      { Tomato:26, Onion:30, Potato:22, Capsicum:68, Carrot:42, Spinach:20, Cabbage:23, Cauliflower:32, Brinjal:30, Cucumber:26, BitterGourd:58, Ladyfinger:40, Peas:85, Garlic:125, Ginger:100, GreenChilli:45 },
   Hyderabad: { Tomato:24, Onion:28, Potato:20, Capsicum:62, Carrot:38, Spinach:17, Cabbage:20, Cauliflower:29, Brinjal:26, Cucumber:22, BitterGourd:52, Ladyfinger:36, Peas:76, Garlic:115, Ginger:92, GreenChilli:40 },
   Chennai:   { Tomato:27, Onion:31, Potato:23, Capsicum:66, Carrot:44, Spinach:21, Cabbage:24, Cauliflower:33, Brinjal:31, Cucumber:27, BitterGourd:56, Ladyfinger:41, Peas:84, Garlic:128, Ginger:102, GreenChilli:46 },
   Kolkata:   { Tomato:23, Onion:27, Potato:18, Capsicum:58, Carrot:36, Spinach:16, Cabbage:19, Cauliflower:27, Brinjal:23, Cucumber:21, BitterGourd:50, Ladyfinger:35, Peas:70, Garlic:108, Ginger:86, GreenChilli:37 },
