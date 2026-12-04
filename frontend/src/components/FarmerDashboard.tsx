@@ -292,7 +292,7 @@ const Panels = memo(({
           </svg>
           <div style={{ position: 'relative', zIndex: 1 }}>
             <h2 style={{ margin: '0 0 6px', fontSize: 22, fontWeight: 900, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 8 }}>
-              Good Morning, {user?.name?.split(' ')[0] || 'Demo Grower'}!
+              Good Morning, {user?.name?.split(' ')[0] || 'Vinayyyh12335'}!
             </h2>
             <p style={{ margin: '0 0 18px', fontSize: 13, color: '#FEE2E2', fontWeight: 500, maxWidth: 340 }}>
               Here's what's happening on your farm today.
@@ -302,7 +302,7 @@ const Panels = memo(({
                 <Calendar size={13} color="#fff" /> 21 May 2025, Wednesday
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.22)', padding: '5px 12px', borderRadius: 8, backdropFilter: 'blur(4px)' }}>
-                <MapPin size={13} color="#fff" /> Local area, Karnataka
+                <MapPin size={13} color="#fff" /> Bengaluru, Karnataka
               </span>
             </div>
           </div>
@@ -389,7 +389,7 @@ const Panels = memo(({
               { id: '#ORD-250521-0012', name: 'Priya Sharma · 5 items', status: 'New', sBg: '#FFF1F2', sFg: '#DC2626', amount: '₹1,250', time: 'Today, 10:30 AM' },
               { id: '#ORD-250521-0011', name: 'Fresh Basket · 8 items', status: 'Processing', sBg: '#FEF3C7', sFg: '#B45309', amount: '₹2,450', time: 'Today, 09:15 AM' },
               { id: '#ORD-250520-0010', name: 'VeggieMart · 6 items', status: 'Packed', sBg: '#DBEAFE', sFg: '#1D4ED8', amount: '₹1,890', time: 'Yesterday' },
-              { id: '#ORD-250520-0009', name: 'Kiran Demo · 3 items', status: 'Shipped', sBg: '#F3E8FF', sFg: '#7E22CE', amount: '₹860', time: 'Yesterday' },
+              { id: '#ORD-250520-0009', name: 'Kiran Reddy · 3 items', status: 'Shipped', sBg: '#F3E8FF', sFg: '#7E22CE', amount: '₹860', time: 'Yesterday' },
             ].map(o => (
               <div key={o.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 0', borderBottom: '1px solid #F1F5F9' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -472,34 +472,23 @@ const Panels = memo(({
           </div>
         </div>
 
-        {/* Market Price Trend with mini sparklines */}
+        {/* Latest source-reported mandi market averages */}
         <div style={{ background: '#FFFFFF', borderRadius: 18, padding: '16px 18px', border: '1px solid #E2E8F0', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-            <span style={{ fontSize: 11, fontWeight: 800, color: '#0F172A' }}>Market Price Trend</span>
-            <span style={{ fontSize: 9, fontWeight: 700, color: '#64748B' }}>Local area Mandi ▾</span>
+            <span style={{ fontSize: 11, fontWeight: 800, color: '#0F172A' }}>Mandi Market Prices</span>
+            <span style={{ fontSize: 9, fontWeight: 700, color: '#64748B' }}>{Object.keys(mandiPrices)[0] || 'No reports loaded'}</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {[
-              { name: 'Tomatoes', price: '₹ 24 /kg', change: '▲ 12%', isUp: true, sparkPts: '0,8 10,6 20,7 30,3 40,5 50,2 60,4', color: '#DC2626' },
-              { name: 'Onions', price: '₹ 18 /kg', change: '▲ 5%', isUp: true, sparkPts: '0,6 10,7 20,5 30,4 40,6 50,3 60,5', color: '#DC2626' },
-              { name: 'Potatoes', price: '₹ 16 /kg', change: '▼ 3%', isUp: false, sparkPts: '0,3 10,4 20,5 30,7 40,6 50,8 60,7', color: '#DC2626' },
-            ].map(m => (
-              <div key={m.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid #F8FAFC' }}>
+            {Object.entries(mandiPrices[Object.keys(mandiPrices)[0]] ?? {}).slice(0, 3).map(([name, price]) => (
+              <div key={name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid #F8FAFC' }}>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: '#0F172A' }}>{m.name}</div>
-                  <div style={{ fontSize: 10, color: '#64748B' }}>{m.price}</div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: '#0F172A' }}>{name}</div>
+                  <div style={{ fontSize: 10, color: '#64748B' }}>₹{price.toFixed(2)}/kg · reported-market average</div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  {/* Mini sparkline */}
-                  <svg width="50" height="16" viewBox="0 0 60 10">
-                    <polyline points={m.sparkPts} fill="none" stroke={m.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  <span style={{ fontSize: 9, fontWeight: 800, background: '#FFF1F2', color: '#DC2626', padding: '2px 5px', borderRadius: 4, whiteSpace: 'nowrap' }}>
-                    {m.change}
-                  </span>
-                </div>
+                <span style={{ fontSize: 9, color: '#64748B' }}>No trend loaded</span>
               </div>
             ))}
+            {!Object.keys(mandiPrices[Object.keys(mandiPrices)[0]] ?? {}).length && <div style={{ fontSize: 10, color: '#64748B' }}>Open Mandi Rates to load source reports.</div>}
           </div>
         </div>
 
@@ -513,7 +502,7 @@ const Panels = memo(({
               <button onClick={() => go('cropguard')} style={{ background: 'none', border: 'none', color: '#DC2626', fontSize: 10, fontWeight: 800, cursor: 'pointer' }}>Ask AI</button>
             </div>
             <p style={{ margin: 0, fontSize: 11, color: '#475569', lineHeight: 1.5, background: '#F8FAFC', padding: '10px 12px', borderRadius: 10, border: '1px solid #F1F5F9' }}>
-              High demand for tomatoes in Local area this week. Consider increasing supply for better earnings.
+              High demand for tomatoes in Bengaluru this week. Consider increasing supply for better earnings.
             </p>
           </div>
           <button onClick={() => go('cropguard')} style={{ width: '100%', background: '#DC2626', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 14px', fontWeight: 800, fontSize: 11, cursor: 'pointer', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, boxShadow: '0 2px 8px rgba(220,38,38,0.25)' }}>
@@ -635,21 +624,22 @@ const Panels = memo(({
   // ── MANDI ─────────────────────────────────────────────────────
   if (panel === 'mandi') return (
     <div>
-      <SH title="Mandi Price Index" desc="Live market prices with 30-day sparkline trend indicators." />
+      <SH title="Mandi Price Index" desc="Agmarknet modal-price averages from the currently loaded reporting markets." />
       <div style={{ ...card, padding: 0, overflow: 'hidden' }}>
         <div style={{ padding: '14px 20px', background: '#F9FAFB', borderBottom: `1px solid ${C.border}` }}>
-          <p style={{ ...label, margin: 0 }}>Local area Regional Market · Live Prices</p>
+          <p style={{ ...label, margin: 0 }}>{Object.keys(mandiPrices)[0] ? `${Object.keys(mandiPrices)[0]} · average of reported markets` : 'Agmarknet Mandi Rates · Open the Mandi tab to load reports'}</p>
         </div>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-          <thead><tr>{['Produce', 'Market Price', '30-Day Trend', 'Change'].map(h => <th key={h} style={th}>{h}</th>)}</tr></thead>
+          <thead><tr>{['Produce', 'State Average', 'Historical Trend', 'Change'].map(h => <th key={h} style={th}>{h}</th>)}</tr></thead>
           <tbody>
-            {Object.keys(mandiPrices['Local area'] ?? {}).slice(0, 7).map(veg => {
-              const price = mandiPrices['Local area'][veg]; const ch = getMandiChange('Local area', veg);
+            {Object.keys(mandiPrices[Object.keys(mandiPrices)[0]] ?? {}).slice(0, 7).map(veg => {
+              const state = Object.keys(mandiPrices)[0];
+              const price = mandiPrices[state][veg]; const ch = getMandiChange(state, veg);
               return <tr key={veg} style={{ transition: 'background 0.15s' }} onMouseEnter={e => (e.currentTarget as HTMLTableRowElement).style.background = '#F9FAFB'} onMouseLeave={e => (e.currentTarget as HTMLTableRowElement).style.background = ''}>
                 <td style={td}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span style={{ fontSize: 22 }}>{vegMeta[veg]?.emoji}</span><strong style={{ fontWeight: 700, color: C.text }}>{vegMeta[veg]?.name}</strong></div></td>
                 <td style={{ ...td, fontWeight: 900, color: C.text }}>₹{price?.toFixed(0)}/{vegMeta[veg]?.unit}</td>
-                <td style={td}>{renderSparkline(mandiHistory['Local area'][veg] ?? [], ch)}</td>
-                <td style={td}><span style={{ fontWeight: 800, fontSize: 13, color: ch >= 0 ? C.primary : C.red }}>{ch >= 0 ? '▲' : '▼'} {Math.abs(ch).toFixed(1)}%</span></td>
+                <td style={td}>{mandiHistory[state]?.[veg]?.length ? renderSparkline(mandiHistory[state][veg], ch) : <span style={{ color: C.muted, fontSize: 12 }}>Historical report unavailable</span>}</td>
+                <td style={td}>{mandiHistory[state]?.[veg]?.length ? <span style={{ fontWeight: 800, fontSize: 13, color: ch >= 0 ? C.primary : C.red }}>{ch >= 0 ? '▲' : '▼'} {Math.abs(ch).toFixed(1)}%</span> : <span style={{ color: C.muted, fontSize: 12 }}>No history</span>}</td>
               </tr>;
             })}
           </tbody>
@@ -801,10 +791,10 @@ const Panels = memo(({
       <SH title="Profile Settings" desc="Update farm details, bank account, and payout preferences." />
       <div style={{ ...card, maxWidth: 580 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-          {[{ l: 'Farm Name', v: 'Green Valley Organic Farms' }, { l: 'Location', v: 'Local area, Maharashtra' }, { l: 'IFSC Code', v: 'SBIN0010342' }, { l: 'UPI ID', v: 'farmer@upi' }].map(f => (
+          {[{ l: 'Farm Name', v: 'Green Valley Organic Farms' }, { l: 'Location', v: 'Nashik, Maharashtra' }, { l: 'IFSC Code', v: 'SBIN0010342' }, { l: 'UPI ID', v: 'farmer@upi' }].map(f => (
             <div key={f.l}><label style={{ ...label, display: 'block', marginBottom: 8 }}>{f.l}</label><input type="text" defaultValue={f.v} style={inp} /></div>
           ))}
-          <div style={{ gridColumn: 'span 2' }}><label style={{ ...label, display: 'block', marginBottom: 8 }}>Bank Account Number</label><input type="password" disabled defaultValue="" style={{ ...inp, background: '#F9FAFB' }} /></div>
+          <div style={{ gridColumn: 'span 2' }}><label style={{ ...label, display: 'block', marginBottom: 8 }}>Bank Account Number</label><input type="password" disabled defaultValue="1234567890" style={{ ...inp, background: '#F9FAFB' }} /></div>
         </div>
         <button onClick={() => alert('Profile saved!')} style={{ ...btn(C.primary), marginTop: 24, padding: '13px 28px', borderRadius: 14, fontWeight: 800 }}>Save Changes →</button>
       </div>
@@ -963,7 +953,7 @@ const Panels = memo(({
           </div>
           <p style={{ ...label, marginBottom: 4 }}>Ambient Temperature</p>
           <strong style={{ fontSize: 32, fontWeight: 900, color: C.text }}>29.4°C</strong>
-          <p style={{ fontSize: 11, color: C.muted, marginTop: 4 }}>Local area Station Sensor Node</p>
+          <p style={{ fontSize: 11, color: C.muted, marginTop: 4 }}>Nashik Station Sensor Node</p>
         </div>
 
         {/* Sensor 3: pH Balance */}
@@ -982,7 +972,7 @@ const Panels = memo(({
       <div style={{ ...card, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: sprinklerOn ? '#FFF0F1' : C.surface, border: sprinklerOn ? '1px solid #FFD6D8' : `1px solid ${C.border}` }}>
         <div>
           <h4 style={{ margin: 0, fontSize: 15, fontWeight: 900, color: C.text }}>Soleno Valve Actuator #B1 (Drip Irrigation)</h4>
-          <p style={{ margin: '4px 0 0', fontSize: 12, color: C.muted }}>Trigger automated field water valves in Local area Plot A.</p>
+          <p style={{ margin: '4px 0 0', fontSize: 12, color: C.muted }}>Trigger automated field water valves in Nashik Plot A.</p>
         </div>
         <button
           onClick={() => setSprinklerOn(!sprinklerOn)}
@@ -1131,13 +1121,13 @@ const BecomeFarmer = memo(({ user, onRequireAuth, onUpdateUserRole, onGoToShop, 
         </div>
         {step === 1 && <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <h3 style={{ margin: '0 0 4px', fontWeight: 900, fontSize: 16, color: C.text }}>Step 1: Farm & Personal Details</h3>
-          <Field label="Farmer Full Name" value={farmerNameInput} onChange={setFarmerNameInput} placeholder="e.g. Ramesh Demo" />
+          <Field label="Farmer Full Name" value={farmerNameInput} onChange={setFarmerNameInput} placeholder="e.g. Ramesh Patil" />
           <Field label="Farm Name" value={farmName} onChange={setWizardFarmName} placeholder="e.g. Green Valley Organic Farms" />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            <Field label="City / Region" value={loc} onChange={setLoc} placeholder="e.g. Local area" />
-            <Field label="Phone Number" value={phoneInput} onChange={setPhoneInput} placeholder="" />
+            <Field label="City / Region" value={loc} onChange={setLoc} placeholder="e.g. Nashik, MH" />
+            <Field label="Phone Number" value={phoneInput} onChange={setPhoneInput} placeholder="+91 98765 43210" />
           </div>
-          <Field label="Full Farm Address" value={addressInput} onChange={setAddressInput} placeholder="Plot No. 42, Village Khed, Local area District" />
+          <Field label="Full Farm Address" value={addressInput} onChange={setAddressInput} placeholder="Plot No. 42, Village Khed, Nashik District" />
           <div>
             <label style={{ ...label, display: 'block', marginBottom: 6 }}>Produce Category</label>
             <select value={categoryInput} onChange={e => setCategoryInput(e.target.value)} style={{ ...inp, cursor: 'pointer' }}>
@@ -1308,7 +1298,12 @@ export default function FarmerDashboard({
     if (user.role === 'farmer') {
       setHasFarmerProfile(true);
       const nameMap: Record<string, string> = {
-        "Demo Grower": "Mango Orchard"
+        "Raju Kumar": "Raju Red Earth Farm",
+        "Savita Devi": "Savita Happy Hens Farm",
+        "Vinod Patil": "Patil Hill Orchards",
+        "Geetha Nair": "Geetha Sunshine Farms",
+        "Suresh Yadav": "Yadav Gir Gaushala",
+        "Dinesh Kulkarni": "Kulkarni Orchards, Devgad"
       };
       const foundFarmName = nameMap[user.name];
       if (foundFarmName && !farmName) {
@@ -1350,9 +1345,9 @@ export default function FarmerDashboard({
   }, [user, farmName, onUpdateUserRole]);
 
   const [internalCrops, setInternalCrops] = useState<FarmCrop[]>([
-    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Local area', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: './images/onions.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Local area', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: './images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: user?.name ?? 'Farmer', location: 'Local area', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: './images/strawberries.jpg', badge: 'POPULAR', organic: true },
+    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: './images/onions.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: './images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: './images/strawberries.jpg', badge: 'POPULAR', organic: true },
   ]);
   const [internalInventory, setInternalInventory] = useState<InventoryItem[]>([
     { id: 1, name: 'Fresh Red Onions', stock: 120, minLimit: 30, harvestDate: '2026-07-12', expiryDate: '2026-08-10', freshness: '85%', capacity: 80 },
@@ -1360,9 +1355,9 @@ export default function FarmerDashboard({
     { id: 5, name: 'Premium Strawberries', stock: 85, minLimit: 15, harvestDate: '2026-07-15', expiryDate: '2026-07-22', freshness: '95%', capacity: 65 },
   ]);
   const [internalOrders, setInternalOrders] = useState<Order[]>([
-    { id: 'F2U-9402', customer: 'Demo Customer', items: 'Fresh Red Onions (5 kg)', total: 225, date: 'Today, 10:15 AM', status: 'New', shippingPartner: 'Delhivery' },
-    { id: 'F2U-9381', customer: 'Demo Customer', items: 'Cherry Tomatoes (2 kg), Onions (10 kg)', total: 566, date: 'Yesterday', status: 'Accepted', shippingPartner: 'Shadowfax' },
-    { id: 'F2U-9204', customer: 'Demo Customer', items: 'Premium Strawberries (2 units)', total: 240, date: '14 Jul 2026', status: 'Delivered', shippingPartner: 'Delhivery' },
+    { id: 'F2U-9402', customer: 'Priya Reddy', items: 'Fresh Red Onions (5 kg)', total: 225, date: 'Today, 10:15 AM', status: 'New', shippingPartner: 'Delhivery' },
+    { id: 'F2U-9381', customer: 'Arjun Kulkarni', items: 'Cherry Tomatoes (2 kg), Onions (10 kg)', total: 566, date: 'Yesterday', status: 'Accepted', shippingPartner: 'Shadowfax' },
+    { id: 'F2U-9204', customer: 'Sunita Menon', items: 'Premium Strawberries (2 units)', total: 240, date: '14 Jul 2026', status: 'Delivered', shippingPartner: 'Delhivery' },
   ]);
 
   const crops = propCrops || internalCrops;
@@ -1420,7 +1415,7 @@ export default function FarmerDashboard({
 
   return (
     <DashCtx.Provider value={ctx}>
-      <div style={{ background: '#F8FAFC', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <div className="farmer-dashboard-root" style={{ background: '#F8FAFC', minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif' }}>
         
         {/* ── TOP NAVIGATION HEADER ── */}
         <header style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: '12px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 100, boxShadow: '0 1px 3px rgba(0,0,0,0.03)', height: 72, boxSizing: 'border-box' }}>

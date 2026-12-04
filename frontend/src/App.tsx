@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { lazy, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Leaf, ShoppingBag, ShoppingCart, Settings, MapPin, Search, 
@@ -6,18 +6,21 @@ import {
   Sprout, CreditCard, Rocket, Star, Building2, Trash2, 
   Carrot, Apple, Milk, Layers
 } from 'lucide-react';
-import BusinessContent from './components/business/BusinessContent';
-import VegetableProfile from './components/VegetableProfile';
-import OnboardingModal from './components/OnboardingModal';
-import FarmProfile from './components/FarmProfile';
-import FarmerDashboard from './components/FarmerDashboard';
+import type { MandiRecord } from './components/MandiDashboard';
 import ChatWidget from './components/chat/ChatWidget';
-import FarmerChatWindow from './components/chat/FarmerChatWindow';
-import CustomerProfileModal from './components/chat/CustomerProfileModal';
-import RecipeModal from './components/chat/RecipeModal';
-import SubscriptionBoxModal from './components/chat/SubscriptionBoxModal';
-import { ZomatoOrderTrackingModal } from './components/ZomatoOrderTrackingModal';
 import { supabase, syncGetAuthUser, syncGetProducts, syncPublishProduct, syncSignOut } from './supabaseClient';
+
+const BusinessContent = lazy(() => import('./components/business/BusinessContent'));
+const VegetableProfile = lazy(() => import('./components/VegetableProfile'));
+const OnboardingModal = lazy(() => import('./components/OnboardingModal'));
+const FarmProfile = lazy(() => import('./components/FarmProfile'));
+const FarmerDashboard = lazy(() => import('./components/FarmerDashboard'));
+const MandiDashboard = lazy(() => import('./components/MandiDashboard'));
+const FarmerChatWindow = lazy(() => import('./components/chat/FarmerChatWindow'));
+const CustomerProfileModal = lazy(() => import('./components/chat/CustomerProfileModal'));
+const RecipeModal = lazy(() => import('./components/chat/RecipeModal'));
+const SubscriptionBoxModal = lazy(() => import('./components/chat/SubscriptionBoxModal'));
+const ZomatoOrderTrackingModal = lazy(() => import('./components/ZomatoOrderTrackingModal').then(module => ({ default: module.ZomatoOrderTrackingModal })));
 
 // ── TYPES & INTERFACES ──────────────────────────────────
 interface FarmProductDetails {
@@ -92,12 +95,6 @@ interface MandiPrices {
   };
 }
 
-interface MandiHistory {
-  [city: string]: {
-    [vegetable: string]: number[];
-  };
-}
-
 // ── STATIC DATA ─────────────────────────────────────────
 const initialFarms: Farm[] = [
   { id: 1, name: "Fresh Red Onions", category: "Vegetables", farmer: "Raju Kumar", location: "Nashik, MH", price: 45, unit: "kg", rating: 4.8, reviews: 234, img: "./images/onions.jpg", badge: "FRESH TODAY", organic: false },
@@ -118,17 +115,6 @@ const initialProducts: Product[] = [
   { id: 107, name: "Red Onions", category: "Vegetables", farm: "Nashik Farms", price: 42, unit: "kg", img: "./images/onions.jpg", organic: false },
   { id: 108, name: "Free Range Eggs", category: "Dairy", farm: "Nature's Nest", price: 95, unit: "dozen", img: "./images/eggs.jpg", organic: true },
 ];
-
-const baseMandiPrices: MandiPrices = {
-  Mumbai:    { Tomato:25, Onion:29, Potato:21, Capsicum:65, Carrot:40, Spinach:18, Cabbage:22, Cauliflower:30, Brinjal:28, Cucumber:24, BitterGourd:55, Ladyfinger:38, Peas:80, Garlic:120, Ginger:95, GreenChilli:42 },
-  Delhi:     { Tomato:22, Onion:26, Potato:19, Capsicum:60, Carrot:35, Spinach:15, Cabbage:18, Cauliflower:28, Brinjal:24, Cucumber:20, BitterGourd:48, Ladyfinger:34, Peas:72, Garlic:110, Ginger:88, GreenChilli:38 },
-  Bengaluru: { Tomato:28, Onion:32, Potato:24, Capsicum:70, Carrot:45, Spinach:22, Cabbage:25, Cauliflower:34, Brinjal:32, Cucumber:28, BitterGourd:60, Ladyfinger:42, Peas:88, Garlic:130, Ginger:105, GreenChilli:48 },
-  Pune:      { Tomato:26, Onion:30, Potato:22, Capsicum:68, Carrot:42, Spinach:20, Cabbage:23, Cauliflower:32, Brinjal:30, Cucumber:26, BitterGourd:58, Ladyfinger:40, Peas:85, Garlic:125, Ginger:100, GreenChilli:45 },
-  Hyderabad: { Tomato:24, Onion:28, Potato:20, Capsicum:62, Carrot:38, Spinach:17, Cabbage:20, Cauliflower:29, Brinjal:26, Cucumber:22, BitterGourd:52, Ladyfinger:36, Peas:76, Garlic:115, Ginger:92, GreenChilli:40 },
-  Chennai:   { Tomato:27, Onion:31, Potato:23, Capsicum:66, Carrot:44, Spinach:21, Cabbage:24, Cauliflower:33, Brinjal:31, Cucumber:27, BitterGourd:56, Ladyfinger:41, Peas:84, Garlic:128, Ginger:102, GreenChilli:46 },
-  Kolkata:   { Tomato:23, Onion:27, Potato:18, Capsicum:58, Carrot:36, Spinach:16, Cabbage:19, Cauliflower:27, Brinjal:23, Cucumber:21, BitterGourd:50, Ladyfinger:35, Peas:70, Garlic:108, Ginger:86, GreenChilli:37 },
-  Ahmedabad: { Tomato:24, Onion:28, Potato:20, Capsicum:63, Carrot:39, Spinach:18, Cabbage:21, Cauliflower:30, Brinjal:27, Cucumber:23, BitterGourd:53, Ladyfinger:37, Peas:78, Garlic:118, Ginger:94, GreenChilli:41 },
-};
 
 const vegMeta: { [key: string]: { emoji: string; unit: string; name: string; img?: string } } = {
   Tomato: { emoji: '', unit: 'kg', name: 'Tomato', img: './images/tomatoes.jpg' },
@@ -401,20 +387,15 @@ export default function App() {
       }
       return `No matching fresh items found in our catalog currently.`;
     },
-    getMandiPrices: (city: string, vegetable?: string) => {
-      const cityData = mandiPrices[city];
-      if (!cityData) {
-        return `We currently do not track mandi indices in ${city}. Available cities: Bengaluru, Mumbai, Pune, Delhi, Hyderabad, Chennai, Ahmedabad, Kolkata.`;
-      }
+    getMandiPrices: (state: string, vegetable?: string) => {
+      const stateData = mandiPrices[state];
+      if (!stateData) return `No mandi reports are currently loaded for ${state}. Open the Mandi tab to load the latest available source reports.`;
       if (vegetable) {
-        const rate = cityData[vegetable];
-        const meta = vegMeta[vegetable];
-        if (rate !== undefined) {
-          return `Live Mandi price of ${vegetable} in ${city} is ₹${rate} per ${meta?.unit || 'kg'}. Our direct-from-farm price is about 20% cheaper than middleman retail.`;
-        }
-        return `${vegetable} rate is not available for ${city}.`;
+        const rate = stateData[vegetable];
+        if (rate !== undefined) return `The current average of the loaded ${vegetable} market reports in ${state} is ₹${rate.toFixed(2)}/kg. This is a state-wide average across reporting markets, not one market's quote.`;
+        return `${vegetable} has no loaded reports for ${state}.`;
       }
-      return Object.entries(cityData).map(([v, price]) => `- ${v}: ₹${price}/kg`).join('\n');
+      return Object.entries(stateData).map(([name, price]) => `- ${name}: state average ₹${price.toFixed(2)}/kg across reported markets`).join('\n');
     },
     addToCart: (productId: number, qty: number) => {
       const product = farmsList.find(f => f.id === productId);
@@ -560,40 +541,31 @@ export default function App() {
   const [stats, setStats] = useState({ farmers: 0, products: 0, ontime: 0, cities: 0 });
 
   // ── MANDI STATES ───────────────────────────────────────
-  const [mandiCity, setMandiCity] = useState('Mumbai');
-  const [mandiSearch, setMandiSearch] = useState('');
-  const [mandiSort, setMandiSort] = useState<'name' | 'price' | 'change'>('name');
-  const [mandiPrices, setMandiPrices] = useState<MandiPrices>(() => {
-    const prices: MandiPrices = {};
-    Object.keys(baseMandiPrices).forEach(city => {
-      prices[city] = {};
-      Object.keys(baseMandiPrices[city]).forEach(veg => {
-        const base = baseMandiPrices[city][veg];
-        prices[city][veg] = base + (Math.random() - 0.5) * base * 0.1;
-      });
-    });
-    return prices;
-  });
-  const [mandiHistory, setMandiHistory] = useState<MandiHistory>(() => {
-    const history: MandiHistory = {};
-    Object.keys(baseMandiPrices).forEach(city => {
-      history[city] = {};
-      Object.keys(baseMandiPrices[city]).forEach(veg => {
-        const base = baseMandiPrices[city][veg];
-        history[city][veg] = Array.from({ length: 12 }, () => base * (0.9 + Math.random() * 0.25));
-      });
-    });
-    return history;
-  });
-  const [lastUpdatedSecs, setLastUpdatedSecs] = useState(0);
-  const [flashRows, setFlashRows] = useState<{ [key: string]: 'up' | 'down' | null }>({});
+  const [mandiRecords, setMandiRecords] = useState<MandiRecord[]>([]);
+  const mandiPrices: MandiPrices = mandiRecords.reduce((result, row) => {
+    if (row.modalQuintal === null || !row.state) return result;
+    result[row.state] ??= {};
+    const name = row.commodity;
+    result[row.state][name] = (result[row.state][name] ?? 0) + row.modalQuintal / 100;
+    return result;
+  }, {} as MandiPrices);
+  const mandiCounts = mandiRecords.reduce((result, row) => {
+    if (row.modalQuintal !== null && row.state) {
+      result[row.state] ??= {};
+      result[row.state][row.commodity] = (result[row.state][row.commodity] ?? 0) + 1;
+    }
+    return result;
+  }, {} as MandiPrices);
+  Object.entries(mandiPrices).forEach(([state, values]) => Object.keys(values).forEach(name => { values[name] /= mandiCounts[state][name]; }));
+  const mandiHistory: Record<string, Record<string, number[]>> = {};
 
   // Bulk Quote Modal State
   const [quoteVeg, setQuoteVeg] = useState<string | null>(null);
   const [quoteQty, setQuoteQty] = useState('');
   const [quoteBuyerName, setQuoteBuyerName] = useState('');
   const [quoteBuyerPhone, setQuoteBuyerPhone] = useState('');
-  const [quoteDeliveryCity, setQuoteDeliveryCity] = useState('Mumbai');
+  const [quoteDeliveryCity, setQuoteDeliveryCity] = useState('');
+  const [quoteRecord, setQuoteRecord] = useState<MandiRecord | null>(null);
 
   // ── EFFECTS ────────────────────────────────────────────
   // Persist Cart
@@ -691,53 +663,6 @@ export default function App() {
     };
   }, []);
 
-  // Mandi Price Engine Loop (Every 5 seconds)
-  useEffect(() => {
-    const priceInterval = setInterval(() => {
-      setMandiPrices(prevPrices => {
-        const nextPrices = JSON.parse(JSON.stringify(prevPrices)) as MandiPrices;
-        const nextHistory = JSON.parse(JSON.stringify(mandiHistory)) as MandiHistory;
-        const nextFlash: { [key: string]: 'up' | 'down' | null } = {};
-
-        Object.keys(baseMandiPrices).forEach(city => {
-          Object.keys(baseMandiPrices[city]).forEach(veg => {
-            const base = baseMandiPrices[city][veg];
-            const prevVal = nextPrices[city][veg];
-            const changePct = (Math.random() - 0.5) * base * 0.03;
-            const newVal = Math.max(base * 0.6, Math.min(base * 1.4, prevVal + changePct));
-
-            nextPrices[city][veg] = newVal;
-            nextHistory[city][veg].push(newVal);
-            if (nextHistory[city][veg].length > 12) nextHistory[city][veg].shift();
-
-            if (city === mandiCity && Math.abs(changePct) > base * 0.008) {
-              nextFlash[veg] = changePct > 0 ? 'up' : 'down';
-            }
-          });
-        });
-
-        setMandiHistory(nextHistory);
-        setFlashRows(nextFlash);
-        setLastUpdatedSecs(0);
-
-        // Clear flashes after 600ms
-        setTimeout(() => setFlashRows({}), 600);
-
-        return nextPrices;
-      });
-    }, 5000);
-
-    return () => clearInterval(priceInterval);
-  }, [mandiCity, mandiHistory]);
-
-  // Mandi Last Updated Seconds counter
-  useEffect(() => {
-    const counter = setInterval(() => {
-      setLastUpdatedSecs(prev => prev + 1);
-    }, 1000);
-    return () => clearInterval(counter);
-  }, []);
-
   // ── STATE ACTIONS ──────────────────────────────────────
   function addToCart(id: number, name: string, price: number, unit: string, img: string, farm: string, qty: number = 1) {
     if (!user) {
@@ -789,15 +714,7 @@ export default function App() {
     });
   };
 
-  const getMandiChange = (city: string, veg: string) => {
-    if (!mandiPrices[city] || !mandiHistory[city] || !mandiHistory[city][veg]) return 0;
-    const current = mandiPrices[city][veg];
-    const hist = mandiHistory[city][veg];
-    if (!hist || hist.length === 0) return 0;
-    const avg = hist.reduce((a, b) => a + b, 0) / hist.length;
-    if (!avg || isNaN(avg)) return 0;
-    return ((current - avg) / avg) * 100;
-  };
+  const getMandiChange = () => 0;
 
   // ── RENDER SVG SPARKLINE ──────────────────────────────
   const renderSparkline = (data: number[], change: number) => {
@@ -819,49 +736,14 @@ export default function App() {
     );
   };
 
-  // Filter & Sort Mandi Table
-  const filterMandiVegs = () => {
-    const cityData = baseMandiPrices[mandiCity];
-    if (!cityData) return [];
-    let list = Object.keys(cityData);
-    if (mandiSearch) {
-      list = list.filter(v => vegMeta[v]?.name.toLowerCase().includes(mandiSearch.toLowerCase()));
-    }
-    if (mandiSort === 'price') {
-      list.sort((a, b) => (mandiPrices[mandiCity]?.[b] || 0) - (mandiPrices[mandiCity]?.[a] || 0));
-    } else if (mandiSort === 'change') {
-      list.sort((a, b) => getMandiChange(mandiCity, a) - getMandiChange(mandiCity, b));
-    } else {
-      list.sort((a, b) => (vegMeta[a]?.name || '').localeCompare(vegMeta[b]?.name || ''));
-    }
-    return list;
-  };
-
-  // Calculate Mandi Stats Summary
-  const currentMandiList = Object.keys(baseMandiPrices[mandiCity] || {});
-  let mandiDropVeg = '', mandiDropVal = 0;
-  let mandiRiseVeg = '', mandiRiseVal = 0;
-  let stableCount = 0;
-  let totalChange = 0;
-
-  currentMandiList.forEach(veg => {
-    const ch = getMandiChange(mandiCity, veg);
-    totalChange += ch;
-    if (ch < mandiDropVal) { mandiDropVal = ch; mandiDropVeg = veg; }
-    if (ch > mandiRiseVal) { mandiRiseVal = ch; mandiRiseVeg = veg; }
-    if (Math.abs(ch) <= 2) stableCount++;
-  });
-  const avgMandiChange = currentMandiList.length > 0 ? totalChange / currentMandiList.length : 0;
-
   // Modal Estimate Price Calculate
   const getBulkQuoteEstimate = () => {
     if (!quoteVeg) return 'Enter quantity above';
     const qty = parseFloat(quoteQty);
     if (!qty || isNaN(qty) || qty < 50) return 'Minimum 50 kg for bulk pricing';
-    const price = mandiPrices[mandiCity][quoteVeg];
-    const discount = qty >= 500 ? 0.12 : qty >= 200 ? 0.08 : qty >= 100 ? 0.05 : 0;
-    const finalVal = qty * price * (1 - discount);
-    return `₹${finalVal.toFixed(0)}${discount ? ` (${(discount * 100).toFixed(0)}% bulk discount)` : ''}`;
+    const price = quoteRecord?.modalQuintal;
+    if (price === null || price === undefined) return 'Source price unavailable';
+    return `₹${(qty * price / 100).toFixed(2)} at the selected market modal rate; final quote may differ`;
   };
 
   const submitBulkQuote = () => {
@@ -1074,7 +956,7 @@ export default function App() {
           }}
           mandiPrices={mandiPrices}
           mandiHistory={mandiHistory}
-          baseMandiPrices={baseMandiPrices}
+          baseMandiPrices={mandiPrices}
           vegMeta={vegMeta}
           getMandiChange={getMandiChange}
           renderSparkline={renderSparkline}
@@ -1171,6 +1053,8 @@ export default function App() {
                       <img
                         src={farm.coverImg}
                         alt={farm.name}
+                        loading="lazy"
+                        decoding="async"
                         style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)' }}
                       />
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)' }} />
@@ -1315,7 +1199,7 @@ export default function App() {
                     <div key={farm.id} className="premium-farm-card" onClick={() => setSelectedProduct(farm)}>
                       {/* Image cover section */}
                       <div style={{ height: 125, position: 'relative', overflow: 'hidden', background: '#031B0F' }}>
-                        <img src={farm.img} alt={farm.name} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.4s' }} />
+                        <img src={farm.img} alt={farm.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85, transition: 'transform 0.4s' }} />
                         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)' }} />
                         
                         {/* Fresh Badge */}
@@ -1399,7 +1283,7 @@ export default function App() {
                       return (
                         <div key={recipe.id} style={{ background: '#fff', borderRadius: 20, border: '1px solid #ECECEC', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}>
                           <div style={{ height: 160, position: 'relative', overflow: 'hidden' }}>
-                            <img src={recipe.img} alt={recipe.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            <img src={recipe.img} alt={recipe.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             <span style={{ position: 'absolute', top: 12, left: 12, background: 'var(--primary)', color: '#fff', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 999 }}>
                               {recipe.time} · {recipe.difficulty}
                             </span>
@@ -1443,7 +1327,7 @@ export default function App() {
                     {farmBoxesList.map(box => (
                       <div key={box.id} style={{ background: '#fff', borderRadius: 20, border: '1px solid #ECECEC', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}>
                         <div style={{ height: 160, position: 'relative', overflow: 'hidden' }}>
-                          <img src={box.img} alt={box.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={box.img} alt={box.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                           <span style={{ position: 'absolute', top: 12, left: 12, background: '#D97706', color: '#fff', fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 999 }}>
                             {box.freq}
                           </span>
@@ -1499,7 +1383,7 @@ export default function App() {
                           setSelectedProduct(dummyFarm);
                         }}>
                           <div className="product-card-img">
-                            <img src={p.img} alt={p.name} />
+                            <img src={p.img} alt={p.name} loading="lazy" decoding="async" />
                             {p.organic && <span className="organic-tag">Organic</span>}
                           </div>
                           <div className="product-card-body">
@@ -1632,181 +1516,14 @@ export default function App() {
 
       {/* ── MANDI TAB ─────────────────────────────────────── */}
       {activeTab === 'mandi' && (
-        /* Mandi Tab View */
-        <div style={{ background: 'var(--gray-50)', minHeight: 'calc(100vh - 72px)' }}>
-          {/* Mandi Hero */}
-          <section className="mandi-hero">
-            <div className="mandi-hero-inner">
-              <div className="live-badge">
-                <span className="live-dot"></span>
-                LIVE · UPDATED EVERY 5S
-              </div>
-              <h1 className="mandi-title">Farm Fresh Mandi Index</h1>
-              <p className="mandi-subtitle">
-                Transparent daily wholesale prices for 16+ vegetables across 8 Indian cities. Powered by verified farmers on Farm Fresh Direct.
-              </p>
-              <div className="hero-stats">
-                <div className="hero-stat-card">
-                  <div className="stat-label-hero">Today's Index</div>
-                  <div className="stat-value-hero">
-                    <span>{avgMandiChange >= 0 ? '+' : ''}{avgMandiChange.toFixed(1)}%</span>
-                    <span className={`stat-delta ${avgMandiChange >= 0 ? 'positive' : ''}`}>
-                      {avgMandiChange >= 0 ? '▲' : '▼'} {avgMandiChange.toFixed(1)}%
-                    </span>
-                  </div>
-                  <div className="stat-delta-label">avg vs 30-day</div>
-                </div>
-                <div className="hero-stat-card">
-                  <div className="stat-label-hero">Cities Tracked</div>
-                  <div className="stat-value-hero">8</div>
-                </div>
-                <div className="hero-stat-card">
-                  <div className="stat-label-hero">Vegetables</div>
-                  <div className="stat-value-hero">16+</div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Mandi Cities List & Search */}
-          <div className="filter-row">
-            <div className="filter-row-inner">
-              {Object.keys(baseMandiPrices).map(city => (
-                <button
-                  key={city}
-                  className={`city-chip ${mandiCity === city ? 'active' : ''}`}
-                  onClick={() => setMandiCity(city)}
-                >
-                  {city}
-                </button>
-              ))}
-              <div className="search-veg">
-                <Search size={16} color="#9ca3af" />
-                <input
-                  type="text"
-                  value={mandiSearch}
-                  onChange={(e) => setMandiSearch(e.target.value)}
-                  placeholder="Search vegetable..."
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Table index section */}
-          <div className="table-section">
-            {/* Quick Summary Cards */}
-            <div className="summary-cards">
-              <div className="summary-card">
-                <div className="summary-card-label">Biggest Drop</div>
-                <div className="summary-card-value">{vegMeta[mandiDropVeg]?.name || '—'}</div>
-                <div className="summary-card-sub" style={{ color: '#dc2626', fontWeight: 600 }}>
-                  ▼ {mandiDropVal.toFixed(1)}%
-                </div>
-              </div>
-              <div className="summary-card">
-                <div className="summary-card-label">Biggest Rise</div>
-                <div className="summary-card-value">{vegMeta[mandiRiseVeg]?.name || '—'}</div>
-                <div className="summary-card-sub" style={{ color: '#16a34a', fontWeight: 600 }}>
-                  ▲ +{mandiRiseVal.toFixed(1)}%
-                </div>
-              </div>
-              <div className="summary-card">
-                <div className="summary-card-label">Avg. Price Change</div>
-                <div className="summary-card-value">{avgMandiChange >= 0 ? '+' : ''}{avgMandiChange.toFixed(1)}%</div>
-                <div className="summary-card-sub">across all vegetables</div>
-              </div>
-              <div className="summary-card">
-                <div className="summary-card-label">Stable Prices</div>
-                <div className="summary-card-value">{stableCount}</div>
-                <div className="summary-card-sub">within ±2% range</div>
-              </div>
-            </div>
-
-            {/* Table title header */}
-            <div className="table-header-row">
-              <div>
-                <h3 className="table-title">{mandiCity} Wholesale Prices</h3>
-                <div className="table-subtitle">Live mandi prices — tap any row for full chart</div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                <div className="last-updated">
-                  <span className="last-updated-dot"></span>
-                  Last updated: <span>{lastUpdatedSecs === 0 ? 'just now' : `${lastUpdatedSecs}s ago`}</span>
-                </div>
-                <div className="sort-controls">
-                  <button className={`sort-btn ${mandiSort === 'name' ? 'active' : ''}`} onClick={() => setMandiSort('name')}>A–Z</button>
-                  <button className={`sort-btn ${mandiSort === 'price' ? 'active' : ''}`} onClick={() => setMandiSort('price')}>Price ↓</button>
-                  <button className={`sort-btn ${mandiSort === 'change' ? 'active' : ''}`} onClick={() => setMandiSort('change')}>Change</button>
-                </div>
-              </div>
-            </div>
-
-            {/* Price Table */}
-            <div className="price-table">
-              <div className="table-head">
-                <div className="th">Vegetable</div>
-                <div className="th">Wholesale Price</div>
-                <div className="th">Change</div>
-                <div className="th">Trend</div>
-                <div className="th">Action</div>
-              </div>
-              <div>
-                {filterMandiVegs().map(veg => {
-                  const price = mandiPrices[mandiCity][veg];
-                  const change = getMandiChange(mandiCity, veg);
-                  const meta = vegMeta[veg];
-                  const changeStr = (change >= 0 ? '+' : '') + change.toFixed(1) + '%';
-                  const badgeClass = change < -2 ? 'negative' : change > 2 ? 'positive' : 'neutral';
-                  const indicator = change < -2 ? '▼' : change > 2 ? '▲' : '—';
-                  const flash = flashRows[veg];
-
-                  return (
-                    <div
-                      key={veg}
-                      className={`table-row ${flash === 'up' ? 'flash-up-row' : flash === 'down' ? 'flash-down-row' : ''}`}
-                      onClick={() => setQuoteVeg(veg)}
-                    >
-                      <div className="veg-cell">
-                        <div className="veg-emoji" style={{ overflow: 'hidden', padding: 0 }}>
-                          {meta.img ? (
-                            <img src={meta.img} alt={meta.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                          ) : (
-                            meta.emoji
-                          )}
-                        </div>
-                        <div>
-                          <div className="veg-name">{meta.name}</div>
-                          <div className="veg-unit">per {meta.unit}</div>
-                        </div>
-                      </div>
-                      <div className="price-cell">
-                        <div className="price-val">₹{price.toFixed(0)}</div>
-                        <div className="price-unit">/ {meta.unit}</div>
-                      </div>
-                      <div className="change-cell">
-                        <span className={`change-badge ${badgeClass}`}>{indicator} {changeStr}</span>
-                      </div>
-                      <div className="trend-cell">
-                        {renderSparkline(mandiHistory[mandiCity][veg], change)}
-                      </div>
-                      <div className="action-cell">
-                        <button
-                          className="btn-bulk"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setQuoteVeg(veg);
-                          }}
-                        >
-                          Bulk quote
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
+        <MandiDashboard
+          onDataChange={setMandiRecords}
+          onBulkQuote={(record) => {
+            setQuoteRecord(record);
+            setQuoteVeg(record.commodity);
+            setQuoteDeliveryCity(record.state);
+          }}
+        />
       )}
 
       {/* Footer */}
@@ -2053,7 +1770,7 @@ export default function App() {
               <div>
                 <div className="modal-veg-name">{vegMeta[quoteVeg]?.name}</div>
                 <div className="modal-veg-price">
-                  Current wholesale: <strong>₹{mandiPrices[mandiCity][quoteVeg]?.toFixed(0)}/{vegMeta[quoteVeg]?.unit}</strong>
+                  {quoteRecord ? <>Selected report: <strong>{quoteRecord.market || 'market not named'}, {quoteRecord.district}{quoteRecord.district ? ', ' : ''}{quoteRecord.state}</strong><br />Modal price: <strong>₹{quoteRecord.modalQuintal?.toLocaleString('en-IN')}/quintal (₹{((quoteRecord.modalQuintal ?? 0) / 100).toFixed(2)}/kg)</strong> · report date {quoteRecord.reportDate || 'not supplied'}</> : 'No selected source report'}
                 </div>
               </div>
             </div>
@@ -2072,14 +1789,14 @@ export default function App() {
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="deliveryCity">Delivery City</label>
-                <select
+                <input
                   className="form-select"
                   id="deliveryCity"
+                  type="text"
                   value={quoteDeliveryCity}
                   onChange={(e) => setQuoteDeliveryCity(e.target.value)}
-                >
-                  {Object.keys(baseMandiPrices).map(c => <option key={c}>{c}</option>)}
-                </select>
+                  placeholder="Enter delivery city"
+                />
               </div>
             </div>
             <div className="form-row">
@@ -2427,4 +2144,3 @@ export default function App() {
     </div>
   );
 }
-

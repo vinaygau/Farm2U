@@ -157,7 +157,7 @@ export default function FarmProfile({
 
       {/* ── COVER IMAGE ── */}
       <div className="farm-cover">
-        <img src={farm.coverImg} alt={farm.name} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
+        <img src={farm.coverImg} alt={farm.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(3,27,15,0.7) 0%, transparent 60%)' }} />
         <div style={{ position: 'absolute', bottom: 24, left: 24, color: '#fff' }}>
           <span style={{ background: farm.farmingType === 'Organic' ? '#09915F' : '#F59E0B', color: '#fff', fontSize: 11, fontWeight: 800, padding: '4px 10px', borderRadius: 999, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -278,7 +278,7 @@ export default function FarmProfile({
             {filteredProducts.map(product => (
               <div key={product.id} className="farm-prod-card">
                 <div style={{ height: 170, position: 'relative', overflow: 'hidden', background: '#F8FAFC' }}>
-                  <img src={product.img} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s' }} />
+                  <img src={product.img} alt={product.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s' }} />
                   {product.organic && (
                     <span style={{ position: 'absolute', top: 12, left: 12, background: '#09915F', color: '#fff', fontSize: 10, fontWeight: 800, padding: '4px 10px', borderRadius: 999, textTransform: 'uppercase', letterSpacing: '0.04em', boxShadow: '0 2px 8px rgba(0,0,0,0.15)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                       <Leaf style={{ width: 10, height: 10 }} /> Organic
@@ -316,7 +316,7 @@ export default function FarmProfile({
             {otherFarms.map(f => (
               <div key={f.id} onClick={() => onSelectFarm(f)} className="farm-rail-card">
                 <div style={{ height: 120, position: 'relative', overflow: 'hidden', background: '#031B0F' }}>
-                  <img src={f.coverImg} alt={f.name} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
+                  <img src={f.coverImg} alt={f.name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
                   <span style={{ position: 'absolute', top: 12, left: 12, background: f.farmingType === 'Organic' ? '#09915F' : '#F59E0B', color: '#fff', fontSize: 10, fontWeight: 800, padding: '3px 8px', borderRadius: 999 }}>{f.farmingType}</span>
                 </div>
                 <div style={{ padding: 18 }}>
