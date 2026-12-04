@@ -1274,3 +1274,9 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
   .nav-icon-btn { width: 30px; height: 30px; flex-basis: 30px; }
   .btn-signin { min-height: 30px; padding: 5px 6px; font-size: 0.62rem; }
 }
+
+@media (max-width: 360px) {
+  .nav-logo-text { font-size: 0.61rem; letter-spacing: -0.045em; }
+  .nav-icon-btn { width: 28px; height: 28px; flex-basis: 28px; }
+  .nav-actions .btn-signin { min-height: 28px; padding: 4px 4px; font-size: 0.56rem; }
+}
