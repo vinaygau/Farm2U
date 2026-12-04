@@ -48,7 +48,7 @@ export default function ProcurementAdvantage() {
         </motion.div>
 
         {/* Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
+        <div className="business-advantage-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 24 }}>
           {advantages.map((adv, i) => (
             <motion.div
               key={i}
@@ -88,3 +88,4 @@ export default function ProcurementAdvantage() {
     </section>
   );
 }
+
