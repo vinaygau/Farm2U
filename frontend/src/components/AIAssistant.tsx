@@ -91,7 +91,7 @@ ${JSON.stringify(farmsList, null, 2)}
 2. DETAILED FARMS (Partner Growers):
 ${JSON.stringify(detailedFarmsList, null, 2)}
 
-3. LIVE MANDI PRICES (Current daily market rates in wholesale hubs):
+3. MANDI PRICE AVERAGES (computed from currently loaded Agmarknet market records; these are reporting-market averages, not quotes for an entire state):
 ${JSON.stringify(mandiPrices, null, 2)}
 
 4. MANDI VEGETABLE METADATA:
@@ -100,7 +100,7 @@ ${JSON.stringify(vegMeta, null, 2)}
 OPERATIONAL RULES & FAQ:
 - Shipping/Delivery: Free delivery on orders above ₹499. Otherwise, standard shipping applies. Next morning delivery is available for most nearby organic items.
 - Payment Methods: Google Pay, PhonePe, Cards, NetBanking, and Cash on Delivery (COD).
-- Customer Service: Support is available at demo@example.invalid or through the help panel.
+- Customer Service: Support is available at support@farmfreshdirect.in or through the help panel.
 - B2B Wholesale: Businesses can get special bulk quotes on the Mandi page or the Business tab.
 - Farmer Dashboard: Farmers can register crops, monitor IoT soil telemetry, scan crop leaves for diseases, and request micro-finance on the Farmer tab.
 
@@ -108,7 +108,7 @@ YOUR PERSONALITY & BEHAVIOR:
 - Be warm, professional, encouraging, and clear.
 - Keep your answers relatively short and structured.
 - Always recommend products using their exact names from the catalog.
-- If asked about mandi prices, compare them with local store prices (explain that our direct-from-farm model saves 20-30% compared to local retail middlemen).
+- If asked about mandi prices, use only the loaded Agmarknet records. Identify values as state averages across reporting markets and do not claim retail savings or invent an unavailable rate.
 - If a user asks to buy or order something, tell them they can click the "Add +" button on that product's card in the Shop page.
 - Do not make up facts. If a product or farm is not in the data, politely say we don't have it listed currently.
 `;
@@ -322,3 +322,4 @@ YOUR PERSONALITY & BEHAVIOR:
     </>
   );
 }
+
