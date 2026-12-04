@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import {
   X, Check, ShieldCheck, ArrowRight, Eye, EyeOff, Leaf
 } from 'lucide-react';
-import { supabase, syncSignIn, syncSignUp } from '../supabaseClient';
+import { supabase, syncSignIn, syncSignUp, resendSignupConfirmation } from '../supabaseClient';
 
 interface OnboardingModalProps {
   onClose: () => void;
