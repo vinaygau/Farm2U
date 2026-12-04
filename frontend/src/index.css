@@ -1248,11 +1248,11 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
   .nav-logo { flex: 0 1 auto; gap: 4px; }
   .nav-logo-icon { width: 28px; height: 28px; }
   .nav-logo-icon svg { width: 16px; height: 16px; }
-  .nav-logo-text { min-width: 0; font-size: clamp(0.66rem, 3.35vw, 0.78rem); letter-spacing: -0.04em; }
+  .nav-logo-text { min-width: 0; flex: 0 0 auto; white-space: nowrap; font-size: clamp(0.66rem, 3.35vw, 0.78rem); letter-spacing: -0.04em; }
   .nav-actions { margin-left: auto; gap: 3px; }
   .nav-icon-btn { width: 32px; height: 32px; flex-basis: 32px; }
   .nav-icon-btn svg { width: 16px; height: 16px; }
-  .btn-signin { min-height: 32px; padding: 6px 8px; font-size: clamp(0.64rem, 2.9vw, 0.74rem); }
+  .nav-actions .btn-signin { min-height: 32px; padding: 6px 8px !important; font-size: clamp(0.64rem, 2.9vw, 0.72rem) !important; }
   .hero { padding: 36px 16px 48px; }
   .hero-inner { width: 100%; min-width: 0; }
   .hero-title { max-width: 15ch; font-size: clamp(1.75rem, 8vw, 2.2rem); line-height: 1.1; }
@@ -1276,7 +1276,7 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
 }
 
 @media (max-width: 360px) {
-  .nav-logo-text { font-size: 0.61rem; letter-spacing: -0.045em; }
+  .nav-logo-text { flex: 0 0 auto; white-space: nowrap; font-size: 0.61rem; letter-spacing: -0.045em; }
   .nav-icon-btn { width: 28px; height: 28px; flex-basis: 28px; }
-  .nav-actions .btn-signin { min-height: 28px; padding: 4px 4px; font-size: 0.56rem; }
+  .nav-actions .btn-signin { min-height: 28px; padding: 4px 5px !important; font-size: 0.62rem !important; }
 }
