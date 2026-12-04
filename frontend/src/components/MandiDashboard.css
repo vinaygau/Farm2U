@@ -1,62 +1,375 @@
-.mandi-dashboard { background: var(--gray-50, #f8faf9); min-height: calc(100vh - 72px); color: var(--gray-900, #17211c); }
-.mandi-dashboard .mandi-hero { padding-bottom: 40px; }
-.mandi-dashboard .mandi-subtitle { max-width: 760px; }
-.mandi-dashboard .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mandi-filters { max-width: 1280px; margin: -1px auto 0; padding: 18px 24px; display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)) minmax(200px, 1.4fr) auto; gap: 12px; background: #fff; border: 1px solid #e5ebe7; border-radius: 0 0 16px 16px; box-shadow: 0 8px 24px #12291a0d; position: relative; z-index: 2; }
-.mandi-filters label,.mandi-sort label { display: grid; gap: 6px; color: #65726b; font-size: 12px; font-weight: 700; }
-.mandi-filters select,.mandi-sort select { height: 46px; width: 100%; min-width: 0; padding: 0 10px; color: #25352c; border: 1px solid #dce5df; border-radius: 9px; background: white; }
-.mandi-search>div { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #dce5df; border-radius: 9px; color: #829088; }
-.mandi-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: #25352c; }
-.mandi-refresh,.mandi-analysis-heading button { align-self: end; min-height: 42px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #b8dfcc; border-radius: 9px; background: #effaf4; color: #087944; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.mandi-dashboard {
+  --mandi-ink: #17251e;
+  --mandi-muted: #6a7a70;
+  --mandi-border: #e0e9e3;
+  --mandi-green: #14764b;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 72px);
+  overflow: clip;
+  color: var(--mandi-ink);
+  background: #f4f7f4;
+  box-sizing: border-box;
+}
+
+.mandi-dashboard *,
+.mandi-dashboard *::before,
+.mandi-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.mandi-dashboard .mandi-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 62px) 24px 38px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 87% 18%, rgba(75, 190, 125, .22), transparent 36%),
+    linear-gradient(118deg, #08261a 0%, #0d422d 54%, #0a3021 100%);
+}
+
+.mandi-dashboard .mandi-hero::before {
+  position: absolute;
+  z-index: -1;
+  top: -185px;
+  right: -120px;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .025);
+  content: '';
+}
+
+.mandi-hero-inner {
+  width: 100%;
+  max-width: 1184px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 7px 11px;
+  border: 1px solid rgba(134, 239, 172, .25);
+  border-radius: 999px;
+  color: #b4f1cc;
+  background: rgba(3, 25, 16, .28);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  line-height: 1.2;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, .12);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.mandi-dashboard .mandi-title {
+  max-width: 900px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 850;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.mandi-dashboard .mandi-subtitle {
+  max-width: 740px;
+  margin: 13px 0 27px;
+  color: rgba(237, 249, 241, .78);
+  font-size: clamp(.94rem, 1.5vw, 1.06rem);
+  line-height: 1.62;
+}
+
+.mandi-dashboard .hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 900px;
+}
+
+.mandi-dashboard .hero-stat-card {
+  min-width: 0;
+  min-height: 94px;
+  padding: 16px 18px;
+  border: 1px solid rgba(221, 255, 235, .14);
+  border-radius: 16px;
+  background: rgba(236, 255, 244, .075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  backdrop-filter: blur(8px);
+}
+
+.stat-label-hero {
+  margin-bottom: 7px;
+  color: rgba(232, 248, 238, .69);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.mandi-dashboard .stat-value-hero {
+  display: block;
+  min-width: 0;
+  color: #fff;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.mandi-filters {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(180px, 1.35fr) auto;
+  gap: 12px;
+  width: min(100% - 40px, 1232px);
+  margin: -1px auto 0;
+  padding: 18px;
+  border: 1px solid var(--mandi-border);
+  border-radius: 0 0 18px 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(22, 51, 34, .07);
+}
+
+.mandi-filters label,
+.mandi-sort label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #53665b;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.mandi-filters select,
+.mandi-sort select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 30px 0 11px;
+  border: 1px solid #d8e3dc;
+  border-radius: 10px;
+  outline: none;
+  color: #22342a;
+  background: #fbfdfb;
+  font: inherit;
+  font-size: 13px;
+}
+
+.mandi-filters select:focus,
+.mandi-sort select:focus,
+.mandi-search:focus-within {
+  border-color: #50a979;
+  box-shadow: 0 0 0 3px rgba(54, 153, 96, .12);
+}
+
+.mandi-search > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 11px;
+  border: 1px solid #d8e3dc;
+  border-radius: 10px;
+  color: #788980;
+  background: #fbfdfb;
+}
+
+.mandi-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #22342a;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+}
+
+.mandi-search input::placeholder { color: #8a9990; }
+
+.mandi-refresh,
+.mandi-analysis-heading button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #b9dfca;
+  border-radius: 10px;
+  color: #10653f;
+  background: #edf8f1;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.mandi-refresh:hover,
+.mandi-analysis-heading button:hover { border-color: #7fc49b; background: #e2f4e9; }
+.mandi-refresh:active { transform: translateY(1px); }
 .mandi-refresh:disabled,.mandi-analysis-heading button:disabled { opacity: .65; cursor: wait; }
 .mandi-spin { animation: mandi-spin .8s linear infinite; }
 @keyframes mandi-spin { to { transform: rotate(360deg); } }
-.mandi-content { max-width: 1280px; margin: 0 auto; padding: 26px 24px 56px; }
-.mandi-alert,.mandi-note { margin: 0 0 14px; padding: 13px 16px; border-radius: 10px; background: #fff4ef; color: #9a3412; }
+
+.mandi-content {
+  width: min(100% - 40px, 1232px);
+  margin: 0 auto;
+  padding: 28px 0 56px;
+}
+
+.mandi-alert,.mandi-note {
+  margin: 0 0 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  color: #9a3412;
+  background: #fff4ef;
+  line-height: 1.5;
+}
 .mandi-alert button { margin-left: 14px; color: inherit; font-weight: 700; text-decoration: underline; }
-.mandi-note { background: #eef8f2; color: #17633d; }
-.mandi-table-heading,.mandi-analysis-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 12px 0 17px; }
-.mandi-table-heading h2,.mandi-analysis-heading h2 { margin: 0 0 5px; font-size: 23px; }
-.mandi-table-heading p,.mandi-analysis-heading p { margin: 0; color: #69766e; font-size: 13px; }
-.mandi-sort { display: flex; align-items: end; gap: 16px; color: #748078; font-size: 12px; }
-.mandi-sort select { height: 38px; }
+.mandi-note { color: #17633d; background: #eef8f2; }
+
+.mandi-table-heading,.mandi-analysis-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 8px 0 16px;
+}
+.mandi-table-heading h2,.mandi-analysis-heading h2 { margin: 0 0 5px; font-size: clamp(1.15rem, 2.5vw, 1.5rem); letter-spacing: -.025em; }
+.mandi-table-heading p,.mandi-analysis-heading p { margin: 0; color: var(--mandi-muted); font-size: 13px; line-height: 1.5; }
+.mandi-sort { display: flex; align-items: end; gap: 14px; color: #748078; font-size: 11px; }
+.mandi-sort select { height: 40px; }
+
 .mandi-record-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.mandi-record { min-width: 0; padding: 17px; background: white; border: 1px solid #e4ebe6; border-radius: 13px; box-shadow: 0 4px 14px #12331a08; }
+.mandi-record { min-width: 0; padding: 17px; border: 1px solid var(--mandi-border); border-radius: 15px; background: #fff; box-shadow: 0 5px 18px rgba(23, 50, 32, .035); }
 .mandi-record-title { display: flex; justify-content: space-between; gap: 10px; }
-.mandi-record-title>div { display: grid; gap: 4px; min-width: 0; }
-.mandi-record-title strong { font-size: 17px; }
-.mandi-record-title span,.mandi-record-meta { color: #6b786f; font-size: 12px; }
+.mandi-record-title > div { display: grid; min-width: 0; gap: 4px; }
+.mandi-record-title strong { font-size: 16px; }
+.mandi-record-title span,.mandi-record-meta { color: #6b786f; font-size: 11px; line-height: 1.45; }
 .mandi-record-date { flex-shrink: 0; text-align: right; }
-.mandi-record-meta { display: flex; gap: 12px; margin: 13px 0; }
+.mandi-record-meta { display: flex; flex-wrap: wrap; gap: 7px 14px; margin: 12px 0; }
 .mandi-price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px 0; border-top: 1px solid #edf1ee; border-bottom: 1px solid #edf1ee; }
-.mandi-price-grid div { display: grid; gap: 4px; min-width: 0; }
-.mandi-price-grid small { color: #77847c; font-size: 10px; }
-.mandi-price-grid b { font-size: 13px; overflow-wrap: anywhere; }
+.mandi-price-grid div { display: grid; min-width: 0; gap: 4px; }
+.mandi-price-grid small { color: #77847c; font-size: 10px; line-height: 1.3; }
+.mandi-price-grid b { overflow-wrap: anywhere; font-size: 13px; }
 .mandi-price-kg b { color: #08824a; }
-.mandi-quote { margin-top: 12px; border: 0; background: transparent; color: #0b8650; font-weight: 700; cursor: pointer; }
-.mandi-pagination { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 26px; color: #66746b; font-size: 13px; }
+.mandi-quote { min-height: 38px; margin-top: 9px; padding: 0 10px; border: 0; border-radius: 8px; color: #0b8650; background: #eff9f3; font-weight: 750; cursor: pointer; }
+.mandi-quote:hover { background: #e2f4e9; }
+.mandi-pagination { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 26px; color: #66746b; font-size: 13px; }
 .mandi-pagination div { display: flex; gap: 8px; }
-.mandi-pagination button { padding: 8px 13px; background: white; border: 1px solid #dce5df; border-radius: 8px; color: #24342b; cursor: pointer; }
+.mandi-pagination button { min-height: 38px; padding: 0 13px; border: 1px solid #dce5df; border-radius: 9px; color: #24342b; background: #fff; cursor: pointer; }
 .mandi-pagination button:disabled { opacity: .5; cursor: default; }
-.mandi-empty { padding: 32px 18px; text-align: center; background: white; border: 1px solid #e4ebe6; border-radius: 12px; color: #6a786f; }
-.mandi-analysis { margin-top: 22px; padding: 22px; background: white; border: 1px solid #e4ebe6; border-radius: 14px; }
+.mandi-empty { padding: 30px 18px; border: 1px solid var(--mandi-border); border-radius: 14px; color: #6a786f; background: white; text-align: center; line-height: 1.55; }
+
+.mandi-analysis { margin-top: 22px; padding: clamp(16px, 2.4vw, 24px); border: 1px solid var(--mandi-border); border-radius: 16px; background: white; box-shadow: 0 5px 18px rgba(23, 50, 32, .035); }
 .mandi-analysis-heading { align-items: center; margin-top: 0; }
-.mandi-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.mandi-comparison>div { display: grid; gap: 6px; min-width: 0; padding: 14px; border: 1px solid #e7eee9; border-radius: 10px; }
-.mandi-comparison>div strong { font-size: 14px; }
-.mandi-comparison>div b { color: #07834a; font-size: 18px; }
-.mandi-comparison>div span,.mandi-comparison>div small { color: #758179; font-size: 11px; }
-.mandi-move-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
-.mandi-move-cards>div { display: grid; gap: 6px; padding: 13px; border: 1px solid #e7eee9; border-radius: 10px; }
-.mandi-move-cards small { color: #758179; font-size: 11px; }
-.mandi-move-cards b { color: #25352c; font-size: 14px; }
-.mandi-history-card { margin-top: 18px; padding: 16px; background: #f8fbf9; border-radius: 11px; }
-.mandi-history-card h3 { margin: 0 0 9px; font-size: 16px; }
-.mandi-history-card>p { color: #6d7972; font-size: 13px; }
-.mandi-history-card svg { width: 100%; height: 180px; overflow: visible; }
-.mandi-trend-summary { display: flex; align-items: center; gap: 5px; color: #198353; font-size: 13px; }
-.mandi-history-labels { display: flex; justify-content: space-between; gap: 12px; color: #758179; font-size: 11px; }
-.mandi-data-note { margin: 18px 0 0; color: #78837c; font-size: 11px; line-height: 1.5; }
-@media(max-width:1000px) { .mandi-filters { grid-template-columns: repeat(3,minmax(0,1fr)); } .mandi-refresh { justify-self: start; } }
-@media(max-width:700px) { .mandi-filters { margin: 0 12px; padding: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 0 0 14px 14px; } .mandi-filters label { min-width: 0; } .mandi-search { grid-column: 1/-1; } .mandi-refresh { grid-column: 1/-1; width: 100%; } .mandi-content { padding: 18px 12px 36px; } .mandi-table-heading,.mandi-analysis-heading { align-items: stretch; flex-direction: column; } .mandi-sort { align-items: end; justify-content: space-between; } .mandi-record-grid { grid-template-columns: 1fr; } .mandi-comparison { grid-template-columns: repeat(2,minmax(0,1fr)); } .mandi-price-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .mandi-price-grid div { padding: 4px 0; } .mandi-pagination { padding-bottom: 20px; } .mandi-analysis { padding: 15px; } }
-@media(max-width:360px) { .mandi-comparison { grid-template-columns: 1fr; } .mandi-record { padding: 13px; } .mandi-record-date { max-width: 84px; font-size: 10px !important; } .mandi-sort { align-items: stretch; flex-direction: column; } }
+.mandi-comparison { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mandi-comparison > div { display: grid; min-width: 0; gap: 6px; padding: 13px; border: 1px solid #e7eee9; border-radius: 11px; background: #fcfdfc; }
+.mandi-comparison > div strong { font-size: 13px; }
+.mandi-comparison > div b { color: #07834a; font-size: 17px; }
+.mandi-comparison > div span,.mandi-comparison > div small { color: #758179; font-size: 10px; line-height: 1.4; }
+.mandi-move-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+.mandi-move-cards > div { display: grid; gap: 6px; padding: 13px; border: 1px solid #e7eee9; border-radius: 11px; background: #fcfdfc; }
+.mandi-move-cards small { color: #758179; font-size: 10px; }
+.mandi-move-cards b { overflow-wrap: anywhere; color: #25352c; font-size: 13px; }
+.mandi-history-card { margin-top: 16px; padding: 16px; border-radius: 12px; background: #f5f9f6; }
+.mandi-history-card h3 { margin: 0 0 9px; font-size: 15px; }
+.mandi-history-card > p { color: #6d7972; font-size: 12px; line-height: 1.5; }
+.mandi-history-card svg { width: 100%; height: 170px; overflow: visible; }
+.mandi-trend-summary { display: flex; align-items: center; gap: 5px; color: #198353; font-size: 12px; }
+.mandi-history-labels { display: flex; justify-content: space-between; gap: 12px; color: #758179; font-size: 10px; }
+.mandi-data-note { margin: 17px 0 0; color: #78837c; font-size: 10px; line-height: 1.55; }
+
+@media (max-width: 1100px) {
+  .mandi-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mandi-search { grid-column: span 2; }
+  .mandi-refresh { justify-self: stretch; }
+}
+
+@media (max-width: 767px) {
+  .mandi-dashboard .mandi-hero { padding: 27px 16px 22px; }
+  .mandi-dashboard .mandi-title { font-size: clamp(1.8rem, 7.8vw, 2.55rem); line-height: 1.08; }
+  .mandi-dashboard .mandi-subtitle { margin: 10px 0 18px; font-size: 14px; line-height: 1.52; }
+  .mandi-dashboard .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .mandi-dashboard .hero-stat-card { min-height: 78px; padding: 12px; border-radius: 13px; }
+  .mandi-dashboard .hero-stat-card:first-child { grid-column: 1 / -1; }
+  .mandi-dashboard .stat-label-hero { margin-bottom: 5px; font-size: 9px; letter-spacing: .065em; }
+  .mandi-dashboard .stat-value-hero { font-size: clamp(1.3rem, 6vw, 1.65rem); }
+  .mandi-dashboard .hero-stat-card:nth-child(3) .stat-value-hero { font-size: clamp(1.03rem, 4.8vw, 1.35rem); letter-spacing: -.04em; }
+
+  .mandi-filters {
+    width: calc(100% - 24px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 12px;
+    padding: 14px;
+    border-radius: 0 0 16px 16px;
+  }
+  .mandi-filters label { gap: 5px; font-size: 10px; }
+  .mandi-filters select,.mandi-search > div { height: 42px; }
+  .mandi-filters select { padding-inline: 9px 24px; font-size: 12px; }
+  .mandi-search { grid-column: 1 / -1; }
+  .mandi-search input { font-size: 12px; }
+  .mandi-refresh { grid-column: 1 / -1; width: 100%; }
+
+  .mandi-content { width: calc(100% - 24px); padding: 20px 0 38px; }
+  .mandi-table-heading,.mandi-analysis-heading { align-items: stretch; flex-direction: column; gap: 12px; }
+  .mandi-sort { align-items: end; justify-content: space-between; gap: 10px; }
+  .mandi-record-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mandi-record { padding: 14px; border-radius: 13px; }
+  .mandi-price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 11px; }
+  .mandi-price-grid small { font-size: 9px; }
+  .mandi-price-grid b { font-size: 13px; }
+  .mandi-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mandi-pagination { gap: 10px; }
+  .mandi-pagination button { padding: 0 10px; }
+}
+
+@media (max-width: 380px) {
+  .mandi-dashboard .mandi-hero { padding-inline: 13px; }
+  .live-badge { gap: 7px; padding: 6px 9px; font-size: 9px; }
+  .mandi-dashboard .mandi-title { font-size: 1.72rem; }
+  .mandi-dashboard .stat-value-hero { font-size: 1.26rem; }
+  .mandi-dashboard .hero-stat-card:nth-child(3) .stat-value-hero { font-size: 1rem; }
+  .mandi-filters { width: calc(100% - 20px); gap: 8px; margin-inline: 10px; padding: 12px; }
+  .mandi-content { width: calc(100% - 24px); }
+  .mandi-sort { align-items: stretch; flex-direction: column; }
+  .mandi-comparison { grid-template-columns: minmax(0, 1fr); }
+  .mandi-record-date { max-width: 90px; font-size: 10px !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mandi-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mandi-search { grid-column: span 2; }
+  .mandi-record-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandi-dashboard *, .mandi-dashboard *::before, .mandi-dashboard *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
