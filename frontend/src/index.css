@@ -1343,6 +1343,8 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
 
 
 
+
+
 /* Mandi layout */
 @media (max-width: 767px) {
   .mandi-hero { padding: 36px 16px 40px; }
@@ -1415,9 +1417,9 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
   .business-hero-copy { max-width: 100% !important; }
   .business-hero-actions { gap: 10px !important; margin-bottom: 32px !important; }
   .business-hero-actions > button, .business-hero-actions > div > button { max-width: 100%; padding-left: 20px !important; padding-right: 20px !important; }
-  .business-hero-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .business-hero-stats > div { min-width: 0; padding-left: 12px !important; overflow-wrap: anywhere; }
-  .business-hero-stats > div:nth-child(3) { grid-column: 1 / -1; }
+  .business-hero-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .business-hero-stats > div { min-width: 0; padding-left: 8px !important; overflow-wrap: anywhere; }
+  .business-hero-stats > div > div:first-child { font-size: clamp(1.05rem, 5vw, 1.35rem) !important; }
   .business-live-quote-wrap { min-width: 0; }
   .business-live-quote-wrap > div { min-width: 0; }
   .business-audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
@@ -1429,6 +1431,8 @@ footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 48p
   .business-footer > div { width: 100%; box-sizing: border-box; padding-inline: 0 !important; }
   .business-footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 24px !important; margin-bottom: 36px !important; }
   .business-footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
+  .fth-chat-fab { width: 40px !important; height: 40px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+  .fth-chat-fab svg { width: 21px !important; height: 21px !important; }
 }
 
 @media (max-width: 360px) { .nav-inner { width:auto; max-width:100%; gap:3px; } .nav-logo-icon { width:24px; height:24px; flex-basis:24px; } .nav-logo-text { font-size:.62rem; } .nav-icon-btn { width:24px; height:24px; flex-basis:24px; } .nav-actions .btn-signin { min-height:26px; padding:3px 4px !important; font-size:.58rem !important; } }
