@@ -1,17 +1,34 @@
 import { createClient } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
 import type { B2BPartnerAccount } from './components/business/B2BRegistrationModal';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://lyfeejdjniehlwsophhu.supabase.co';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
-const hasValidCredentials = supabaseAnonKey && supabaseAnonKey !== 'placeholder-anon-key-replace-with-yours';
+const hasValidCredentials = Boolean(
+  supabaseUrl &&
+  supabaseAnonKey &&
+  supabaseAnonKey !== 'placeholder-anon-key-replace-with-yours' &&
+  /^https:\/\//i.test(supabaseUrl)
+);
 
 export const supabase = hasValidCredentials
-  ? createClient(supabaseUrl, supabaseAnonKey)
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        flowType: 'pkce',
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: true
+      }
+    })
   : null;
 
 if (!supabase) {
-  console.warn('⚠️ Supabase credentials not configured. Operating in robust LocalStorage offline simulation mode.');
+  console.warn('Supabase auth is disabled: configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY for this build.');
+}
+
+export function getAuthRedirectUrl(path = '/') {
+  return new URL(path, window.location.origin).toString();
 }
 
 // =====================================================================
@@ -29,6 +46,36 @@ export interface SupabaseAuthResult {
   error?: string;
 }
 
+export async function syncGetAuthUser(authUser: User): Promise<NonNullable<SupabaseAuthResult['user']>> {
+  const email = authUser.email || '';
+  let name = authUser.user_metadata?.first_name
+    ? `${authUser.user_metadata.first_name} ${authUser.user_metadata.last_name || ''}`.trim()
+    : email.split('@')[0] || 'Farm2U User';
+  name = name.charAt(0).toUpperCase() + name.slice(1);
+  let role: NonNullable<SupabaseAuthResult['user']>['role'] = 'customer';
+
+  if (supabase) {
+    try {
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('first_name,last_name,role')
+        .eq('id', authUser.id)
+        .maybeSingle();
+
+      if (!error && profile) {
+        name = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || name;
+        if (['customer', 'farmer', 'restaurant', 'delivery', 'admin'].includes(profile.role)) {
+          role = profile.role as typeof role;
+        }
+      }
+    } catch (error) {
+      console.warn('Could not load the user profile; using the authenticated account details.', error);
+    }
+  }
+
+  return { name, email, role };
+}
+
 export async function syncSignIn(email: string, password: string): Promise<SupabaseAuthResult> {
   if (!supabase) {
     return { success: false, error: 'Offline simulation mode' };
@@ -40,35 +87,7 @@ export async function syncSignIn(email: string, password: string): Promise<Supab
     });
     if (authError) throw authError;
 
-    if (authData?.user) {
-      let profileName = email.split('@')[0] || 'Grower Partner';
-      profileName = profileName.charAt(0).toUpperCase() + profileName.slice(1);
-      let profileRole: 'customer' | 'farmer' | 'restaurant' | 'delivery' | 'admin' = 'customer';
-
-      try {
-        const { data: profile, error: pError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', authData.user.id)
-          .single();
-
-        if (!pError && profile) {
-          profileName = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || profileName;
-          profileRole = profile.role as any || 'customer';
-        }
-      } catch (pe) {
-        console.warn('Could not read user profile from database, using email prefix fallback:', pe);
-      }
-
-      return {
-        success: true,
-        user: {
-          name: profileName,
-          email: authData.user.email || email,
-          role: (profileRole === 'restaurant' ? 'customer' : profileRole) as any || 'customer'
-        }
-      };
-    }
+    if (authData?.user) return { success: true, user: await syncGetAuthUser(authData.user) };
   } catch (e: any) {
     console.error('Supabase signIn failed:', e);
     return { success: false, error: e.message || 'Authentication failed' };
@@ -89,7 +108,7 @@ export async function syncSignUp(email: string, password: string, fullName: stri
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/`,
+        emailRedirectTo: getAuthRedirectUrl('/'),
         data: {
           first_name: firstName,
           last_name: lastName,
@@ -122,8 +141,48 @@ export async function syncSignUp(email: string, password: string, fullName: stri
 
 export async function resendSignupConfirmation(email: string): Promise<{ success: boolean; error?: string }> {
   if (!supabase) return { success: false, error: 'Authentication is not configured on this deployment.' };
-  const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${window.location.origin}/` } });
-  return error ? { success: false, error: error.message } : { success: true };
+  try {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: email.trim().toLowerCase(),
+      options: { emailRedirectTo: getAuthRedirectUrl('/') }
+    });
+    return error ? { success: false, error: error.message } : { success: true };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Could not resend the confirmation email.' };
+  }
+}
+
+export async function syncRequestPasswordReset(email: string): Promise<{ success: boolean; error?: string }> {
+  if (!supabase) return { success: false, error: 'Password recovery is unavailable because Supabase is not configured.' };
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      redirectTo: getAuthRedirectUrl('/?auth=reset')
+    });
+    return error ? { success: false, error: error.message } : { success: true };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Could not send a password recovery email.' };
+  }
+}
+
+export async function syncUpdatePassword(password: string): Promise<{ success: boolean; error?: string }> {
+  if (!supabase) return { success: false, error: 'Password reset is unavailable because Supabase is not configured.' };
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    return error ? { success: false, error: error.message } : { success: true };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Could not update the password.' };
+  }
+}
+
+export async function syncSignOut(): Promise<{ success: boolean; error?: string }> {
+  if (!supabase) return { success: false, error: 'Authentication is not configured on this deployment.' };
+  try {
+    const { error } = await supabase.auth.signOut({ scope: 'local' });
+    return error ? { success: false, error: error.message } : { success: true };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Could not sign out.' };
+  }
 }
 
 export interface ProductSync {
@@ -157,7 +216,7 @@ export async function syncGetProducts(fallbackList: ProductSync[]): Promise<Prod
         name: p.name,
         category: p.category,
         farmer: p.farmers?.farm_name || 'Grower Partner',
-        location: p.farmers?.farm_location || 'Local area, KA',
+        location: p.farmers?.farm_location || 'Bengaluru, KA',
         price: Number(p.price),
         unit: p.unit_type,
         rating: Number(p.rating || 5.0),
@@ -231,11 +290,11 @@ export async function syncGetEnterpriseProfiles(fallbackStore: Record<string, B2
           businessName: r.business_name,
           category: cat,
           contactPerson: r.contact_person || 'Owner',
-          phone: '',
-          email: userData.user.email || 'demo@example.invalid',
-          address: r.business_location || 'Local area, KA',
+          phone: '9876543210',
+          email: userData.user.email || 'partner@farm2u.com',
+          address: r.business_location || 'Bengaluru, KA',
           gstNumber: r.tax_id || '29AAAAA0000A1Z5',
-          deliveryLocation: r.business_location || 'Local area, KA',
+          deliveryLocation: r.business_location || 'Bengaluru, KA',
           preferredTime: '06:00 AM - 09:00 AM',
           monthlyBudget: '₹50,000 - ₹1,00,000',
           paymentTerms: 'Weekly Settlement (Net 7)',
@@ -293,3 +352,4 @@ export async function syncSaveEnterpriseProfile(newProfile: B2BPartnerAccount): 
     return false;
   }
 }
+
