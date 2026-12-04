@@ -437,7 +437,7 @@ export default function App() {
     }
   });
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
-  const [onboardingMode, setOnboardingMode] = useState<'welcome' | 'signin' | 'signup'>('welcome');
+  const [onboardingMode, setOnboardingMode] = useState<'welcome' | 'signin' | 'signup' | 'reset'>('welcome');
 
   const handleFarmerPortalClick = () => {
     if (!user) {
@@ -668,7 +668,11 @@ export default function App() {
       }
     });
 
-    const { data: { subscription } } = supabaseClient.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setOnboardingMode('reset');
+        setIsOnboardingOpen(true);
+      }
       if (session?.user) {
         supabaseClient
           .from('profiles')

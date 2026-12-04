@@ -8,11 +8,11 @@ import { supabase, syncSignIn, syncSignUp, resendSignupConfirmation } from '../s
 interface OnboardingModalProps {
   onClose: () => void;
   onSuccess: (user: { name: string; email: string; role?: 'customer' | 'farmer' }) => void;
-  initialMode?: 'welcome' | 'signin' | 'signup';
+  initialMode?: 'welcome' | 'signin' | 'signup' | 'reset';
 }
 
 export default function OnboardingModal({ onClose, onSuccess, initialMode = 'welcome' }: OnboardingModalProps) {
-  const [mode, setMode] = useState<'welcome' | 'signin' | 'signup' | 'otp'>(initialMode);
+  const [mode, setMode] = useState<'welcome' | 'signin' | 'signup' | 'otp' | 'forgot' | 'reset'>(initialMode);
   const [dontShowAgain, setDontShowAgain] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({ name: '', emailOrPhone: '', password: '' });
@@ -105,6 +105,54 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
     } else {
       setError(res.error || 'Authentication failed. Check your email and password, and confirm your email address.');
     }
+  };
+
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = formData.emailOrPhone.trim().toLowerCase();
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      setError('Enter the email address for your account.');
+      return;
+    }
+    if (!supabase) {
+      setError('Password recovery is unavailable because Supabase is not configured.');
+      return;
+    }
+    setError('Sending password reset email…');
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/' });
+    setError(resetError ? resetError.message : 'If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.');
+  };
+
+  const handlePasswordUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) {
+      setError('Password update is unavailable because Supabase is not configured.');
+      return;
+    }
+    if (formData.password.length < 8) {
+      setError('Use a new password with at least 8 characters.');
+      return;
+    }
+    setError('Updating your password…');
+    const { data, error: updateError } = await supabase.auth.updateUser({ password: formData.password });
+    if (updateError) {
+      setError(updateError.message);
+      return;
+    }
+    const account = data.user;
+    if (account) {
+      const givenName = String(account.user_metadata?.first_name || '');
+      const familyName = String(account.user_metadata?.last_name || '');
+      onSuccess({
+        name: `${givenName} ${familyName}`.trim() || account.email?.split('@')[0] || 'Farm2U User',
+        email: account.email || '',
+        role: account.user_metadata?.role === 'farmer' ? 'farmer' : 'customer'
+      });
+      onClose();
+      return;
+    }
+    setError('Password updated. You can now sign in with it.');
+    setMode('signin');
   };
 
   const resendConfirmation = async () => {
@@ -297,6 +345,10 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
               </button>
             </form>
 
+            <button type="button" onClick={() => { setError(''); setMode('forgot'); }} style={{ alignSelf: 'flex-end', background: 'none', border: 'none', color: '#087B52', fontSize: 12, fontWeight: 700, cursor: 'pointer', padding: 0, marginTop: -6 }}>
+              Forgot password?
+            </button>
+
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0 16px' }}>
               <div style={{ flex: 1, height: 1, backgroundColor: '#E5E7EB' }} />
               <span style={{ fontSize: 12, color: '#9CA3AF', fontWeight: 600 }}>OR SIGN IN WITH</span>
@@ -327,6 +379,33 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
             <p style={{ fontSize: 13, color: '#6B7280', textAlign: 'center', margin: 0 }}>
               New to Farm Fresh? <span onClick={() => setMode('signup')} style={{ color: '#09915F', fontWeight: 700, cursor: 'pointer' }}>Create Account</span>
             </p>
+          </div>
+        )}
+
+        {mode === 'forgot' && (
+          <div style={{ padding: 36, width: '100%', display: 'flex', flexDirection: 'column' }}>
+            <h3 style={{ fontSize: 20, fontWeight: 800, color: '#111', marginBottom: 6 }}>Reset your password</h3>
+            <p style={{ fontSize: 14, color: '#6B7280', marginBottom: 20 }}>We’ll email a secure reset link if this account exists.</p>
+            {error && <p role="status" style={{ color: '#374151', fontSize: 13, fontWeight: 600, background: '#F3F4F6', padding: 10, borderRadius: 8, marginBottom: 14 }}>{error}</p>}
+            <form onSubmit={handleForgotPassword} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280' }}>EMAIL ADDRESS</label>
+              <input required type="email" autoComplete="email" placeholder="you@example.com" className="auth-input" value={formData.emailOrPhone} onChange={e => setFormData({ ...formData, emailOrPhone: e.target.value })} />
+              <button type="submit" style={{ background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer' }}>Send reset link</button>
+            </form>
+            <button type="button" onClick={() => { setError(''); setMode('signin'); }} style={{ marginTop: 16, background: 'none', border: 'none', color: '#087B52', fontWeight: 700, cursor: 'pointer' }}>Back to sign in</button>
+          </div>
+        )}
+
+        {mode === 'reset' && (
+          <div style={{ padding: 36, width: '100%', display: 'flex', flexDirection: 'column' }}>
+            <h3 style={{ fontSize: 20, fontWeight: 800, color: '#111', marginBottom: 6 }}>Choose a new password</h3>
+            <p style={{ fontSize: 14, color: '#6B7280', marginBottom: 20 }}>Use at least 8 characters.</p>
+            {error && <p role="status" style={{ color: '#374151', fontSize: 13, fontWeight: 600, background: '#F3F4F6', padding: 10, borderRadius: 8, marginBottom: 14 }}>{error}</p>}
+            <form onSubmit={handlePasswordUpdate} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280' }}>NEW PASSWORD</label>
+              <input required type="password" autoComplete="new-password" minLength={8} className="auth-input" value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} />
+              <button type="submit" style={{ background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer' }}>Update password</button>
+            </form>
           </div>
         )}
 
