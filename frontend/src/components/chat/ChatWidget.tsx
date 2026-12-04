@@ -304,6 +304,7 @@ export default function ChatWidget({
     }
 
     try {
+      if (!AI_API_BASE) throw new Error('Spoken replies are not available in this browser. Try Chrome or Edge with speech enabled.');
       const form = new FormData();
       form.append('text', text);
       form.append('language', selectedLang);
@@ -349,6 +350,12 @@ export default function ChatWidget({
         console.error('Speech recognition could not start:', error);
         setVoiceStatus('idle');
       }
+      return;
+    }
+
+    if (!AI_API_BASE) {
+      destroyVoiceSession('idle');
+      alert('Voice input is not supported by this browser, and no hosted speech service is configured. Try Chrome on Android or use the text assistant.');
       return;
     }
 

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  X, Check, ShieldCheck, ArrowRight, Smartphone, Eye, EyeOff, Leaf
+  X, Check, ShieldCheck, ArrowRight, Eye, EyeOff, Leaf
 } from 'lucide-react';
-import { supabase, syncSignIn, syncSignUp } from '../supabaseClient';
+import { supabase, syncSignIn, syncSignUp, resendSignupConfirmation } from '../supabaseClient';
 
 interface OnboardingModalProps {
   onClose: () => void;
@@ -16,7 +16,6 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
   const [dontShowAgain, setDontShowAgain] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({ name: '', emailOrPhone: '', password: '' });
-  const [otp, setOtp] = useState(['', '', '', '']);
   const [error, setError] = useState('');
   const [otpSentTo, setOtpSentTo] = useState('');
 
@@ -29,43 +28,20 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
   ];
 
   const handleSocialLogin = async (platform: string) => {
-    if (platform === 'Google') {
-      if (supabase) {
-        const useRealOAuth = window.confirm(
-          "Google OAuth Configuration Check:\n\n" +
-          "To use real Google Sign-In, you must enable 'Google' in your Supabase Dashboard under Authentication -> Providers.\n\n" +
-          "• Click [OK] to redirect to Supabase Google OAuth.\n" +
-          "• Click [Cancel] to use a Simulated Google Account for quick testing."
-        );
-
-        if (useRealOAuth) {
-          setError('Redirecting to Google Sign-In...');
-          const { error: oauthError } = await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
-              redirectTo: window.location.origin,
-              queryParams: {
-                prompt: 'select_account'
-              }
-            }
-          });
-          if (oauthError) {
-            setError(oauthError.message);
-          }
-          return;
-        }
-      }
+    if (!supabase) {
+      setError('Social sign-in is unavailable because Supabase is not configured.');
+      return;
     }
-
-    // Fallback/Mock for other platforms or offline mode
-    onSuccess({
-      name: `${platform} User`,
-      email: `user@${platform.toLowerCase()}.com`
+    if (platform !== 'Google') {
+      setError(platform + ' sign-in is not configured. Use Google or email and password.');
+      return;
+    }
+    setError('Redirecting to Google…');
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + '/', queryParams: { prompt: 'select_account' } }
     });
-    if (dontShowAgain) {
-      localStorage.setItem('f2u_hide_onboarding', 'true');
-    }
-    onClose();
+    if (oauthError) setError(oauthError.message);
   };
 
   const handleContinueAsGuest = () => {
@@ -75,15 +51,38 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
     onClose();
   };
 
-  const handleSignUpSubmit = (e: React.FormEvent) => {
+  const handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.emailOrPhone || !formData.password) {
+    if (!formData.name.trim() || !formData.emailOrPhone || !formData.password) {
       setError('Please fill in all fields');
       return;
     }
-    setError('');
-    setOtpSentTo(formData.emailOrPhone);
-    setMode('otp');
+    const email = formData.emailOrPhone.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    if (!supabase) {
+      setError('Account registration is unavailable because Supabase is not configured for this deployment.');
+      return;
+    }
+    setError('Creating your account…');
+    const res = await syncSignUp(email, formData.password, formData.name.trim(), 'customer');
+    if (!res.success) {
+      setError(res.error || 'Registration failed.');
+      return;
+    }
+    if (res.needsEmailConfirmation) {
+      setOtpSentTo(email);
+      setError('');
+      setMode('otp');
+      return;
+    }
+    if (res.user) {
+      onSuccess({ name: res.user.name, email: res.user.email, role: res.user.role === 'farmer' ? 'farmer' : 'customer' });
+      if (dontShowAgain) localStorage.setItem('f2u_hide_onboarding', 'true');
+      onClose();
+    }
   };
 
   const handleSignInSubmit = async (e: React.FormEvent) => {
@@ -92,143 +91,29 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
       setError('Please fill in all fields');
       return;
     }
-    setError('');
-    
-    const email = formData.emailOrPhone.toLowerCase();
-    
-    if (supabase) {
-      setError('Signing in...');
-      const res = await syncSignIn(email, formData.password);
-      if (res.success && res.user) {
-        onSuccess({
-          name: res.user.name,
-          email: res.user.email,
-          role: (res.user.role === 'farmer' ? 'farmer' : 'customer')
-        });
-        if (dontShowAgain) {
-          localStorage.setItem('f2u_hide_onboarding', 'true');
-        }
-        onClose();
-      } else {
-        setError(res.error || 'Authentication failed. Please verify credentials.');
-      }
+    const email = formData.emailOrPhone.trim().toLowerCase();
+    if (!supabase) {
+      setError('Authentication is unavailable because Supabase is not configured for this deployment.');
       return;
     }
-
-    let name = formData.emailOrPhone.split('@')[0] || 'User';
-    let role: 'customer' | 'farmer' = 'customer';
-
-    if (email.startsWith('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (email.startsWith('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (email.startsWith('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (email.startsWith('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (email.startsWith('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (email.startsWith('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    }
-
-    // Capitalize first letter of name if generic
-    if (name && name !== 'User' && role === 'customer') {
-      name = name.charAt(0).toUpperCase() + name.slice(1);
-    }
-
-    onSuccess({
-      name,
-      email: formData.emailOrPhone.includes('@') ? formData.emailOrPhone : `${name.toLowerCase().replace(/\s+/g, '')}@farmfresh.com`,
-      role
-    });
-    
-    if (dontShowAgain) {
-      localStorage.setItem('f2u_hide_onboarding', 'true');
-    }
-    onClose();
-  };
-
-  const handleOtpChange = (value: string, idx: number) => {
-    if (isNaN(Number(value))) return;
-    const newOtp = [...otp];
-    newOtp[idx] = value.substring(value.length - 1);
-    setOtp(newOtp);
-
-    // Auto-focus next input
-    if (value && idx < 3) {
-      const nextInput = document.getElementById(`otp-${idx + 1}`);
-      nextInput?.focus();
+    setError('Signing in…');
+    const res = await syncSignIn(email, formData.password);
+    if (res.success && res.user) {
+      onSuccess({ name: res.user.name, email: res.user.email, role: res.user.role === 'farmer' ? 'farmer' : 'customer' });
+      if (dontShowAgain) localStorage.setItem('f2u_hide_onboarding', 'true');
+      onClose();
+    } else {
+      setError(res.error || 'Authentication failed. Check your email and password, and confirm your email address.');
     }
   };
 
-  const verifyOtp = async () => {
-    if (otp.some(v => v === '')) {
-      setError('Please enter the complete 4-digit code');
-      return;
-    }
-    
-    let name = formData.name || 'New Member';
-    const email = formData.emailOrPhone.toLowerCase();
-    let role: 'customer' | 'farmer' = 'customer';
-
-    const testStr = (name + " " + email).toLowerCase();
-    if (testStr.includes('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (testStr.includes('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (testStr.includes('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (testStr.includes('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (testStr.includes('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    } else if (testStr.includes('Demo')) {
-      name = 'Demo Grower';
-      role = 'farmer';
-    }
-
-    if (supabase) {
-      setError('Creating account...');
-      const res = await syncSignUp(email, formData.password, name, role);
-      if (res.success && res.user) {
-        onSuccess({
-          name: res.user.name,
-          email: res.user.email,
-          role: (res.user.role === 'farmer' ? 'farmer' : 'customer')
-        });
-        if (dontShowAgain) {
-          localStorage.setItem('f2u_hide_onboarding', 'true');
-        }
-        onClose();
-      } else {
-        setError(res.error || 'Registration failed.');
-      }
-      return;
-    }
-
-    onSuccess({
-      name,
-      email: formData.emailOrPhone.includes('@') ? formData.emailOrPhone : `${name.toLowerCase().replace(/\s+/g, '')}@farmfresh.com`,
-      role
-    });
-    
-    if (dontShowAgain) {
-      localStorage.setItem('f2u_hide_onboarding', 'true');
-    }
-    onClose();
+  const resendConfirmation = async () => {
+    setError('Sending a new confirmation email…');
+    const result = await resendSignupConfirmation(otpSentTo);
+    setError(result.success ? 'Confirmation email sent. Check your inbox and spam folder.' : result.error || 'Could not resend the email.');
   };
+
+
 
   return (
     <motion.div
@@ -347,7 +232,7 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
               </div>
 
               <button type="submit" style={{ background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer', marginTop: 8 }}>
-                Next: Verify Code
+                Create Account
               </button>
             </form>
 
@@ -445,48 +330,24 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
           </div>
         )}
 
-        {/* ─── Mode 4: OTP VERIFICATION (Mock Screen) ─── */}
+        {/* ─── Mode 4: Email confirmation ─── */}
         {mode === 'otp' && (
           <div style={{ padding: 36, width: '100%', textAlign: 'center' }}>
             <div style={{ width: 56, height: 56, backgroundColor: '#E0F7EB', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-              <Smartphone style={{ width: 26, height: 26, color: '#09915F' }} />
+              <ShieldCheck style={{ width: 26, height: 26, color: '#09915F' }} />
             </div>
-
-            <h3 style={{ fontSize: 20, fontWeight: 800, color: '#111', marginBottom: 6 }}>Verify Code</h3>
+            <h3 style={{ fontSize: 20, fontWeight: 800, color: '#111', marginBottom: 6 }}>Confirm your email</h3>
             <p style={{ fontSize: 14, color: '#6B7280', marginBottom: 24, lineHeight: 1.5 }}>
-              We sent a verification code to<br /><strong>{otpSentTo}</strong>
+              Farm2U requested an email confirmation for<br /><strong>{otpSentTo}</strong>. Open the link in that message to activate your account, then sign in here.
             </p>
-
             {error && <p style={{ color: '#EF4444', fontSize: 13, fontWeight: 600, background: '#FEF2F2', padding: 10, borderRadius: 8, marginBottom: 14 }}>{error}</p>}
-
-            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginBottom: 24 }}>
-              {otp.map((digit, idx) => (
-                <input
-                  key={idx}
-                  id={`otp-${idx}`}
-                  type="text"
-                  maxLength={1}
-                  value={digit}
-                  onChange={e => handleOtpChange(e.target.value, idx)}
-                  style={{ width: 54, height: 54, borderRadius: 12, border: '1.5px solid #E5E7EB', fontSize: 22, fontWeight: 800, textAlign: 'center', outline: 'none' }}
-                />
-              ))}
-            </div>
-
-            <button onClick={verifyOtp} style={{ width: '100%', background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer', marginBottom: 16 }}>
-              Verify & Complete Registration
-            </button>
-
+            <button onClick={resendConfirmation} style={{ width: '100%', background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer', marginBottom: 16 }}>Resend confirmation email</button>
             <p style={{ fontSize: 13, color: '#6B7280', margin: 0 }}>
-              Didn't receive the code? <span style={{ color: '#09915F', fontWeight: 700, cursor: 'pointer' }} onClick={() => showAlert('Code resent successfully!')}>Resend</span> or <span style={{ color: '#09915F', fontWeight: 700, cursor: 'pointer' }} onClick={() => setMode('signup')}>Edit details</span>
+              After confirming, <span style={{ color: '#09915F', fontWeight: 700, cursor: 'pointer' }} onClick={() => setMode('signin')}>sign in</span>. Check spam if you don't see the message.
             </p>
           </div>
         )}
       </motion.div>
     </motion.div>
   );
-}
-
-function showAlert(msg: string) {
-  alert(msg);
 }

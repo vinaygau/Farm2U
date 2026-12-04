@@ -1,12 +1,38 @@
 import { executeTool } from './toolService';
 
-export const AI_API_BASE = import.meta.env.VITE_AI_API_URL || "http://127.0.0.1:8000";
+export const AI_API_BASE = (import.meta.env.VITE_AI_API_URL || '').replace(/\/$/, '');
 
 export interface ChatMessage {
   role: 'user' | 'model' | 'function';
   parts: any[];
 }
 
+function localFarmReply(text: string, callbacks: {
+  trackOrder: (id: string) => string;
+  cancelOrder: (id: string) => string;
+  recommendProducts: (cat?: string, query?: string) => string;
+  getMandiPrices: (city: string, veg?: string) => string;
+  addToCart: (id: number, qty: number) => string;
+  handoffToFarmer: (farmerId: number) => string;
+}): string {
+  const q = text.toLowerCase();
+  const orderId = q.match(/(?:order\s*#?\s*)(\d{3,})/)?.[1];
+  if (orderId && /track|status|where/.test(q)) return callbacks.trackOrder(orderId);
+  if (orderId && /cancel/.test(q)) return callbacks.cancelOrder(orderId);
+  const city = ['bengaluru', 'mumbai', 'pune', 'delhi', 'hyderabad', 'chennai', 'ahmedabad', 'kolkata'].find(c => q.includes(c));
+  if (city && /price|mandi|rate/.test(q)) return callbacks.getMandiPrices(city[0].toUpperCase() + city.slice(1));
+  const produce = ['tomato', 'onion', 'potato', 'carrot', 'spinach', 'cabbage', 'broccoli', 'cucumber', 'brinjal', 'egg', 'milk', 'strawberr'].find(item => q.includes(item));
+  if (/add|buy|order/.test(q) && produce) {
+    const productList = callbacks.recommendProducts(undefined, produce);
+    const productId = productList.match(/\[ID:\s*(\d+)\]/i)?.[1];
+    const qty = Number(q.match(/\b(\d+)\b/)?.[1] || 1);
+    if (productId) return callbacks.addToCart(Number(productId), Math.max(1, qty));
+    return "I couldn't find " + produce + " in the current catalog. " + productList;
+  }
+  if (/suggest|recommend|best|vegetable|veggie|produce/.test(q)) return 'Here are fresh options from the current catalog:\n' + callbacks.recommendProducts();
+  if (/help|deliver|payment|organic|return|refund/.test(q)) return 'Farm2U connects you with local growers. I can suggest produce, show catalog items, help track an order (ask “track order 1001”), or add a listed item to your basket. Ask me about a vegetable or farm to get started.';
+  return 'I can help with Farm2U products and orders. Try “suggest vegetables”, “add 2 kg tomatoes to my cart”, or “track order 1001”.\n\nAvailable now:\n' + callbacks.recommendProducts();
+}
 export async function sendChatMessage(
   messages: ChatMessage[],
   userMessageText: string,
@@ -22,6 +48,10 @@ export async function sendChatMessage(
   sessionContext?: any,
   signal?: AbortSignal
 ): Promise<ChatMessage[]> {
+  if (!AI_API_BASE) {
+    const replyText = localFarmReply(userMessageText, callbacks);
+    return [...messages, { role: 'user', parts: [{ text: userMessageText }] }, { role: 'model', parts: [{ text: replyText }] }];
+  }
   try {
     const formData = new FormData();
     formData.append('message', userMessageText);
@@ -68,8 +98,9 @@ export async function sendChatMessage(
       }
     ];
   } catch (err: any) {
-    console.error("Local FastAPI Connection Error:", err);
-    throw new Error(`Could not connect to the Farms to House AI backend server at http://127.0.0.1:8000/chat. Please ensure your local FastAPI server is running. (${err.message || err})`);
+    console.error('Farm2U AI service connection error:', err);
+    const replyText = localFarmReply(userMessageText, callbacks);
+    return [...messages, { role: 'user', parts: [{ text: userMessageText }] }, { role: 'model', parts: [{ text: replyText + '\n\n(Farm2U built-in assistant)' }] }];
   }
 }
 
