@@ -122,11 +122,7 @@ export async function syncSignUp(email: string, password: string, fullName: stri
 
 export async function resendSignupConfirmation(email: string): Promise<{ success: boolean; error?: string }> {
   if (!supabase) return { success: false, error: 'Authentication is not configured on this deployment.' };
-  const { error } = await supabase.auth.resend({
-    type: 'signup',
-    email,
-    options: { emailRedirectTo: `${window.location.origin}/` }
-  });
+  const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${window.location.origin}/` } });
   return error ? { success: false, error: error.message } : { success: true };
 }
 
@@ -161,7 +157,7 @@ export async function syncGetProducts(fallbackList: ProductSync[]): Promise<Prod
         name: p.name,
         category: p.category,
         farmer: p.farmers?.farm_name || 'Grower Partner',
-        location: p.farmers?.farm_location || 'Bengaluru, KA',
+        location: p.farmers?.farm_location || 'Local area, KA',
         price: Number(p.price),
         unit: p.unit_type,
         rating: Number(p.rating || 5.0),
@@ -235,11 +231,11 @@ export async function syncGetEnterpriseProfiles(fallbackStore: Record<string, B2
           businessName: r.business_name,
           category: cat,
           contactPerson: r.contact_person || 'Owner',
-          phone: '9876543210',
-          email: userData.user.email || 'partner@farm2u.com',
-          address: r.business_location || 'Bengaluru, KA',
+          phone: '',
+          email: userData.user.email || 'demo@example.invalid',
+          address: r.business_location || 'Local area, KA',
           gstNumber: r.tax_id || '29AAAAA0000A1Z5',
-          deliveryLocation: r.business_location || 'Bengaluru, KA',
+          deliveryLocation: r.business_location || 'Local area, KA',
           preferredTime: '06:00 AM - 09:00 AM',
           monthlyBudget: '₹50,000 - ₹1,00,000',
           paymentTerms: 'Weekly Settlement (Net 7)',

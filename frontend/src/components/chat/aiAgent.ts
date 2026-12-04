@@ -19,30 +19,20 @@ function localFarmReply(text: string, callbacks: {
   const orderId = q.match(/(?:order\s*#?\s*)(\d{3,})/)?.[1];
   if (orderId && /track|status|where/.test(q)) return callbacks.trackOrder(orderId);
   if (orderId && /cancel/.test(q)) return callbacks.cancelOrder(orderId);
-
   const city = ['bengaluru', 'mumbai', 'pune', 'delhi', 'hyderabad', 'chennai', 'ahmedabad', 'kolkata'].find(c => q.includes(c));
   if (city && /price|mandi|rate/.test(q)) return callbacks.getMandiPrices(city[0].toUpperCase() + city.slice(1));
-
   const produce = ['tomato', 'onion', 'potato', 'carrot', 'spinach', 'cabbage', 'broccoli', 'cucumber', 'brinjal', 'egg', 'milk', 'strawberr'].find(item => q.includes(item));
   if (/add|buy|order/.test(q) && produce) {
     const productList = callbacks.recommendProducts(undefined, produce);
-    const id = productList.match(/\[ID:\s*(\d+)\]/i)?.[1];
+    const productId = productList.match(/\[ID:\s*(\d+)\]/i)?.[1];
     const qty = Number(q.match(/\b(\d+)\b/)?.[1] || 1);
-    if (id) return callbacks.addToCart(Number(id), Math.max(1, qty));
-    return `I couldn't find ${produce} in the current catalog. ${productList}`;
+    if (productId) return callbacks.addToCart(Number(productId), Math.max(1, qty));
+    return "I couldn't find " + produce + " in the current catalog. " + productList;
   }
-  if (/farmer|farm|grower/.test(q) && /contact|talk|chat/.test(q)) {
-    return 'I can connect you to a grower from a farm listing. Open Farms and choose “Chat with farmer” on the farm you want.';
-  }
-  if (/suggest|recommend|best|vegetable|veggie|produce/.test(q)) {
-    return `Here are fresh options from the current catalog:\n${callbacks.recommendProducts()}`;
-  }
-  if (/help|deliver|payment|organic|return|refund/.test(q)) {
-    return 'Farm2U connects you with local growers. I can suggest produce, show available catalog items, help track an order (ask “track order 1001”), or add a listed item to your basket. Ask me about a vegetable or farm to get started.';
-  }
-  return `I can help with Farm2U products and orders. Try “suggest vegetables”, “add 2 kg tomatoes to my cart”, or “track order 1001”.\n\nAvailable now:\n${callbacks.recommendProducts()}`;
+  if (/suggest|recommend|best|vegetable|veggie|produce/.test(q)) return 'Here are fresh options from the current catalog:\n' + callbacks.recommendProducts();
+  if (/help|deliver|payment|organic|return|refund/.test(q)) return 'Farm2U connects you with local growers. I can suggest produce, show catalog items, help track an order (ask “track order 1001”), or add a listed item to your basket. Ask me about a vegetable or farm to get started.';
+  return 'I can help with Farm2U products and orders. Try “suggest vegetables”, “add 2 kg tomatoes to my cart”, or “track order 1001”.\n\nAvailable now:\n' + callbacks.recommendProducts();
 }
-
 export async function sendChatMessage(
   messages: ChatMessage[],
   userMessageText: string,
@@ -108,9 +98,9 @@ export async function sendChatMessage(
       }
     ];
   } catch (err: any) {
-    console.error("Farm2U AI service connection error:", err);
+    console.error('Farm2U AI service connection error:', err);
     const replyText = localFarmReply(userMessageText, callbacks);
-    return [...messages, { role: 'user', parts: [{ text: userMessageText }] }, { role: 'model', parts: [{ text: `${replyText}\n\n(Using Farm2U's built-in assistant because the AI service is temporarily unavailable.)` }] }];
+    return [...messages, { role: 'user', parts: [{ text: userMessageText }] }, { role: 'model', parts: [{ text: replyText + '\n\n(Farm2U built-in assistant)' }] }];
   }
 }
 

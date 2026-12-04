@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import {
   X, Check, ShieldCheck, ArrowRight, Eye, EyeOff, Leaf
 } from 'lucide-react';
-import { supabase, syncSignIn, syncSignUp, resendSignupConfirmation } from '../supabaseClient';
+import { supabase, syncSignIn, syncSignUp } from '../supabaseClient';
 
 interface OnboardingModalProps {
   onClose: () => void;
@@ -33,13 +33,13 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
       return;
     }
     if (platform !== 'Google') {
-      setError(`${platform} sign-in is not configured. Use Google or email and password.`);
+      setError(platform + ' sign-in is not configured. Use Google or email and password.');
       return;
     }
     setError('Redirecting to Google…');
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/`, queryParams: { prompt: 'select_account' } }
+      options: { redirectTo: window.location.origin + '/', queryParams: { prompt: 'select_account' } }
     });
     if (oauthError) setError(oauthError.message);
   };
@@ -53,7 +53,7 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
 
   const handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.emailOrPhone || !formData.password) {
+    if (!formData.name.trim() || !formData.emailOrPhone || !formData.password) {
       setError('Please fill in all fields');
       return;
     }
@@ -91,30 +91,20 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
       setError('Please fill in all fields');
       return;
     }
-    setError('');
-    
-    const email = formData.emailOrPhone.toLowerCase();
-    
-    if (supabase) {
-      setError('Signing in...');
-      const res = await syncSignIn(email, formData.password);
-      if (res.success && res.user) {
-        onSuccess({
-          name: res.user.name,
-          email: res.user.email,
-          role: (res.user.role === 'farmer' ? 'farmer' : 'customer')
-        });
-        if (dontShowAgain) {
-          localStorage.setItem('f2u_hide_onboarding', 'true');
-        }
-        onClose();
-      } else {
-        setError(res.error || 'Authentication failed. Please verify credentials.');
-      }
+    const email = formData.emailOrPhone.trim().toLowerCase();
+    if (!supabase) {
+      setError('Authentication is unavailable because Supabase is not configured for this deployment.');
       return;
     }
-
-    setError('Authentication is unavailable because Supabase is not configured for this deployment.');
+    setError('Signing in…');
+    const res = await syncSignIn(email, formData.password);
+    if (res.success && res.user) {
+      onSuccess({ name: res.user.name, email: res.user.email, role: res.user.role === 'farmer' ? 'farmer' : 'customer' });
+      if (dontShowAgain) localStorage.setItem('f2u_hide_onboarding', 'true');
+      onClose();
+    } else {
+      setError(res.error || 'Authentication failed. Check your email and password, and confirm your email address.');
+    }
   };
 
   const resendConfirmation = async () => {
@@ -122,6 +112,8 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
     const result = await resendSignupConfirmation(otpSentTo);
     setError(result.success ? 'Confirmation email sent. Check your inbox and spam folder.' : result.error || 'Could not resend the email.');
   };
+
+
 
   return (
     <motion.div
@@ -227,7 +219,7 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', marginBottom: 5 }}>EMAIL OR PHONE</label>
-                <input required type="text" placeholder="e.g. name@email.com or phone number" className="auth-input" value={formData.emailOrPhone} onChange={e => setFormData({ ...formData, emailOrPhone: e.target.value })} />
+                <input required type="text" placeholder="e.g. demo@example.invalid or phone number" className="auth-input" value={formData.emailOrPhone} onChange={e => setFormData({ ...formData, emailOrPhone: e.target.value })} />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', marginBottom: 5 }}>PASSWORD</label>
@@ -288,7 +280,7 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
             <form onSubmit={handleSignInSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div>
                 <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', marginBottom: 5 }}>EMAIL OR PHONE</label>
-                <input required type="text" placeholder="name@email.com or phone" className="auth-input" value={formData.emailOrPhone} onChange={e => setFormData({ ...formData, emailOrPhone: e.target.value })} />
+                <input required type="text" placeholder="demo@example.invalid or phone" className="auth-input" value={formData.emailOrPhone} onChange={e => setFormData({ ...formData, emailOrPhone: e.target.value })} />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#6B7280', marginBottom: 5 }}>PASSWORD</label>
@@ -344,18 +336,12 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
             <div style={{ width: 56, height: 56, backgroundColor: '#E0F7EB', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
               <ShieldCheck style={{ width: 26, height: 26, color: '#09915F' }} />
             </div>
-
             <h3 style={{ fontSize: 20, fontWeight: 800, color: '#111', marginBottom: 6 }}>Confirm your email</h3>
             <p style={{ fontSize: 14, color: '#6B7280', marginBottom: 24, lineHeight: 1.5 }}>
               Farm2U requested an email confirmation for<br /><strong>{otpSentTo}</strong>. Open the link in that message to activate your account, then sign in here.
             </p>
-
             {error && <p style={{ color: '#EF4444', fontSize: 13, fontWeight: 600, background: '#FEF2F2', padding: 10, borderRadius: 8, marginBottom: 14 }}>{error}</p>}
-
-            <button onClick={resendConfirmation} style={{ width: '100%', background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer', marginBottom: 16 }}>
-              Resend confirmation email
-            </button>
-
+            <button onClick={resendConfirmation} style={{ width: '100%', background: '#09915F', color: '#fff', border: 'none', borderRadius: 12, height: 48, fontWeight: 700, fontSize: 15, cursor: 'pointer', marginBottom: 16 }}>Resend confirmation email</button>
             <p style={{ fontSize: 13, color: '#6B7280', margin: 0 }}>
               After confirming, <span style={{ color: '#09915F', fontWeight: 700, cursor: 'pointer' }} onClick={() => setMode('signin')}>sign in</span>. Check spam if you don't see the message.
             </p>
@@ -365,4 +351,3 @@ export default function OnboardingModal({ onClose, onSuccess, initialMode = 'wel
     </motion.div>
   );
 }
-
