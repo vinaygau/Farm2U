@@ -1345,9 +1345,9 @@ export default function FarmerDashboard({
   }, [user, farmName, onUpdateUserRole]);
 
   const [internalCrops, setInternalCrops] = useState<FarmCrop[]>([
-    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: './images/onions.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: './images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: './images/strawberries.jpg', badge: 'POPULAR', organic: true },
+    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: '/images/onions.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: '/images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: user?.name ?? 'Farmer', location: 'Nashik, MH', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: '/images/strawberries.jpg', badge: 'POPULAR', organic: true },
   ]);
   const [internalInventory, setInternalInventory] = useState<InventoryItem[]>([
     { id: 1, name: 'Fresh Red Onions', stock: 120, minLimit: 30, harvestDate: '2026-07-12', expiryDate: '2026-08-10', freshness: '85%', capacity: 80 },

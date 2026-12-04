@@ -221,7 +221,7 @@ export async function syncGetProducts(fallbackList: ProductSync[]): Promise<Prod
         unit: p.unit_type,
         rating: Number(p.rating || 5.0),
         reviews: 1,
-        img: Array.isArray(p.image_urls) && p.image_urls[0] ? p.image_urls[0] : './images/onions.jpg',
+        img: Array.isArray(p.image_urls) && p.image_urls[0] ? p.image_urls[0] : '/images/onions.jpg',
         badge: 'DIRECT FROM FARM',
         organic: true,
         stock: p.stock_quantity
@@ -257,7 +257,7 @@ export async function syncPublishProduct(newCrop: any): Promise<boolean> {
       price: newCrop.price,
       unit_type: newCrop.unit,
       stock_quantity: 100,
-      image_urls: [newCrop.img || './images/onions.jpg']
+      image_urls: [newCrop.img || '/images/onions.jpg']
     }]);
 
     if (error) throw error;
@@ -352,4 +352,3 @@ export async function syncSaveEnterpriseProfile(newProfile: B2BPartnerAccount): 
     return false;
   }
 }
-

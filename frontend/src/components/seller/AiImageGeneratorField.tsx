@@ -9,12 +9,12 @@ interface Props {
 }
 
 const PRODUCE_PRESETS = [
-  { label: '🍅 Vine Tomatoes with Dew', prompt: 'Ultra realistic studio photo of vine ripe red tomatoes with water droplets, farm background, 8k', url: './images/tomatoes.jpg' },
-  { label: '🧅 Fresh Red Onions', prompt: 'Crisp sun-cured Local area red onions on burlap farm sack, studio lighting, natural organic', url: './images/onions.jpg' },
-  { label: '🍓 Ripe Strawberries', prompt: 'Freshly harvested Local area strawberries in wooden basket, vibrant red, macro details', url: './images/strawberries.jpg' },
-  { label: '🥭 Alphonso Mangoes', prompt: 'Golden ripe Alphonso mangoes in traditional wooden box, Konkan orchard background', url: './images/mangoes.jpg' },
-  { label: '🥛 Fresh Cow Milk', prompt: 'Pure fresh organic cow milk in glass bottle with green meadow background', url: './images/milk.jpg' },
-  { label: '🥚 Organic Farm Eggs', prompt: 'Fresh brown farm eggs in natural straw nest, organic free-range poultry', url: './images/eggs.jpg' },
+  { label: '🍅 Vine Tomatoes with Dew', prompt: 'Ultra realistic studio photo of vine ripe red tomatoes with water droplets, farm background, 8k', url: '/images/tomatoes.jpg' },
+  { label: '🧅 Fresh Red Onions', prompt: 'Crisp sun-cured Nashik red onions on burlap farm sack, studio lighting, natural organic', url: '/images/onions.jpg' },
+  { label: '🍓 Ripe Strawberries', prompt: 'Freshly harvested Mahabaleshwar strawberries in wooden basket, vibrant red, macro details', url: '/images/strawberries.jpg' },
+  { label: '🥭 Alphonso Mangoes', prompt: 'Golden ripe Alphonso mangoes in traditional wooden box, Konkan orchard background', url: '/images/mangoes.jpg' },
+  { label: '🥛 Fresh Cow Milk', prompt: 'Pure fresh organic cow milk in glass bottle with green meadow background', url: '/images/milk.jpg' },
+  { label: '🥚 Organic Farm Eggs', prompt: 'Fresh brown farm eggs in natural straw nest, organic free-range poultry', url: '/images/eggs.jpg' },
   { label: '🥬 Crisp Green Spinach', prompt: 'Vibrant organic green spinach leaves fresh harvest, farm field background', url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&q=80' },
   { label: '🥕 Ooty Fresh Carrots', prompt: 'Freshly pulled organic orange carrots with green leaves and soil, farm setting', url: 'https://images.unsplash.com/photo-1598170845058-12ef4a457939?w=500&q=80' },
 ];
@@ -37,19 +37,19 @@ export const AiImageGeneratorField: React.FC<Props> = ({ cropName, onImageSelect
     setTimeout(() => {
       // Find matching preset image or fallback to curated produce photo based on keywords
       const pLower = activePrompt.toLowerCase();
-      let matchedUrl = './images/tomatoes.jpg';
+      let matchedUrl = '/images/tomatoes.jpg';
 
-      if (pLower.includes('onion')) matchedUrl = './images/onions.jpg';
-      else if (pLower.includes('strawberr')) matchedUrl = './images/strawberries.jpg';
-      else if (pLower.includes('mango')) matchedUrl = './images/mangoes.jpg';
-      else if (pLower.includes('milk')) matchedUrl = './images/milk.jpg';
-      else if (pLower.includes('egg')) matchedUrl = './images/eggs.jpg';
+      if (pLower.includes('onion')) matchedUrl = '/images/onions.jpg';
+      else if (pLower.includes('strawberr')) matchedUrl = '/images/strawberries.jpg';
+      else if (pLower.includes('mango')) matchedUrl = '/images/mangoes.jpg';
+      else if (pLower.includes('milk')) matchedUrl = '/images/milk.jpg';
+      else if (pLower.includes('egg')) matchedUrl = '/images/eggs.jpg';
       else if (pLower.includes('spinach') || pLower.includes('leaf')) matchedUrl = 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&q=80';
       else if (pLower.includes('carrot')) matchedUrl = 'https://images.unsplash.com/photo-1598170845058-12ef4a457939?w=500&q=80';
       else if (pLower.includes('broccol')) matchedUrl = 'https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?w=500&q=80';
-      else if (pLower.includes('apple')) matchedUrl = 'https://images.unsplash.com/photo--1e4cd0b6cbd6?w=500&q=80';
+      else if (pLower.includes('apple')) matchedUrl = 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500&q=80';
       else if (pLower.includes('garlic')) matchedUrl = 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=500&q=80';
-      else matchedUrl = './images/tomatoes.jpg';
+      else matchedUrl = '/images/tomatoes.jpg';
 
       setPreviewUrl(matchedUrl);
       onImageSelected(matchedUrl);

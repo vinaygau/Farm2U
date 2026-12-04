@@ -17,8 +17,8 @@ interface CropItem {
 
 export const CropManagerPage: React.FC = () => {
   const [crops, setCrops] = useState<CropItem[]>([
-    { id: '1', name: 'Alphonso Mangoes', category: 'Fruits', stage: 'Flowering', quantity: '450 kg', harvestDate: '2026-05-10', status: 'Active', organic: true, imageUrl: './images/mangoes.jpg' },
-    { id: '2', name: 'Roma Tomatoes', category: 'Vegetables', stage: 'Harvesting', quantity: '250 kg', harvestDate: '2026-07-25', status: 'Active', organic: true, imageUrl: './images/tomatoes.jpg' },
+    { id: '1', name: 'Alphonso Mangoes', category: 'Fruits', stage: 'Flowering', quantity: '450 kg', harvestDate: '2026-05-10', status: 'Active', organic: true, imageUrl: '/images/mangoes.jpg' },
+    { id: '2', name: 'Roma Tomatoes', category: 'Vegetables', stage: 'Harvesting', quantity: '250 kg', harvestDate: '2026-07-25', status: 'Active', organic: true, imageUrl: '/images/tomatoes.jpg' },
     { id: '3', name: 'Ooty Carrots', category: 'Vegetables', stage: 'Germination', quantity: '100 kg', harvestDate: '2026-09-12', status: 'Draft', organic: false, imageUrl: 'https://images.unsplash.com/photo-1598170845058-12ef4a457939?w=500&q=80' },
     { id: '4', name: 'Fresh Spinach', category: 'Leafy Vegetables', stage: 'Harvesting', quantity: '80 bunch', harvestDate: '2026-07-20', status: 'Active', organic: true, imageUrl: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&q=80' },
     { id: '5', name: 'Basmati Paddy', category: 'Grains', stage: 'Ripening', quantity: '1200 kg', harvestDate: '2026-11-05', status: 'Active', organic: false },
@@ -46,7 +46,7 @@ export const CropManagerPage: React.FC = () => {
       harvestDate,
       status: 'Active',
       organic,
-      imageUrl: imageUrl || './images/tomatoes.jpg',
+      imageUrl: imageUrl || '/images/tomatoes.jpg',
     };
     setCrops([newCrop, ...crops]);
     setName('');

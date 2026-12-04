@@ -97,29 +97,29 @@ interface MandiPrices {
 
 // ── STATIC DATA ─────────────────────────────────────────
 const initialFarms: Farm[] = [
-  { id: 1, name: "Fresh Red Onions", category: "Vegetables", farmer: "Raju Kumar", location: "Nashik, MH", price: 45, unit: "kg", rating: 4.8, reviews: 234, img: "./images/onions.jpg", badge: "FRESH TODAY", organic: false },
-  { id: 2, name: "Farm Brown Eggs", category: "Dairy", farmer: "Savita Devi", location: "Pune, MH", price: 89, unit: "dozen", rating: 4.9, reviews: 512, img: "./images/eggs.jpg", badge: "FRESH TODAY", organic: true },
-  { id: 3, name: "Premium Strawberries", category: "Fruits", farmer: "Vinod Patil", location: "Mahabaleshwar, MH", price: 120, unit: "250g", rating: 4.7, reviews: 189, img: "./images/strawberries.jpg", badge: "FRESH TODAY", organic: true },
-  { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", farmer: "Geetha Nair", location: "Hosur, TN", price: 38, unit: "kg", rating: 4.6, reviews: 321, img: "./images/tomatoes.jpg", badge: "FRESH TODAY", organic: false },
-  { id: 5, name: "Farm Fresh Milk", category: "Dairy", farmer: "Suresh Yadav", location: "Anand, GJ", price: 65, unit: "litre", rating: 4.9, reviews: 876, img: "./images/milk.jpg", badge: "FRESH TODAY", organic: true },
-  { id: 6, name: "Alphonso Mangoes", category: "Fruits", farmer: "Dinesh Kulkarni", location: "Ratnagiri, MH", price: 350, unit: "kg", rating: 4.8, reviews: 654, img: "./images/mangoes.jpg", badge: "FRESH TODAY", organic: false },
+  { id: 1, name: "Fresh Red Onions", category: "Vegetables", farmer: "Raju Kumar", location: "Nashik, MH", price: 45, unit: "kg", rating: 4.8, reviews: 234, img: "/images/onions.jpg", badge: "FRESH TODAY", organic: false },
+  { id: 2, name: "Farm Brown Eggs", category: "Dairy", farmer: "Savita Devi", location: "Pune, MH", price: 89, unit: "dozen", rating: 4.9, reviews: 512, img: "/images/eggs.jpg", badge: "FRESH TODAY", organic: true },
+  { id: 3, name: "Premium Strawberries", category: "Fruits", farmer: "Vinod Patil", location: "Mahabaleshwar, MH", price: 120, unit: "250g", rating: 4.7, reviews: 189, img: "/images/strawberries.jpg", badge: "FRESH TODAY", organic: true },
+  { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", farmer: "Geetha Nair", location: "Hosur, TN", price: 38, unit: "kg", rating: 4.6, reviews: 321, img: "/images/tomatoes.jpg", badge: "FRESH TODAY", organic: false },
+  { id: 5, name: "Farm Fresh Milk", category: "Dairy", farmer: "Suresh Yadav", location: "Anand, GJ", price: 65, unit: "litre", rating: 4.9, reviews: 876, img: "/images/milk.jpg", badge: "FRESH TODAY", organic: true },
+  { id: 6, name: "Alphonso Mangoes", category: "Fruits", farmer: "Dinesh Kulkarni", location: "Ratnagiri, MH", price: 350, unit: "kg", rating: 4.8, reviews: 654, img: "/images/mangoes.jpg", badge: "FRESH TODAY", organic: false },
 ];
 
 const initialProducts: Product[] = [
-  { id: 101, name: "Organic Spinach", category: "Vegetables", farm: "Green Valley Farm", price: 35, unit: "bunch", img: "./images/onions.jpg", organic: true },
-  { id: 102, name: "Desi Eggs (12 pcs)", category: "Dairy", farm: "Happy Hens Farm", price: 89, unit: "pack", img: "./images/eggs.jpg", organic: false },
-  { id: 103, name: "Fresh Strawberries", category: "Fruits", farm: "Berry Bliss Farm", price: 110, unit: "250g", img: "./images/strawberries.jpg", organic: true },
-  { id: 104, name: "Cherry Tomatoes", category: "Vegetables", farm: "Sunrise Agro", price: 58, unit: "500g", img: "./images/tomatoes.jpg", organic: false },
-  { id: 105, name: "A2 Cow Milk", category: "Dairy", farm: "Gir Gaushala", price: 80, unit: "litre", img: "./images/milk.jpg", organic: true },
-  { id: 106, name: "Hapus Mangoes", category: "Fruits", farm: "Konkan Orchards", price: 320, unit: "kg", img: "./images/mangoes.jpg", organic: false },
-  { id: 107, name: "Red Onions", category: "Vegetables", farm: "Nashik Farms", price: 42, unit: "kg", img: "./images/onions.jpg", organic: false },
-  { id: 108, name: "Free Range Eggs", category: "Dairy", farm: "Nature's Nest", price: 95, unit: "dozen", img: "./images/eggs.jpg", organic: true },
+  { id: 101, name: "Organic Spinach", category: "Vegetables", farm: "Green Valley Farm", price: 35, unit: "bunch", img: "/images/onions.jpg", organic: true },
+  { id: 102, name: "Desi Eggs (12 pcs)", category: "Dairy", farm: "Happy Hens Farm", price: 89, unit: "pack", img: "/images/eggs.jpg", organic: false },
+  { id: 103, name: "Fresh Strawberries", category: "Fruits", farm: "Berry Bliss Farm", price: 110, unit: "250g", img: "/images/strawberries.jpg", organic: true },
+  { id: 104, name: "Cherry Tomatoes", category: "Vegetables", farm: "Sunrise Agro", price: 58, unit: "500g", img: "/images/tomatoes.jpg", organic: false },
+  { id: 105, name: "A2 Cow Milk", category: "Dairy", farm: "Gir Gaushala", price: 80, unit: "litre", img: "/images/milk.jpg", organic: true },
+  { id: 106, name: "Hapus Mangoes", category: "Fruits", farm: "Konkan Orchards", price: 320, unit: "kg", img: "/images/mangoes.jpg", organic: false },
+  { id: 107, name: "Red Onions", category: "Vegetables", farm: "Nashik Farms", price: 42, unit: "kg", img: "/images/onions.jpg", organic: false },
+  { id: 108, name: "Free Range Eggs", category: "Dairy", farm: "Nature's Nest", price: 95, unit: "dozen", img: "/images/eggs.jpg", organic: true },
 ];
 
 const vegMeta: { [key: string]: { emoji: string; unit: string; name: string; img?: string } } = {
-  Tomato: { emoji: '', unit: 'kg', name: 'Tomato', img: './images/tomatoes.jpg' },
-  Onion: { emoji: '', unit: 'kg', name: 'Onion', img: './images/onions.jpg' },
-  Potato: { emoji: '', unit: 'kg', name: 'Potato', img: './images/eggs.jpg' },
+  Tomato: { emoji: '', unit: 'kg', name: 'Tomato', img: '/images/tomatoes.jpg' },
+  Onion: { emoji: '', unit: 'kg', name: 'Onion', img: '/images/onions.jpg' },
+  Potato: { emoji: '', unit: 'kg', name: 'Potato', img: '/images/eggs.jpg' },
   Capsicum: { emoji: '', unit: 'kg', name: 'Capsicum' },
   Carrot: { emoji: '', unit: 'kg', name: 'Carrot' },
   Spinach: { emoji: '', unit: 'kg', name: 'Spinach' },
@@ -146,15 +146,15 @@ const farmDetailsList: FarmDetails[] = [
     reviews: 234,
     farmingType: 'Natural',
     deliveryStatus: 'Free Delivery',
-    coverImg: "./images/raju_farm.jpg",
+    coverImg: "/images/onions.jpg",
     logo: "FARM",
     story: "Raju's family has been cultivating red onions in the black cotton soil of Nashik for three generations. By shifting to water-efficient drip irrigation and biological pest control, they deliver firm, rich onions while caring for the local watershed.",
     practices: ["Drip Irrigation", "Zero Chemical Pesticides", "Soil Health Monitoring"],
     certifications: ["FSSAI Certified", "Residue-Free"],
     phone: "+91 98234 56789",
     products: [
-      { id: 1, name: "Fresh Red Onions", category: "Vegetables", price: 45, unit: "kg", img: "./images/onions.jpg", organic: false },
-      { id: 104, name: "Cherry Tomatoes", category: "Vegetables", price: 58, unit: "500g", img: "./images/tomatoes.jpg", organic: false }
+      { id: 1, name: "Fresh Red Onions", category: "Vegetables", price: 45, unit: "kg", img: "/images/onions.jpg", organic: false },
+      { id: 104, name: "Cherry Tomatoes", category: "Vegetables", price: 58, unit: "500g", img: "/images/tomatoes.jpg", organic: false }
     ]
   },
   {
@@ -167,15 +167,15 @@ const farmDetailsList: FarmDetails[] = [
     reviews: 512,
     farmingType: 'Organic',
     deliveryStatus: 'Next Morning',
-    coverImg: "./images/savita_farm.jpg",
+    coverImg: "/images/eggs.jpg",
     logo: "POULTRY",
     story: "Starting with just 20 free-range chickens, Savita has built a cooperative network supporting dozens of local women. Her pasture-raised hens feed on organic grain and wild greens, producing high-protein brown eggs with thick golden yolks.",
     practices: ["Pasture-Raised", "Antibiotic-Free", "Natural Feeds Only"],
     certifications: ["Organic India Certified", "FSSAI Certified"],
     phone: "+91 97123 45678",
     products: [
-      { id: 2, name: "Farm Brown Eggs", category: "Dairy", price: 89, unit: "dozen", img: "./images/eggs.jpg", organic: true },
-      { id: 108, name: "Free Range Eggs", category: "Dairy", price: 95, unit: "dozen", img: "./images/eggs.jpg", organic: true }
+      { id: 2, name: "Farm Brown Eggs", category: "Dairy", price: 89, unit: "dozen", img: "/images/eggs.jpg", organic: true },
+      { id: 108, name: "Free Range Eggs", category: "Dairy", price: 95, unit: "dozen", img: "/images/eggs.jpg", organic: true }
     ]
   },
   {
@@ -188,15 +188,15 @@ const farmDetailsList: FarmDetails[] = [
     reviews: 189,
     farmingType: 'Organic',
     deliveryStatus: 'Delivers in 2 days',
-    coverImg: "./images/patil_farm.jpg",
+    coverImg: "/images/strawberries.jpg",
     logo: "ORCHARD",
     story: "Tucked away in the foggy mountains of Mahabaleshwar, Vinod's orchards produce sweet, bright red strawberries. They prioritize manual weeding, organic compost, and natural spring irrigation.",
     practices: ["Spring Water Irrigation", "Manual Weeding", "Natural Compost"],
     certifications: ["APEDA Certified", "GlobalGAP Certified"],
     phone: "+91 94567 12345",
     products: [
-      { id: 3, name: "Premium Strawberries", category: "Fruits", price: 120, unit: "250g", img: "./images/strawberries.jpg", organic: true },
-      { id: 103, name: "Fresh Strawberries", category: "Fruits", price: 110, unit: "250g", img: "./images/strawberries.jpg", organic: true }
+      { id: 3, name: "Premium Strawberries", category: "Fruits", price: 120, unit: "250g", img: "/images/strawberries.jpg", organic: true },
+      { id: 103, name: "Fresh Strawberries", category: "Fruits", price: 110, unit: "250g", img: "/images/strawberries.jpg", organic: true }
     ]
   },
   {
@@ -209,14 +209,14 @@ const farmDetailsList: FarmDetails[] = [
     reviews: 321,
     farmingType: 'Natural',
     deliveryStatus: 'Ships in 1 day',
-    coverImg: "./images/nilgiri_farm.jpg",
+    coverImg: "/images/tomatoes.jpg",
     logo: "FARMS",
     story: "Geetha Nair operates a warm-climate farm in Hosur, utilizing cow-dung compost and zero synthetic inputs to grow firm, rich tomatoes.",
     practices: ["Zero synthetic inputs", "Cow-dung composting", "Integrated Pest Management"],
     certifications: ["Natural Farming Certified", "State Best Farmer Award 2024"],
     phone: "+91 89234 56780",
     products: [
-      { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", price: 38, unit: "kg", img: "./images/tomatoes.jpg", organic: false }
+      { id: 4, name: "Sun-Ripened Tomatoes", category: "Vegetables", price: 38, unit: "kg", img: "/images/tomatoes.jpg", organic: false }
     ]
   },
   {
@@ -229,15 +229,15 @@ const farmDetailsList: FarmDetails[] = [
     reviews: 876,
     farmingType: 'Natural',
     deliveryStatus: 'Free Delivery',
-    coverImg: "./images/yadav_farm.jpg",
+    coverImg: "/images/milk.jpg",
     logo: "DAIRY",
     story: "Suresh operates a gaushala dedicated to native Gir cows. Raised on open pastures without any artificial hormones, the cows produce high-quality A2 milk which is bottled and shipped within hours of milking.",
     practices: ["Free-grazing native cows", "No growth hormones", "Traceable milk processing"],
     certifications: ["A2 Milk Certified", "FSSAI Certified"],
     phone: "+91 96789 01234",
     products: [
-      { id: 5, name: "Farm Fresh Milk", category: "Dairy", price: 65, unit: "litre", img: "./images/milk.jpg", organic: true },
-      { id: 105, name: "A2 Cow Milk", category: "Dairy", price: 80, unit: "litre", img: "./images/milk.jpg", organic: true }
+      { id: 5, name: "Farm Fresh Milk", category: "Dairy", price: 65, unit: "litre", img: "/images/milk.jpg", organic: true },
+      { id: 105, name: "A2 Cow Milk", category: "Dairy", price: 80, unit: "litre", img: "/images/milk.jpg", organic: true }
     ]
   },
   {
@@ -250,14 +250,14 @@ const farmDetailsList: FarmDetails[] = [
     reviews: 654,
     farmingType: 'Natural',
     deliveryStatus: 'Delivers in 3 days',
-    coverImg: "./images/mangoes.jpg",
+    coverImg: "/images/mangoes.jpg",
     logo: "MANGO",
     story: "Dinesh is a third-generation Alphonso mango grower in Ratnagiri. His 50-year-old trees yield sweet, premium Hapus wrapped in paper.",
     practices: ["50+ year old trees", "Zero chemical ripening", "Hand-graded fruits"],
     certifications: ["GI Tag Certified - Alphonso", "APEDA Export Certified"],
     phone: "+91 99876 54321",
     products: [
-      { id: 6, name: "Alphonso Mangoes", category: "Fruits", price: 350, unit: "kg", img: "./images/mangoes.jpg", organic: false }
+      { id: 6, name: "Alphonso Mangoes", category: "Fruits", price: 350, unit: "kg", img: "/images/mangoes.jpg", organic: false }
     ]
   }
 ];
@@ -268,7 +268,7 @@ const recipesList = [
     name: 'Tomato Paneer Masala',
     time: '25 mins',
     difficulty: 'Easy',
-    img: './images/tomatoes.jpg',
+    img: '/images/tomatoes.jpg',
     desc: 'Rich, creamy curry made with fresh country tomatoes and organic cottage cheese paneer.',
     ingredients: [
       { id: 104, name: 'Cherry Tomatoes', price: 58, unit: '500g', farm: 'Raju Kumar' },
@@ -280,7 +280,7 @@ const recipesList = [
     name: 'Fresh Strawberry Bowl',
     time: '10 mins',
     difficulty: 'Super Easy',
-    img: './images/strawberries.jpg',
+    img: '/images/strawberries.jpg',
     desc: 'A delicious bowl of vine-ripened organic strawberries and natural cow milk.',
     ingredients: [
       { id: 3, name: 'Premium Strawberries', price: 120, unit: '250g', farm: 'Vinod Patil' },
@@ -295,7 +295,7 @@ const farmBoxesList = [
     name: 'Family Organic Veggie Box',
     freq: 'Every Sunday',
     price: 399,
-    img: './images/onions.jpg',
+    img: '/images/onions.jpg',
     desc: 'Assorted seasonal vegetables: Onions, Tomatoes, Potatoes, Spinach, and Herbs direct from nearby Raju Kumar.',
     items: 'Onions (2kg), Tomatoes (1kg), Potatoes (2kg), Leafy Greens (2 bunches)'
   },
@@ -304,7 +304,7 @@ const farmBoxesList = [
     name: 'Morning Dairy & Honey Starter Pack',
     freq: 'Daily / Weekly',
     price: 299,
-    img: './images/milk.jpg',
+    img: '/images/milk.jpg',
     desc: 'A fresh, healthy start with raw honey and fresh cow milk delivered directly to your doorstep in glass bottles.',
     items: 'Cow Milk (2 Litres), Raw Forest Honey (250g)'
   }
@@ -328,9 +328,9 @@ export default function App() {
   const [detailedFarmsList] = useState<FarmDetails[]>(farmDetailsList);
 
   const [farmerCrops, setFarmerCrops] = useState<any[]>([
-    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: './images/onions.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: './images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
-    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: './images/strawberries.jpg', badge: 'POPULAR', organic: true },
+    { id: 1, name: 'Fresh Red Onions', category: 'Vegetables', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 45, unit: 'kg', rating: 4.8, reviews: 234, img: '/images/onions.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 4, name: 'Cherry Tomatoes', category: 'Vegetables', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 58, unit: '500g', rating: 4.7, reviews: 104, img: '/images/tomatoes.jpg', badge: 'FRESH TODAY', organic: false },
+    { id: 5, name: 'Premium Strawberries', category: 'Fruits', farmer: 'Vinayyyh12335', location: 'Nashik, MH', price: 120, unit: '250g', rating: 4.9, reviews: 88, img: '/images/strawberries.jpg', badge: 'POPULAR', organic: true },
   ]);
 
   const [farmerInventory, setFarmerInventory] = useState<any[]>([
@@ -946,7 +946,7 @@ export default function App() {
               rating: 5.0,
               reviews: 1,
               category: (newCrop.category || 'vegetables').toLowerCase() as any,
-              img: newCrop.img || './images/onions.jpg',
+              img: newCrop.img || '/images/onions.jpg',
               badge: 'DIRECT FROM FARM',
               organic: newCrop.organic ?? true,
               stock: 100,
@@ -2104,7 +2104,7 @@ export default function App() {
             onAddIngredients={(selectedIngs) => {
               setSelectedRecipeForModal(null);
               selectedIngs.forEach(ing => {
-                addToCart(ing.id, ing.name, ing.price, ing.unit, ing.id === 104 ? './images/tomatoes.jpg' : ing.id === 105 ? './images/milk.jpg' : ing.id === 3 ? './images/strawberries.jpg' : './images/milk.jpg', ing.farm, 1);
+                addToCart(ing.id, ing.name, ing.price, ing.unit, ing.id === 104 ? '/images/tomatoes.jpg' : ing.id === 105 ? '/images/milk.jpg' : ing.id === 3 ? '/images/strawberries.jpg' : '/images/milk.jpg', ing.farm, 1);
               });
               showToast(`Added ${selectedIngs.length} recipe item(s) to basket!`);
             }}
